@@ -5,7 +5,7 @@ die auch gegen Angriffe von Quantencomputern resistent sind.
 Verfahren für digitale Signaturen wie Diffie-Hellman, DSA, oder das ElGamal Signaturverfahren bauen auf dem diskreten Logarithmusproblem von großen Zahlen auf.
 
 Formal bedeutet das, wir haben eine zyklische Gruppe $\mathbb{Z}^*_p$ der Ordnung $p-1$ (wobei $p$ eine Primzahl ist).
-Wir brauchen ein primitives element $\alpha \in \mathbb{Z}^*_p$ und ein weiteres Element $\beta \in \mathbb{Z}^*_p$.
+Wir brauchen ein primitives Element $\alpha \in \mathbb{Z}^*_p$ und ein weiteres Element $\beta \in \mathbb{Z}^*_p$.
 Das diskrete Logarithmusproblem lautet, ist eine ganze Zahl $x$ in $1 \le x \le p-1$ zu finden, für die gilt:
 \begin{align}
     \alpha^x \equiv \beta \mod p
@@ -16,47 +16,47 @@ Lässt sich $x$ durch den diskreten Logarithmus berechnen:
 \end{align}
 Für einen herkömmlichen Computer ist das ein schwieriges Problem zu berechnen.
 
-Das exponentieren ist einfach zu berechnen, den logarithmus zu berechnen, bei großen Zahlen, nicht.
+Das Exponentieren ist einfach zu berechnen. Den Logarithmus bei großen Zahlen dagegen zu berechnen ist nicht so einfach.
 So etwas wird als Einwegfunktion bezeichnet \cite{paarKryptografieVerstaendlichLehrbuch2016}.
 
 In der Praxis wird häufig eine Generalisierung des diskreten Logarithmusproblems verwendet, die elliptische Kurven Kryptografie.
-Elliptische Kurven Kryptografie hat den Vorteil dass sie ein vergleichbares Sicherheitsniveau wie diskrete Logarithmus Varianten aufweist, aber mit kürzeren Schlüssellängen.
-Es gibt auch Varianten, wie Edwards-curve digital signature algorithm. Es ist ein elliptischer Kurven Algorithmus der dazu entwickelt wurde extra schnell zu sein.
-Wichtig ist zudem auch RSA, ein Algorithmus, basierend auf dem Problem der Primzahlfaktorisierung von großen Zahlen.
-Auch wenn dieser mit einem modulo von 4096 Bit die größten Schlüssellängen der klassischen Verfahren hat, ist dieser ein wichtiger Bestandteil der asymmetrischen Kryptografie und folglich, dieser Arbeit.\\
+Elliptische Kurven Kryptografie hat den Vorteil, dass sie ein vergleichbares Sicherheitsniveau wie diskrete Logarithmus Varianten aufweist, aber mit kürzeren Schlüssellängen.
+Es gibt auch Varianten wie Edwards-curve digital signature algorithm. Es ist ein elliptischer Kurven Algorithmus, der dazu entwickelt wurde extra schnell zu sein.
+Wichtig ist zudem auch RSA, ein Algorithmus basierend auf dem Problem der Primzahlfaktorisierung von großen Zahlen.
+Auch wenn dieser mit einem Modulo von 4096 Bit die größten Schlüssellängen der klassischen Verfahren hat, ist dieser ein wichtiger Bestandteil der asymmetrischen Kryptografie und folglich auch dieser Arbeit.\\
 
 DNS ist eines der wichtigsten Protokolle, um die Kommunikation im Internet zu ermöglichen.
 Es wurde allerdings nie im Sinne von Sicherheit entworfen.
-DNS bietet als einfaches Protokoll keine Sicherheitsfeatures, die DNS Pakete werden im Klartext übertragen und bieten keine Authentizität.
-Dadurch entstehen für klassisches DNS viele Angriffsvektoren, deshalb wurde DNSSEC entwickelt, mit Hilfe digitaler Signaturen, aus der asymmetrischen Kryptografie soll Integrität und Authentizität gewährleistet werden.
+DNS bietet als einfaches Protokoll keine Sicherheitsfeatures. Die DNS Pakete werden im Klartext übertragen und bieten keine Authentizität.
+Dadurch entstehen für klassisches DNS viele Angriffsvektoren, deshalb wurde DNSSEC entwickelt. Mit Hilfe digitaler Signaturen aus der asymmetrischen Kryptografie soll Integrität und Authentizität gewährleistet werden.
 
 Vertraulichkeit ist damit nicht gegeben. Wenn Vertraulichkeit notwendig ist, kann das durch DNS-over-HTTPS oder DNS-over-TLS gewährleistet werden.
 BIND9 unterstützt auch Kerberos zum Austausch von DNS Daten \cite{bind9-kerberos}.
-Auf das Thema Vertraulichkeit in DNS, wird in dieser Bachelorarbeit nicht weiter eingegangen.\\
+Auf das Thema Vertraulichkeit in DNS wird in dieser Bachelorarbeit nicht weiter eingegangen.\\
 
 In den 90er Jahren veröffentlichte Peter Shor eine Arbeit mit dem Titel \enquote{Polynomial-Time Algorithms for Prime Factorization
-and Discrete Logarithms on a Quantum Computer}, darin zeigte er, dass es theoretisch möglich wäre, mit einem Quantencomputer,
-diskrete Logarithmen und auch Primfaktorzerlegung \cite{shorPolynomialTimeAlgorithmsPrime1997}, effizient zu berechnen und
+and Discrete Logarithms on a Quantum Computer}. Darin zeigte er, dass es theoretisch möglich wäre, mit einem Quantencomputer
+diskrete Logarithmen und auch Primfaktorzerlegung \cite{shorPolynomialTimeAlgorithmsPrime1997} effizient zu berechnen. 
 2024 wurde von dem Theoretischen Informatiker Oded Regev ein Algorithmus vorgestellt, der sogar nochmals effizienter ist als Shor's Algorithmus\cite{regevEfficientQuantumFactoring2024}.
 
 Durch klassische Computer es nicht bekannt, wie man effizient diskrete Logarithmen, elliptische Kurven oder Primfaktorzerlegung berechnen kann.
-Durch die Entdeckung von Shor's Algorithmus, ist es aber nun theoretisch möglich, mit einem Computer diese Probleme effizient zu berechnen.
+Durch die Entdeckung von Shor's Algorithmus ist es aber nun theoretisch möglich, mit einem Computer diese Probleme effizient zu berechnen.
 
-Durch die Möglichkeit durch Quantenalgorithmen auf Quantencomputern, effizient die mathematischen Probleme zu berechnen, auf denen einige Verfahren der asymmetrischen Kryptografie basieren, entstand die Notwendigkeit zur Entwicklung von Kryptografie, welche auch gegen Angriffe von Qunantencomputern resistent ist.
-Verfahren der Post-Quanten-Kryptografie wurden bereits standartisiert, weitere befinden sich teilweise noch im NIST-Auswahlverfahren.
+Durch Quantenalgorithmen auf Quantencomputern entsteht die Möglichkeit, effizient die mathematischen Probleme zu berechnen, auf denen einige Verfahren der asymmetrischen Kryptografie basieren. Dadurch entstand wiederum die Notwendigkeit zur Entwicklung von Kryptografie, welche auch gegen Angriffe von Qunantencomputern resistent ist.
+Verfahren der Post-Quanten-Kryptografie wurden bereits standardisiert, weitere befinden sich teilweise noch im NIST-Auswahlverfahren.
 
-Was DNSSEC betrifft, ist der wesentliche Unterschied von klassischen Verfahren und Post-Quanten-Kryptografie (PQC) dass PQC-Signaturen deutlich größere Schlüsselllängen haben.
-Die Schlüssellängen sind für das DNS Protokoll, im Vergleich zu TLS beispielsweise, besonders problematisch, da DNS standardmäßig über UDP läuft und eine maximale Paket größe hat, die bei PQC schnell überschritten werden kann \cite{ietf-rfc-1034,ietf-rfc-1035}.\\
-Wie DNSSEC mit PQC Algorithmen umgehen kann, wie das NIST dieses Problem betrachtet und wie es praktisch umgesetzt werden kann, ist die zentrale Fragestellung dieser Bachelorarbeit.\\
+Was DNSSEC betrifft, ist der wesentliche Unterschied von klassischen Verfahren und Post-Quanten-Kryptografie (PQC), dass PQC-Signaturen deutlich größere Schlüsselllängen haben.
+Die Schlüssellängen sind für das DNS Protokoll im Vergleich zu TLS beispielsweise besonders problematisch, da DNS standardmäßig über UDP läuft und eine maximale Paket Größe hat, die bei PQC schnell überschritten werden kann \cite{ietf-rfc-1034,ietf-rfc-1035}.\\
+Wie DNSSEC mit PQC Algorithmen umgehen kann, wie das NIST dieses Problem betrachtet, und wie es praktisch umgesetzt werden kann, ist die zentrale Fragestellung dieser Bachelorarbeit.\\
 
 Im ersten Kapitel, \ref{chapter-DNS} wird das DNS Prokoll kurz vorgestellt und dessen Funktionalität, welche für die Arbeit relevant ist.
-Anschließend wird in Kapitel-\ref{section-Quantencomputer} grundlegend darauf eingegangen wie Quantencomputer funktionieren und was sie von klassischen Computern unterscheidet.
-Im Hauptteil wird in Kapitel-\ref{section-DNSSEC} die DNSSEC Erweiterung vorgestellt und um welche, für diese Arbeit relevanten, funktionalitäten sie DNS erweitert.
-Eine kurze Einführung in Quantenalgorithmen und eine kurze Beschreibung von wichtigen Algorithmen, wird in Kapitel-\ref{section-Quantenalgorithmen} gegeben.
-Kapitel-\ref{section-Post-Quanten-Kryptografie-algorithmen} stellt die standartisierten PQC Algorithmen vor und einige die zurzeit im NIST-Auswahlverfahren stehen, sowie ehemalige Kandidaten.
-Die vorgestellten Algorithmen sind entweder interessant weil sie für DNSSEC geeignet sind, oder weil sie ein gutes Beispiel für eine Klasse von Algorithmen sind, wie z.B. Gitterbasiert wie CRYSTALS-Dilithium, FALCON oder Multivariat wie Rainbow, UOV.
+Anschließend wird in Kapitel-\ref{section-DNSSEC} die DNSSEC Erweiterung vorgestellt und erläutert, um welche für diese Arbeit relevanten Funktionalitäten sie DNS erweitert.
+Danach wird in Kapitel-\ref{section-Quantencomputer} grundlegend darauf eingegangen wie Quantencomputer funktionieren, und was sie von klassischen Computern unterscheidet.
+Eine kurze Einführung in Quantenalgorithmen und eine kurze Beschreibung von wichtigen Algorithmen wird in Kapitel-\ref{section-Quantenalgorithmen} gegeben.
+Kapitel-\ref{section-Post-Quanten-Kryptografie-algorithmen} stellt die standardisierten PQC Algorithmen vor und einige die zurzeit im NIST-Auswahlverfahren stehen, sowie ehemalige Kandidaten.
+Die vorgestellten Algorithmen sind entweder interessant, weil sie für DNSSEC geeignet sind. Oder auch weil sie ein gutes Beispiel für eine Klasse von Algorithmen sind, wie z.B. gitterbasiert wie CRYSTALS-Dilithium, FALCON oder multivariat wie Rainbow, UOV.
 Im laufe dieser Arbeit wurde ein Proof-of-Concept entwickelt, welches hier in Kapitel-\ref{section-poc} vorgestellt und bewertet wird.
-Das Proof-of-Concept ist ein umgebauter DNS Server, der die PQC-Algorithmen implementiert hat und PQC-DNSKEY nutzt, dadurch lassen sich Paketlimitierungen und TCP-Fallback veranschaulicht zeigen.
-Ebenso ist durch die Auswertung eines benchmarkings zu sehen, wie sich die verschiedenen Algorithmen in deren Performance unterscheiden.
-Es wird in folgenden Kapitel, Kapitel-\ref{section-merkle-tree-ladder} der Merkle-Tree-Ladder mode vorgestellt, der von der NIST für die Implementierung für eine PQC Lösung für DNSSEC empfohlen wird.
-Abschließend werden in Kapitel-\ref{chapter-fazit} in einem Fazit die Erkenntnisse aus der Arbeit zusammengefasst, eine Sicht der aktuellen Lage von Quantencomputern gegeben, welche Chancen sich durch Quantenkryptografie bieten und zuletzt eine abschließende Zusammenfassung.
+Das Proof-of-Concept ist ein umgebauter DNS Server, der die PQC-Algorithmen implementiert hat und PQC-DNSKEY nutzt. Dadurch lassen sich Paketlimitierungen und TCP-Fallback veranschaulicht zeigen.
+Ebenso ist durch die Auswertung eines Benchmarkings zu sehen, wie sich die verschiedenen Algorithmen in deren Performance unterscheiden.
+Es wird in folgenden Kapitel, Kapitel-\ref{section-merkle-tree-ladder} der Merkle-Tree-Ladder Mode vorgestellt, der von der NIST für die Implementierung für eine PQC Lösung für DNSSEC empfohlen wird.
+Abschließend werden in Kapitel-\ref{chapter-fazit} in einem Fazit die Erkenntnisse aus der Arbeit zusammengefasst. Weiterhin wird eine Sicht der aktuellen Lage von Quantencomputern gegeben und ein Ausglick, welche Chancen sich durch Quantenkryptografie bieten und zuletzt eine abschließende Zusammenfassung.

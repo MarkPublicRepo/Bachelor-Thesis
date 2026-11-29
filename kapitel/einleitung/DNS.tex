@@ -1,17 +1,17 @@
 \chapter{DNS}
 \label{chapter-DNS}
 Im Internet kennen sich Computer über IP-Adressen.
-Da es für Menschen nicht realistisch ist, sich für jeden Computer der angesprochen werden soll, sich die IP-Adresse des Computers zu merken,
+Da es für Menschen nicht realistisch ist, sich für jeden Computer, der angesprochen werden soll die IP-Adresse des Computers zu merken,
 gibt es das Domain Name System (DNS).
 Bevor es DNS gab, wurde eine HOSTS.TXT Datei verwendet, in der alle Namen der Computer festgehalten wurden.
-Weil durch die wachstende Größe des Internets, die Anzahl nicht mehr überschaubar und das heraussuchen der Namen zu uneffizient wurde,
+Weil durch die wachsende Größe des Internets die Anzahl nicht mehr überschaubar und das Heraussuchen der Namen zu uneffizient wurde,
 wurde DNS eingeführt.
 
-DNS ist ein System, das dazu da ist, IP-Adressen in Namen umzuwandeln, die für Menschbar lesbar und umgänglich sind.
+DNS ist ein System zu Umwandlung von IP-Adressen in Namen, die für Menschen lesbar und umgänglich sind.
 Ebenso kann DNS auch Namen in IP-Adressen umwandeln, was als reverse-DNS bezeichnet wird.
 In \ref{fig:output-host-example.com} lässt sich sehen, dass zum Beispiel zu der IP-Adresse 104.20.23.154 der Computername example.com gehört.
 
-Mit \textbf{host example.com} lässt sich abrufen, zu welcher IP-Adresse die Domäne example.com gehört, alternativ lässt sich dies auch mit z.B. \enquote{dig} auflösen.
+Mit \textbf{host example.com} lässt sich abrufen, zu welcher IP-Adresse die Domäne example.com gehört. Alternativ lässt sich dies auch mit z.B. \enquote{dig} auflösen.
 Mit \enquote{dig example.com} enthält man einen Resource Record, worauf noch eingegangen wird.
 \begin{figure}[htbp]
   \centering
@@ -20,7 +20,7 @@ Mit \enquote{dig example.com} enthält man einen Resource Record, worauf noch ei
   \label{fig:output-host-example.com}
 \end{figure}
 
-DNS ist ein wichtiger Dienst um die Kommunikation im Internet zu ermöglichen, meistens ist es sogar einer der ersten Dienste überhaupt, der die Kommunikation von Computern im Internet ermöglicht.\\
+DNS ist ein wichtiger Dienst um die Kommunikation im Internet zu ermöglichen. Meistens ist es sogar einer der ersten Dienste überhaupt, der die Kommunikation von Computern im Internet ermöglicht.\\
 
 \section{Domain Name Space und Ressource Records}
 Der Domain Name Space (DNS-Namespace, (DNS-)Namensraum) beschreibt den kompletten Baum aller vorhandenen Domänen.
@@ -31,7 +31,7 @@ In \ref{fig:dns-baum} sind com, de und org die TLDs, es sind immer die Domänen,
 Die Knoten darunter, die keine Blätter sind, sind weitere Domänen, wenn sie weitere Kinder haben, wie in \ref{fig:dns-baum}, com, de, org und auch example.com, dann werden diese als Subdomänen bezeichnet.
 Jeder Bestandteil eines Domänennamens, zwischen zwei Punkten, wie in www.example.com, \enquote{www}, \enquote{example} und \enquote{com}, wird als Label bezeichnet.
 
-Wie die DNS-Server verteilt sind ist unterschiedlich, ihre zuordnung ist rein logisch, Domänen-Server sind verteilte Datenbanksysteme und die einzelnen Computer können unterschiedlich auf der ganzen Welt verteilt sein \cite{baunComputernetzeKompaktPraxisorientierte2025}.
+Wie die DNS-Server verteilt sind ist unterschiedlich, ihre Zuordnung ist rein logisch, Domänen-Server sind verteilte Datenbanksysteme und die einzelnen Computer können unterschiedlich auf der ganzen Welt verteilt sein \cite{baunComputernetzeKompaktPraxisorientierte2025}.
 
 % diese figure ist von claude generiert worden. Muss erwähnt werden!
 \begin{figure}[htbp]
@@ -61,16 +61,16 @@ for tree={
 \end{figure}
 
 Die Hirarchie der Domänen wird von rechts nach links gelesen.
-Die jeweilige Zone kann mehrere labels haben oder wiederrum subdomänen.
-Im Beispiel von \ref{fig:dns-baum} haben org und de, jeweils ein label namens example.
+Die jeweilige Zone kann mehrere Labels haben oder wiederum Subdomänen.
+Im Beispiel von \ref{fig:dns-baum} haben org und de, jeweils ein Label namens example.
 Das der Name example in beiden Domänen vorkommt, führt zu keinem Konflikt.
-Trotz dass der Name der gleiche ist, kann unterschieden werden, weil dieser nicht in der selben Domäne ist.
-Im Fall von der com Domäne ist example wieder eine subdomäne, die die labels \enquote{www} und \enquote{mail} besitzt.
+Trotz dass der Name der Gleiche ist können beide unterschieden werden, weil beide nicht in der selben Domäne sind.
+Im Fall von der com Domäne ist example wieder eine Subdomäne, die die Labels \enquote{www} und \enquote{mail} besitzt.
 
 \subsection{Ressource Records}
 
-Alle Knoten und Blätter beinhalten Informationen, diese werden in Ressource Records gespeichert.
-Es gibt unterschiedliche Ressourcen, mit unterschiedlichen Ressource Records, wie in \ref{tab:rr-types} zu sehen ist.
+Alle Knoten und Blätter beinhalten Informationen. Diese werden in Ressource Records gespeichert.
+Es gibt unterschiedliche Ressourcen mit unterschiedlichen Ressource Records, wie in \ref{tab:rr-types} zu sehen ist.
 \begin{table}[htbp]
   \centering
   \begin{tabular}{|c|c|}
@@ -104,20 +104,20 @@ In Ressource Records (RR) werden Informationen über die Domänen gespeichert.
 
 \section{Namensserver und Namensauflösung}
 Diese Server besitzen DNS Informationen über ihre Zone und über die anderen Namensserver im Namensraum, falls auf diese verwiesen werden soll.
-Der haupsächliche Zweck eines Namensservers, ist die Nutzung der Daten, die in ihren Zonen vorliegen, um damit Anfragen beantworten zu können.
+Der haupsächliche Zweck eines Namensservers ist die Nutzung der Daten, die in ihren Zonen vorliegen, um damit Anfragen beantworten zu können.
 Es gibt verschiedene Arten der Namensauflösung.
 
-Die einfachste Art von Anfrage für den Server, ist eine \textbf{nicht-rekursive}, auf diese Weise werden Anfragen, nur anhand von lokalen Daten beantwortet.
+Die einfachste Art von Anfrage für den Server ist eine \textbf{nicht-rekursive}. Auf diese Weise werden Anfragen nur anhand von lokalen Daten beantwortet.
 Wenn keine Daten vorhanden sind, wird entweder mit einem Fehler geantwortet oder auf einen anderen Namensserver referenziert.
-Dieser Modus der Verarbeitung ist notwendig, implementiert zu werden.
+Dieser Modus der Verarbeitung muss notwendigerweise implementiert werden (mandatory).
 
-Das Schrittweise Anfragen von Namensservern durch nicht-rekursive Anfragen, wird als \textbf{iterative} Namensauflösung bezeichnet, dabei muss der Resolver selbst für jeden Namensserver eine Anfrage stellen, bis der entsprechende Namensserver gefunden wird.
+Das schrittweise Anfragen von Namensservern durch nicht-rekursive Anfragen wird als \textbf{iterative} Namensauflösung bezeichnet, dabei muss der Resolver selbst für jeden Namensserver eine Anfrage stellen, bis der entsprechende Namensserver gefunden wird.
 Der Unterschied zu nicht-rekursiv ist, dass nicht nur eine Anfrage damit gemeint ist, sondern der Resolver verfolgt den gesamten Auflösungsprozess selbst.
 
-Für den Client ist die \textbf{rekursive} Verarbeitung die einfachste.
+Für den Client ist die \textbf{rekursive} Verarbeitung die Einfachste.
 Als Antwort kann an den Client nur ein Fehler oder eine Antwort geliefert werden.
-Dieser Modus ist optional, es kann eingestellt werden, wer Anfragen stellen darf, es muss nicht jedem geantwortet werden.
-Der Resolver übernimmt den gesamten Prozess, Anfragen zu stellen, bis die Domäne gefunden wurde, oder ein Fehler aufgetreten ist.
+Dieser Modus ist optional, es kann eingestellt werden, wer Anfragen stellen darf. Es muss nicht jedem geantwortet werden.
+Der Resolver übernimmt den gesamten Prozess, Anfragen zu stellen. Entweder bis die Domäne gefunden wurde, oder ein Fehler aufgetreten ist.
 
 \section{Resolver}
 Sie sind die Schnittstelle zwischen dem Anwender Programm und dem DNS Server.
@@ -125,7 +125,7 @@ Das Anwenderprogramm schickt eine Anfrage an der Resolver und dieser verarbeitet
 Der Resolver selbst übernimmt die Verarbeitung der Anfrage zwischen dem DNS Dienst und dem Programm, welches die Antwort benötigt \cite{ietf-rfc-1034}.
 
 \section{Ablauf einer DNS-Abfrage}
-Wenn ein Anwendungsprogramm eine DNS-Anfrage schickt, werden in den meisten Fällen, wie in \ref{fig:dns-lookup} zu sehen ist, in folgenden Schritte durchlaufen.
+Wenn ein Anwendungsprogramm eine DNS-Anfrage schickt, werden in den meisten Fällen wie in \ref{fig:dns-lookup} zu sehen ist, die folgenden Schritte durchlaufen.
 
 \begin{figure}[htbp]
   \centering
@@ -141,12 +141,12 @@ Wenn ein Anwendungsprogramm eine DNS-Anfrage schickt, werden in den meisten Fäl
   \item Der Resolver sendet dann die Anfrage an den gegebenen TLD Server.
   \item Die TLD antwortet mit einem Verweis auf den autoritativen Namensservers, der die gesuchte Domäne verwaltet.
   \item Nun schickt der Resolver eine Anfrage an den autoritativen Namensserver der Zone.
-  \item Der autoritative Namensserver antwortet mit dem Resource Record, der gesuchten Domäne.
-  \item Der Resolver schickt die IP-Adresse der gesuchten Domäne, zurück an das Anwendungsprogramm, welches die ursprüngliche Anfrage geschickt hat.
+  \item Der autoritative Namensserver antwortet mit dem Resource Record der gesuchten Domäne.
+  \item Der Resolver schickt die IP-Adresse der gesuchten Domäne zurück an das Anwendungsprogramm, welches die ursprüngliche Anfrage geschickt hat.
 \end{enumerate}
-Das Anwendungsprogramm kann nun mit der IP-Adresse, mit dem Server eine Verbindung aufbauen \cite{WhatDNSLearning}.
+Das Anwendungsprogramm kann nun mit der IP-Adresse mit dem Server eine Verbindung aufbauen \cite{WhatDNSLearning}.
 
-Interessant ist, dass diese Namensauflösung auch ohne rekursive Abfragen funktioniert, es ist aber eleganter, bzw. einfacher für den Client.
+Interessant ist, dass diese Namensauflösung auch ohne rekursive Abfragen funktioniert. Es ist aber eleganter, bzw. einfacher für den Client.
 
 %DNS wurde entworfen möglichst leichtgewichtig zu sein, mit kleinen Paketen und wenig overhead (durch UDP), und dadurch auch geringeren Latenzen.
 %Das DNS Protokoll läuft standartmäßig auf UDP mit Port 53. TPC-fallback ist möglich, wenn die Nachrichten wegen der Größe fehlschlagen sollten, es ist aber auch möglich direkt DNS Pakete über TCP zu senden, mit gesetztem Bit\cite{ietf-rfc-1034,ServiceNameTransport}.
