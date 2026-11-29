@@ -1,5 +1,8 @@
 \chapter{Merkle Tree Ladder (MTL) Modus}
 \label{section-merkle-tree-ladder}
+Das NIST empfielt dieses Verfahren für den Einsatz von PQC in DNSSEC zu verwenden.
+Gründe dafür sind, dass Hash Verfahren gut untersucht sind, hashes sich noch in der akzeptaplen Länge von UDP Paketen befinden und nicht durch jede Änderung eine teure PQC-Signatur notwendig ist \cite{freglyMerkleTreeLadder2023}.\\
+
 Anstelle davon jede Nachricht einzeln zu signieren, lassen sich die Nachrichten auch als, fortschreitende Folge von Nachrichten betrachten.
 Das ist die Idee des MTL-Modus.
 Nicht nur PQC-Signaturen wie SLH-DSA oder CROSS verwenden intern Merkle-Trees, sonders wie lassen sich auch in sonstiger Software effizient einsetzen.
