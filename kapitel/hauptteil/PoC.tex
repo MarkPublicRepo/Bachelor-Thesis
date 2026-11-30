@@ -1,9 +1,156 @@
 \chapter{Proof-of-Concept: Performance testing der PQC-Algorithmen}
 \label{section-poc}
-Um zu zeigen, wie die PQC-Signaturalgorithmen in einem echten DNS-Server implementiert werden können und welche Auswirkungen das hat, wurde ein Proof-of-Concept entwickelt.
-In diesem Proof-of-Concept wurden die standartisierten Signaturalgorithmen implementiert und weitere, die in der liboqs Bibliothek vorhanden sind, siehe Tabelle \ref{fig:PQC-in-PoC}.
-Um die Signaturverfahren zu vergleichen wurde zusätzlich ein benchmarking durchgeführt.
+In einem Proof-of-Concept wird gezeigt wie die PQC-Signieralgorithmen in einen DNS-Server integriert werden können.
 
+\section{Zielsetzung}
+Die Zielsetzung des Proof-of-Concept ist es zu zeigen, wie eine Implementierung der PQC-Signaturalgorithmen in einem echten Authoriative DNS-Server aussehen könnten.
+In diesem Proof-of-Concept wurden die standartisierten PQC-Signaturalgorithmen implementiert und weitere, die in der liboqs Bibliothek vorhanden sind, siehe Tabelle \ref{fig:PQC-in-PoC}.
+
+Das Ziel war es, den Server um alle Funktionalitäten der klassischen Algorithmen, auf PQC zu erweitern.
+Dazu gehören: Algorithmus-Nummer, Namen, Schlüsselverwaltung über pdnsutil, Online-Signing zur Antwortzeit und Unterstützung des ISC-kompatiblen Schlüsselformats.
+
+Als Referenz Implementierung der PQC-Signaturalgorithmen wurde \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark/blob/main/poc/pqc_sig.c} verwendet.
+
+\section{Auswahl der Coding-KI}
+Zum Erstellen des PoC, sollte eine KI gewählt werden, mit der ein großes Projekt umgebaut werden kann und viele Abhängigkeiten berücksichtigt werden müssen, damit die Software noch funktioniert.
+Ideal wäre deshalb ein möglichst großes Kontextfenster um einen möglichst großes Teil der Software berücksichtigen zu können.
+Zudem ist ein Agenten System nützlich, um kleinere Teile der Software zu erstellen um im großen die Funktionalität zu gewährleisten.
+
+Kimi-K3 ist ein LLM, mit sehr großem Kontextfenster, von einer Millionen Token und ist auf long-horizon tasks und Agentenschwärme ausgelegt, sie ist sehr gut geeignet für ein Projekt dieser Größe.
+
+\section{DNSSEC-Architektur in PowerDNS}
+Der PowerDNS-Server verwendet eine abstrakte Klasse in C++ namens \texttt{DNSCryptoKeyEngine}.
+Jedes Kryto-Backend verwendet \texttt{DNSCryptoKeyEngine::report()} mit ihrer Algorithmus-ID.
+Zu den Funktionen der Klasse gehören unter anderem:
+\begin{itemize}
+  \item \texttt{create(bits)} --- Schlüsselerzeugung
+  \item \texttt{sign(msg)} / \texttt{verify(msg, sig)} --- Signatur / Verifikation
+  \item \texttt{convertToISCVector()} / \texttt{fromISCMap()} --- Serialisierung im
+    BIND-kompatiblen Format „Private-key-format: v1.2" (Base64-kodierte Felder); so werden
+    Schlüssel in der Datenbank-Tabelle \texttt{cryptokeys} gespeichert
+  \item \texttt{getPublicKeyString()} / \texttt{fromPublicKeyString()} ---
+    Public-Key-Rohbytes für DNSKEY-Records bzw. für die Validierung
+\end{itemize}
+
+Kimi-K3 beschreibt den Ablauf des Signieres folgendermaßen:
+\begin{quote}
+    Signiert wird standardmäßig \textbf{online zur Antwortzeit}: Der \texttt{PacketHandler} ruft
+für abgesicherte Zonen \texttt{addRRSigs()} (\texttt{pdns/pdns/dnssecsigner.cc}) auf, das die
+kanonische RRSIG-Signiermenge nach RFC~4034 mit \texttt{getMessageForRRSET()}
+(\texttt{pdns/pdns/dnssecinfra.cc}) erzeugt und über \texttt{engine->sign()} signiert. Ein
+Signatur-Cache macht dies praktikabel.
+\end{quote}
+
+\section{Evaluierung der PQC-Verfahren zur Implementierung}
+Dadurch dass die PQC-Verfahren sich in den Schlüssellängen sehr stark unterscheiden, ist es wichtig zu evaluieren welche dieser Verfahren alleine schon aus diesen Gründen ausgeschlossen werden müssen.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrl}
+\toprule
+liboqs-Schema & Public Key & Secret Key & Signatur & Urteil \\
+\midrule
+falcon\_512                          & 897 B    & 1281 B   & $\leq$752 B & geeignet \\
+mayo\_1                              & 1456 B   & 24 B     & 464 B       & geeignet \\
+snova\_SNOVA\_I\_K                   & 376 B    & 96 B     & 528 B       & geeignet \\
+mqom\_mqom3\_cat1\_gf16\_fast\_ct    & 64 B     & 96 B     & 3316 B      & geeignet (TCP) \\
+slh\_dsa\_pure\_sha2\_128s           & 32 B     & 64 B     & 7856 B      & geeignet (TCP) \\
+cross\_rsdp\_128\_balanced           & 77 B     & 32 B     & 13152 B     & geeignet (nur TCP sinnvoll) \\
+\textbf{uov\_ov\_Is}                 & \textbf{412160 B} & 348704 B & 96 B & \textbf{nicht integrierbar} \\
+\bottomrule
+\end{tabular}
+\caption{Schlüssel- und Signaturgrößen der liboqs-Verfahren, erstellt von Kimi-K3}
+\label{tab:groessen}
+\end{table}
+
+Durch die Größe des Public Key von UOV muss dieser Algorithmus ausgeschlossen werden.
+Das RDATA-Maximum eines DNS-Record liegt bei 65535 Bytes, UOV übersteigt dies mit 412KB um mehr als das Sechsfache.
+UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: mqom, slh-dsa und cross auch nur mit UDP zu nutzen.
+
+\section{PQC-Erweiterung}
+PowerDNS wurde um die Funktionalität folgender PQC-Signaturalgorithmen erweitert:
+\begin{table}[h]
+\centering
+\begin{tabular}{rll}
+\toprule
+Nummer & Name & pdnsutil-Alias \\
+\midrule
+240 & FALCON512      & \texttt{falcon512} \\
+241 & MAYO1          & \texttt{mayo1} \\
+242 & SNOVAIK        & \texttt{snovaik} \\
+243 & MQOM3GF16      & \texttt{mqom3gf16} \\
+244 & SLHDSASHA2128S & \texttt{slhdsasha2128s} \\
+245 & CROSSRSDP128   & \texttt{crossrsdp128} \\
+\bottomrule
+\end{tabular}
+\caption{Experimentelle DNSSEC-Algorithmus-Nummern. Tabelle erstellt von Kimi-K3}
+\label{tab:nummern}
+\end{table}
+
+Für dieses PoC wurde an die PQC-Algorithmenm experimentelle Nummern aus dem \enquote{unassigned bereich} vergeben.
+Damit diese Nummern gültig sind, wurde das Enum \texttt{DNSSECAlgorithm} um diese ergänzt.
+Zusätzlich wurde die Funktion \texttt{algorithm2name()} (Anzeigenamen) und \texttt{shorthand2algorithm()} (CLI-Aliase) um die neuen Algorithmen ergänzt.
+
+\subsection{PQC-Backend Signer}
+In Anlehnung an \texttt{sodiumsigners.cc} wurde eine generische Engine implementiert:
+\begin{itemize}
+  \item Ein \textbf{Deskriptor-Struct} (\texttt{OQSParams}) kapselt pro Algorithmus:
+    DNSSEC-Nummer, Anzeigename, Längenkonstanten (Public Key, Secret Key, max.\ Signatur)
+    aus den liboqs-Headern sowie die drei liboqs-Funktionszeiger
+    (\texttt{OQS\_SIG\_<alg>\_keypair/sign/verify}).
+  \item Die Klasse \texttt{OQSDNSCryptoKeyEngine : public DNSCryptoKeyEngine} implementiert
+    das komplette Interface generisch über diesen Deskriptor:
+    \begin{itemize}
+      \item \texttt{create()}: Schlüsselerzeugung via liboqs
+      \item \texttt{sign()}: Signatur mit Rückgabe der \textbf{tatsächlichen} Signaturlänge
+        (wichtig für Falcon mit variabler Länge)
+      \item \texttt{verify()}: Verifikation
+      \item \texttt{convertToISCVector()}: ISC-Format mit \texttt{Algorithm}-,
+        \texttt{PrivateKey}- \textbf{und} \texttt{PublicKey}-Feld. Der Public Key wird
+        explizit gespeichert, da er nicht bei allen Verfahren (z.\,B. Falcon) aus dem
+        Secret Key ableitbar ist.
+      \item \texttt{hash()}: SHA-256 via \texttt{OQS\_SHA2\_sha256()} (liboqs), damit
+        DS-Record-Erzeugung möglich ist
+    \end{itemize}
+  \item Eine statische Loader-Struktur registriert alle sechs Algorithmen per
+    \texttt{DNSCryptoKeyEngine::report()}. Jede Registrierung ist einzeln mit
+    \texttt{\#ifdef OQS\_ENABLE\_SIG\_<alg>} abgesichert, die ganze Datei mit
+    \texttt{\#ifdef HAVE\_LIBOQS} --- fehlt liboqs beim Build, ändert sich am Server nichts.
+\end{itemize}
+
+Diese Erweiterung ist notwendig, damit die pndsutil-Schlüsselverwaltung, Online-Signing und weitere für die neuen Algorithmen funktionieren.
+
+\section{Testen der Implementierung}
+\subsection{Algorithmus Test}
+Um zu testen ob die Krypto Implementierung funktioniert, gibt es \texttt{pdnsutil test-algorithms}.
+Dieses Tool testen für jeden Algorithmus, jeweils 100-mal create/sign/verifiy, ISC-Serialisierung-Roundtrip und Public-Key-Vergleich.
+Das Tool testet alle erfolgreich:
+\begin{lstlisting}
+Testing algorithm 240(FALCON512): 'liboqs Falcon-512' ... Signature & verify ok, ...
+Testing algorithm 241(MAYO1): 'liboqs MAYO-1' ... ok
+Testing algorithm 242(SNOVAIK): 'liboqs SNOVA-I-K' ... ok
+Testing algorithm 243(MQOM3GF16): 'liboqs MQOM3-cat1-gf16' ... ok
+Testing algorithm 244(SLHDSASHA2128S): 'liboqs SLH-DSA-SHA2-128s' ... ok
+Testing algorithm 245(CROSSRSDP128): 'liboqs CROSS-rsdp-128-balanced' ... ok
+\end{lstlisting}
+
+\subsection{Live-Testing}
+Um live zu testen ob die Implementierung funktioniert, wurde für jeden Algorithmus eine eigene \texttt{pdns.conf}, \texttt{named.conf} und SQLite-DNSSEC-DB \texttt{dnssec.db} Datei angelegt mit \texttt{pdnsutil create-bind-db}.
+
+\begin{itemize}
+  \item Sechs Testzonen (\texttt{falcon.pqc}, \texttt{mayo.pqc}, \texttt{snova.pqc},
+    \texttt{mqom.pqc}, \texttt{slhdsa.pqc}, \texttt{cross.pqc}), je ein Schlüssel mit dem
+    jeweiligen Algorithmus als CSK
+    (\texttt{pdnsutil add-zone-key <zone> ksk active published <alias>})
+  \item Zusätzlich die Zone \texttt{mldsa.testzonefirst} (Zonendatei
+    \texttt{zones/mldsa.testzonefirst.zone}, Eintrag in \texttt{bind-config/named.conf}) mit
+    ML-DSA-44 (Nr.~18, bereits vorhandener Algorithmus)
+  \item Server: \texttt{pdns\_server -{}-config-dir=.} auf 127.0.0.1:5399
+\end{itemize}
+
+Mit dem Befehl dig lassen sich alle Resource Records anzeigen und verfizieren ob es entsprechend richtig funktioniert hat.
+
+\section{Durchführung des Projekts}
 %Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
 Zur durchführung des PoC wurde mit der open-source Bibliothek liboqs (\url{https://github.com/open-quantum-safe/liboqs}) PQC in den DNS Server, powerDNS (\url{https://github.com/PowerDNS/pdns}) integriert und dessen Performance gemessen.
 Die Implementierung dieser des PoC und des benchmarkings wurde mit Hilfe des LLM Kimi-K3 geschrieben \cite{MoonshotaiKimiK3Hugging2026}.
@@ -182,3 +329,55 @@ Warum NIST diesen dennoch bevorzugt, könnte daran liegen dass FALCON durch dess
 eine hohe Wahrscheinlichkeit für implementierungsschwächen zeigt.
 Multivariate Verfahren wie SNOVA und MAYO haben oftmals gezeigt, trotz annahme sicher zu sein, signifikante Schwächen zu haben, wie z.B. das Verfahren \enquote{Rainbow},
 welches im Laufe des NIST Prozess vollständig gebrochen wurde \cite{beullensBreakingRainbowTakes2022}.
+
+
+\section{Dateiübersicht}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{7.5cm}p{7cm}}
+\toprule
+Datei & Änderung \\
+\midrule
+\texttt{pdns/oqssigners.cc} & neu: liboqs-Backend (6 Engines) \\
+\texttt{pdns/dnssec.hh} & Enum-Werte 240--245, Namen, Aliase \\
+\texttt{pdns/dbdnsseckeeper.cc} & Bits-Defaults (128) \\
+\texttt{pdns/dnssecinfra.cc} & Bits-Defaults in testMakers \\
+\texttt{pdns/dnssecbench.cc} & neu: Benchmark-Tool \\
+\texttt{pdns/Makefile.am} & oqssigners/dnssecbench-Targets \\
+\texttt{m4/pdns\_with\_liboqs.m4} & neu: configure-Option \\
+\texttt{configure.ac} & liboqs-Hook + Summary \\
+\texttt{meson\_options.txt}, \texttt{meson/liboqs/meson.build}, \texttt{meson.build} & Meson-Integration \\
+\bottomrule
+\end{tabular}
+\caption{Geänderte/neue Dateien im PowerDNS-Baum (\texttt{pdns/})}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{7.5cm}p{7cm}}
+\toprule
+Pfad & Inhalt \\
+\midrule
+\texttt{test-pqc/} & pdns.conf, named.conf, dnssec.db, 6 PQC-Testzonen \\
+\texttt{zones/mldsa.testzonefirst.zone} + \texttt{bind-config/named.conf} & ML-DSA-Testzone \\
+\texttt{liboqs/poc/pqc\_bench.c}, \texttt{csv2xlsx.py}, \texttt{Makefile} & Benchmark + xlsx-Export \\
+\texttt{liboqs/poc/dnssec\_bench.xlsx} & Ergebnisse (Rohdaten/Auswertung/Meta) \\
+\bottomrule
+\end{tabular}
+\caption{Test-Infrastruktur}
+\end{table}
+
+\section{Einschränkungen}
+
+\begin{itemize}
+  \item Die Algorithmus-Nummern 240--245 sind \textbf{experimentell}
+    (IANA-unassigned-Bereich) und nur für Testzwecke; Resolver anderer Hersteller verstehen
+    sie nicht.
+  \item Der Meson-Build-Pfad ist ungetestet (meson nicht installiert); der autotools-Build
+    ist vollständig verifiziert.
+  \item Die Recursor-Binärdatei wurde nicht neu gelinkt; die Validierungsseite
+    (\texttt{validate.cc}) ist zwar generisch kompatibel, wurde aber nicht Teil der Tests.
+  \item UOV ist aufgrund der Public-Key-Größe (412~KB $>$ 65535~B RDATA-Maximum) im DNS
+    grundsätzlich nicht darstellbar und wurde bewusst nicht integriert.
+\end{itemize}
