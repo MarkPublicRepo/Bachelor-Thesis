@@ -1,3 +1,11 @@
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  framesep=2mm,
+  backgroundcolor=\color{black!5}
+}
+
 \chapter{Proof-of-Concept: Performance testing der PQC-Algorithmen}
 \label{section-poc}
 In einem Proof-of-Concept wird gezeigt wie die PQC-Signieralgorithmen in einen DNS-Server integriert werden können.
@@ -16,7 +24,8 @@ Zum Erstellen des PoC, sollte eine KI gewählt werden, mit der ein großes Proje
 Ideal wäre deshalb ein möglichst großes Kontextfenster um einen möglichst großes Teil der Software berücksichtigen zu können.
 Zudem ist ein Agenten System nützlich, um kleinere Teile der Software zu erstellen um im großen die Funktionalität zu gewährleisten.
 
-Kimi-K3 ist ein LLM, mit sehr großem Kontextfenster, von einer Millionen Token und ist auf long-horizon tasks und Agentenschwärme ausgelegt, sie ist sehr gut geeignet für ein Projekt dieser Größe.
+Kimi-K3 ist ein LLM, mit sehr großem Kontextfenster, von einer Millionen Token und ist auf long-horizon tasks und Agentenschwärme ausgelegt.
+Sie ist sehr gut geeignet für ein Projekt dieser Größe.
 
 \section{DNSSEC-Architektur in PowerDNS}
 Der PowerDNS-Server verwendet eine abstrakte Klasse in C++ namens \texttt{DNSCryptoKeyEngine}.
@@ -32,7 +41,7 @@ Zu den Funktionen der Klasse gehören unter anderem:
     Public-Key-Rohbytes für DNSKEY-Records bzw. für die Validierung
 \end{itemize}
 
-Kimi-K3 beschreibt den Ablauf des Signieres folgendermaßen:
+Kimi-K3 beschreibt den Ablauf des Signierens folgendermaßen:
 \begin{quote}
     Signiert wird standardmäßig \textbf{online zur Antwortzeit}: Der \texttt{PacketHandler} ruft
 für abgesicherte Zonen \texttt{addRRSigs()} (\texttt{pdns/pdns/dnssecsigner.cc}) auf, das die
@@ -65,7 +74,7 @@ cross\_rsdp\_128\_balanced           & 77 B     & 32 B     & 13152 B     & geeig
 
 Durch die Größe des Public Key von UOV muss dieser Algorithmus ausgeschlossen werden.
 Das RDATA-Maximum eines DNS-Record liegt bei 65535 Bytes, UOV übersteigt dies mit 412KB um mehr als das Sechsfache.
-UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: mqom, slh-dsa und cross auch nur mit UDP zu nutzen.
+UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: mqom, slh-dsa und cross auch nur mit TCP zu nutzen.
 
 \section{PQC-Erweiterung}
 PowerDNS wurde um die Funktionalität folgender PQC-Signaturalgorithmen erweitert:
@@ -87,12 +96,12 @@ Nummer & Name & pdnsutil-Alias \\
 \label{tab:nummern}
 \end{table}
 
-Für dieses PoC wurde an die PQC-Algorithmenm experimentelle Nummern aus dem \enquote{unassigned bereich} vergeben.
+Für dieses PoC wurde an die PQC-Algorithmen, experimentelle Nummern aus dem \enquote{unassigned Bereich} vergeben.
 Damit diese Nummern gültig sind, wurde das Enum \texttt{DNSSECAlgorithm} um diese ergänzt.
 Zusätzlich wurde die Funktion \texttt{algorithm2name()} (Anzeigenamen) und \texttt{shorthand2algorithm()} (CLI-Aliase) um die neuen Algorithmen ergänzt.
 
 \subsection{PQC-Backend Signer}
-In Anlehnung an \texttt{sodiumsigners.cc} wurde eine generische Engine implementiert:
+In Anlehnung an \texttt{sodiumsigners.cc} wurde eine generische Engine (pnds/pdns/oqssigners.cc) implementiert:
 \begin{itemize}
   \item Ein \textbf{Deskriptor-Struct} (\texttt{OQSParams}) kapselt pro Algorithmus:
     DNSSEC-Nummer, Anzeigename, Längenkonstanten (Public Key, Secret Key, max.\ Signatur)
@@ -120,8 +129,58 @@ In Anlehnung an \texttt{sodiumsigners.cc} wurde eine generische Engine implement
 
 Diese Erweiterung ist notwendig, damit die pndsutil-Schlüsselverwaltung, Online-Signing und weitere für die neuen Algorithmen funktionieren.
 
+\subsection{Schlüsselgrößen Default Settings}
+\begin{itemize}
+  \item \texttt{pdns/pdns/dbdnsseckeeper.cc} (\texttt{DNSSECKeeper::addKey}): Cases für
+    240--245 $\rightarrow$ \texttt{bits = 128}
+  \item \texttt{pdns/pdns/dnssecinfra.cc} (\texttt{DNSCryptoKeyEngine::testMakers}):
+    ebenfalls \texttt{bits = 128}
+\end{itemize}
+Alle der sechs implementierten PQC-Algorithmen entsprechen der NIST-Sicherheitsstufe~1.
+Der einheitliche Wert 128 dient als nominaler „bits"{}-Parameter für \texttt{create()}/\texttt{getBits()}.\\
+
+Der Grund warum für jeden Algorithmus die NIST-Sicherheitsstufe 1 gewählt wurde, ist dass davon ausgegangen wird, dass ein moderner Kryptografischer Algorithmus, bei einer Time-to-Live von wenigen Stunden bis Wochen, einem Angriff standhalten sollte.
+
+
+\subsection{Build-System}
+Folgend die in diesem Build verwendeten Build-Tools:
+\begin{itemize}
+  \item \texttt{pdns/m4/pdns\_with\_liboqs.m4} (neu): configure-Option
+    \texttt{-{}-with-liboqs=PATH} (bzw. \texttt{=yes}/\texttt{auto} via pkg-config). Setzt
+    \texttt{HAVE\_LIBOQS} (config.h), \texttt{LIBOQS\_CFLAGS}, \texttt{LIBOQS\_LIBS} und das
+    Automake-Conditional \texttt{LIBOQS}.
+  \item \texttt{pdns/configure.ac}: Aufruf von \texttt{PDNS\_WITH\_LIBOQS} (nach
+    \texttt{PDNS\_WITH\_LIBSODIUM}) sowie eine Zeile in der Konfigurations-Zusammenfassung.
+    Der Baum wurde neu konfiguriert mit:
+\begin{lstlisting}
+./configure --with-liboqs=/home/mark/Desktop/liboqs/liboqs/build --with-sqlite3
+\end{lstlisting}
+    Wichtig: \texttt{-{}-with-sqlite3} war nötig, weil das BIND-Backend DNSSEC-Schlüssel in
+    einer SQLite-Datenbank (\texttt{bind-dnssec-db}) ablegt und SQLite3 vorher deaktiviert
+    war.
+  \item \texttt{pdns/pdns/Makefile.am}: \texttt{oqssigners.cc} + \texttt{\$(LIBOQS\_LIBS)}
+    unter \texttt{if LIBOQS} zu den Targets \texttt{pdns\_server}, \texttt{pdnsutil},
+    \texttt{testrunner}, \texttt{speedtest} hinzugefügt; \texttt{\$(LIBOQS\_CFLAGS)} zu
+    \texttt{AM\_CPPFLAGS}. Danach \texttt{autoreconf -fi} + \texttt{./config.status} zur
+    Regenerierung.
+\end{itemize}
+
+\paragraph{Meson} (Parität zum Upstream-Build):
+\begin{itemize}
+  \item \texttt{pdns/meson\_options.txt}: Optionen \texttt{signers-liboqs} (feature) und
+    \texttt{signers-liboqs-path} (string)
+  \item \texttt{pdns/meson/liboqs/meson.build} (neu): findet liboqs über pkg-config oder
+    expliziten Pfad, setzt \texttt{HAVE\_LIBOQS}
+  \item \texttt{pdns/meson.build}: \texttt{subdir('meson' / 'liboqs')}, neue statische
+    Library \texttt{pdns-signers-oqs} (link\_whole, nach dem Muster von
+    \texttt{pdns-signers-sodium}), verlinkt in \texttt{pdns\_server}, \texttt{pdnsutil} und
+    den Testrunner
+\end{itemize}
+
+Wichtige Anmerkung zu Meson: Der Meon-Pfad wurde zwar implementiert, konnte aber nicht getestet werden, da Meson nicht auf dem Testsystem installiert war.
+
 \section{Testen der Implementierung}
-\subsection{Algorithmus Test}
+\subsection{Kryptografie Algorithmen Test}
 Um zu testen ob die Krypto Implementierung funktioniert, gibt es \texttt{pdnsutil test-algorithms}.
 Dieses Tool testen für jeden Algorithmus, jeweils 100-mal create/sign/verifiy, ISC-Serialisierung-Roundtrip und Public-Key-Vergleich.
 Das Tool testet alle erfolgreich:
@@ -149,6 +208,7 @@ Um live zu testen ob die Implementierung funktioniert, wurde für jeden Algorith
 \end{itemize}
 
 Mit dem Befehl dig lassen sich alle Resource Records anzeigen und verfizieren ob es entsprechend richtig funktioniert hat.
+Durch testen hat sich gezeigt, dass die Implementierung wie erwartet funktioniert.
 
 \section{Durchführung des Projekts}
 %Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
@@ -199,6 +259,86 @@ Das PoC, das benchmarking und die Auswertung des Benchmarking sind auf Github un
     \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark.git \textbf{Benchmarking}
     \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark-auswertung.git \textbf{Benchmarking Auswertung}
 \end{itemize}
+
+\section{Benchmarking Implementierung}
+Es wurden zwei Ebenen für das Benchmarking berücksichtigt.
+Ein Testprogramm um die liboqs-primitive zu messen und in einer CSV-Datei zu speichern.
+Eine Server-Integration als Kommandozeilen-Tool, im PowerDNS-Baum selbst (\texttt{pdns/dnssecbench.cc}).
+
+
+\subsection{Ebene 1: liboqs-Primitiven --- \texttt{liboqs/poc/pqc\_bench.c}}
+
+Erweiterung des ursprünglichen PoC um ein Benchmark-Programm (Target
+\texttt{make pqc\_bench}):
+
+\begin{itemize}
+  \item Tabellengetrieben über einen Deskriptor (Name, Längenkonstanten, drei
+    Funktionszeiger), dieselbe Abstraktionsidee wie die PowerDNS-Engine
+  \item Misst \texttt{keypair}, \texttt{sign}, \texttt{verify} pro Algorithmus einzeln;
+    Signieren und Verifizieren erfolgen mit dem zuletzt erzeugten Schlüsselpaar
+  \item Ausgabe als CSV: \texttt{algorithm,operation,iteration,time\_ns}
+  \item Aufruf: \texttt{./pqc\_bench [iterationen] [ausgabe.csv]} (Standard: 100,
+    \texttt{pqc\_bench.csv})
+\end{itemize}
+
+\subsection{Ebene 2: Server-Integration --- \texttt{pdns/pdns/dnssecbench.cc} (neu)}
+
+Ein neues Kommandozeilen-Tool im PowerDNS-Baum (\texttt{noinst\_PROGRAMS}-Target
+\texttt{dnssecbench} in \texttt{Makefile.am}, zusätzlich im Meson-Build registriert), das
+den realen DNSSEC-Codepfad misst:
+
+\begin{itemize}
+  \item \textbf{Alle} im Server registrierten Algorithmen: RSASHA1 (5),
+    RSASHA1-NSEC3-SHA1 (7), RSASHA256 (8), RSASHA512 (10), ECDSAP256SHA256 (13),
+    ECDSAP384SHA384 (14), ED25519 (15), ED448 (16), MLDSA44 (18) sowie die neuen
+    FALCON512 (240) bis CROSSRSDP128 (245)
+  \item \textbf{Testnachricht}: kein beliebiger String, sondern die kanonische
+    \textbf{RRSIG-Signiermenge nach RFC~4034}, erzeugt mit der Server-Funktion
+    \texttt{getMessageForRRSET()} für das reale RRset
+    \texttt{www.example.testzonefirst. 60 IN A 127.0.0.1} --- also exakt die 82 Bytes, die
+    der Server beim Online-Signing einer echten Antwort durch die Crypto-Engine schiebt
+  \item Ablauf pro Algorithmus:
+    \begin{enumerate}
+      \item \texttt{create()}: 100$\times$ Schlüsselerzeugung, jede einzeln gemessen
+      \item \textbf{ISC-Roundtrip}: Schlüssel wird mit \texttt{convertToISC()}
+        serialisiert und in eine frische Engine geladen (\texttt{fromISCMap()}) --- so wie
+        der Server Schlüssel aus der Datenbank lädt
+      \item \texttt{sign()}: 100$\times$ Signatur der Signiermenge, einzeln gemessen
+      \item \texttt{verify()}: Verifikation mit einer Engine, die \textbf{nur den Public
+        Key} kennt (\texttt{makeFromPublicKeyString()}), wie ein Validator --- 100$\times$
+        einzeln gemessen; jede Verifikation wird auf Korrektheit geprüft
+    \end{enumerate}
+  \item Ausgabe: \texttt{dnssec\_bench.csv} (Messungen) und
+    \texttt{dnssec\_bench\_meta.csv} (Nummer, Name, Bits, Nachrichten-, Public-Key- und
+    Signaturgrößen pro Algorithmus)
+  \item Aufruf: \texttt{./dnssecbench [iterationen] [out.csv] [meta.csv]}
+\end{itemize}
+
+Ein Detail aus der Entwicklung: Die Source-Liste des Tools war zunächst von
+\texttt{speedtest} kopiert, das \texttt{opensslsigners.cc} nicht enthält --- dadurch fehlten
+die OpenSSL-Algorithmen im ersten Lauf. Nach Ergänzung von \texttt{opensslsigners.cc} und
+vollständigem Neu-Linken wurden alle 15 Algorithmen erfasst.
+
+\subsection{Auswertung und xlsx-Erzeugung --- \texttt{liboqs/poc/csv2xlsx.py}}
+
+Konvertierung der CSV-Rohdaten in eine Excel-Datei mit \texttt{openpyxl} (installiert im
+vorhandenen venv \texttt{/home/mark/Desktop/liboqs/venv}):
+
+\begin{lstlisting}
+liboqs/venv/bin/python csv2xlsx.py dnssec_bench.csv dnssec_bench.xlsx dnssec_bench_meta.csv
+\end{lstlisting}
+
+Die Datei \texttt{dnssec\_bench.xlsx} enthält drei Sheets:
+
+\begin{enumerate}
+  \item \textbf{Rohdaten} --- alle 4500 Einzelmessungen (15 Algorithmen $\times$ 3
+    Operationen $\times$ 100 Iterationen) mit Zeit in ns und µs; mit Autofilter und
+    eingefrorener Kopfzeile für eigene statistische Auswertungen
+  \item \textbf{Auswertung} --- Kennzahlen pro Algorithmus/Operation: $n$, Mittelwert,
+    Standardabweichung, Median, Minimum, 95-Perzentil, Maximum (in µs)
+  \item \textbf{Meta} --- Algorithmus-Nummer, Name, Bits, Größen der Signiermenge, Public
+    Keys und Signaturen
+\end{enumerate}
 
 \section{Benchmarking Auswertung}
 
@@ -330,6 +470,49 @@ eine hohe Wahrscheinlichkeit für implementierungsschwächen zeigt.
 Multivariate Verfahren wie SNOVA und MAYO haben oftmals gezeigt, trotz annahme sicher zu sein, signifikante Schwächen zu haben, wie z.B. das Verfahren \enquote{Rainbow},
 welches im Laufe des NIST Prozess vollständig gebrochen wurde \cite{beullensBreakingRainbowTakes2022}.
 
+\subsection{Ergebnisse}
+
+Tabelle~\ref{tab:ergebnisse} zeigt die Mittelwerte (100 Iterationen, in µs).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Algorithmus & keypair & sign & verify & Signaturgröße \\
+\midrule
+RSASHA256 (Baseline) & 65\,397 & 878       & 30  & 256 B \\
+ECDSAP256SHA256      & 26      & \textbf{35} & 94  & 64 B \\
+ED25519              & 25      & \textbf{27} & 82  & 64 B \\
+ED448                & 255     & 261       & 314 & 114 B \\
+MLDSA44              & 154     & 890       & 174 & 2\,420 B \\
+FALCON512 (liboqs)   & 8\,807  & 289       & \textbf{56} & 654 B \\
+MAYO1 (liboqs)       & 72      & 262       & 91  & 464 B \\
+SNOVAIK (liboqs)     & 176     & 518       & 161 & 528 B \\
+MQOM3GF16 (liboqs)   & 73      & 1\,078    & 945 & 3\,316 B \\
+SLHDSASHA2128S (liboqs) & 80\,135 & \textbf{620\,305} & 602 & 7\,856 B \\
+CROSSRSDP128 (liboqs)   & 29      & 1\,356    & 935 & 13\,152 B \\
+\bottomrule
+\end{tabular}
+\caption{Benchmark-Ergebnisse (Mittelwerte, 100 Iterationen, µs)}
+\label{tab:ergebnisse}
+\end{table}
+
+Wesentliche Beobachtungen:
+
+\begin{itemize}
+  \item \textbf{MAYO-1 und Falcon-512 signieren schneller als RSA-2048} (262/289~µs vs.\
+    878~µs); Falcon verifiziert mit 56~µs nahe am RSA-Niveau (30~µs) bei moderater
+    Signaturgröße (654~B).
+  \item \textbf{ML-DSA-44 zeigt eine hohe Streuung beim Signieren} (Standardabweichung
+    ca.\ 680~µs bei einem Mittelwert von ca.\ 890~µs) --- in den Rohdaten als Verteilung
+    analysierbar.
+  \item \textbf{SLH-DSA-SHA2-128s ist für Online-Signing ungeeignet}: ca.\ 620~ms pro
+    Signatur und ca.\ 80~ms pro Schlüsselerzeugung.
+  \item \textbf{RSA-Schlüsselerzeugung dominiert} (ca.\ 65~ms, rechtschiefe Verteilung:
+    Median ca.\ 50~ms).
+  \item \textbf{MQOM und CROSS} sind kryptografisch brauchbar (ca.\ 1~ms sign/verify),
+    erzeugen aber Signaturen jenseits der UDP-Praxisgröße und erfordern DNS über TCP.
+\end{itemize}
 
 \section{Dateiübersicht}
 
