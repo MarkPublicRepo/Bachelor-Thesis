@@ -10,14 +10,90 @@
 \label{section-poc}
 In einem Proof-of-Concept wird gezeigt wie die PQC-Signieralgorithmen in einen DNS-Server integriert werden können.
 
+Die Tabellen, Listen, mitsammt deren Inhalt in diesem Kapitel wurden von Kimi-K3 für den Bericht erstellt.
+
+\section{Durchführung des Projekts (Kapitel soll entfernt werden. Es soll in "Zielsetzung" integriert werden)}
+%Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
+Zur durchführung des PoC wurde mit der open-source Bibliothek liboqs (\url{https://github.com/open-quantum-safe/liboqs}) PQC in den DNS Server, powerDNS (\url{https://github.com/PowerDNS/pdns}) integriert und dessen Performance gemessen.
+Die Implementierung dieser des PoC und des benchmarkings wurde mit Hilfe des LLM Kimi-K3 geschrieben \cite{MoonshotaiKimiK3Hugging2026}.
+
+Das PoC ist ein Fork des powerDNS Servers.
+Es wurde eine neue Datei \enquote{oqssigners.cc} erstellt, sie bietet ein template für die PQC-Algorithmen.
+Die Datei dnssec.hh wurde um die enum-Werte 240-245 ergänzt.
+Die Dateien dbdnsseckeeper.cc und dnssecinfra.cc wurden angepasst, damit die Bits-default (128, NIST-Level 1) verfügbar sind.
+Noch zusätzlich wurden weitere Autotools hinzugefügt um die verwendung der neuen Algorithmen zu ermöglichen.
+Es wurden keine angepassten NSEC-Versionen implementiert, das PoC wurde auf die einfache Erweiterung der Signaturalgorithmen beschränkt.
+
+Die Signaturverfahren von DNSSEC wurden um folgende erweitert:
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
+        \hline
+        Algorithmus & ID & Security (Bit) & Länge öffentlicher Schlüssel (Byte)& Länge Signatur (Byte)\\
+        \hline
+        FALCON512 & 240 & 128 & 897 & 656\\
+        \hline
+        MAYO1 & 241 & 128 & 1456 & 464\\
+        \hline
+        SNOVAIK & 242 & 128 & 376 & 528\\
+        \hline
+        MQOM3GF16 & 243 & 128 & 64 & 3316\\
+        \hline
+        SLHDSASHA2128S & 244 & 128 & 32 & 7856\\
+        \hline
+        CROSSRSDP128 & 245 & 128 & 77 & 13152\\
+        \hline
+    \end{tabular}
+    \caption{PQC-Algorithmen im PoC}
+    \label{fig:PQC-in-PoC}
+\end{table}
+
+Die ID-Nummern wurden nach den freien Nummern der IANA gewählt.
+Das UOV-Verfahren kann nicht praktisch verwendet werden, weil der public key den Rahmen eines DNSKEY-Records (RDATA-Maximum: 65535 Byte) sprengt mit seinen 412KB.
+Manche dieser Verfahren liegen, mit der göße des öffentlichen Schlüssels, noch in der größenordnung, welches UDP zulässt, wie FALCON.
+Für CROSS z.B. ist TCP-fallback notwendig.
+Für das PoC wurde die minimalen Sicherheitsniveaus verwendet, die annahme ist, dass der Time-to-Live (TTL) Wert für einen DNSKEY, wie in Abbildung-\ref{fig:rrsig} von unter einer Stunde, einem Angriff standhalten sollte.
+Auch die geringste Sicherheitsstufe sollte bei einem modernen Kryptografischen Algorithmus hier standhalten.
+
+Das PoC, das benchmarking und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
+\begin{itemize}
+    \item https://github.com/MarkPublicRepo/powerDNS-PQC.git \textbf{Proof-of-Concept PowerDNS Server fork}
+    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark.git \textbf{Benchmarking}
+    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark-auswertung.git \textbf{Benchmarking Auswertung}
+\end{itemize}
+
 \section{Zielsetzung}
 Die Zielsetzung des Proof-of-Concept ist es zu zeigen, wie eine Implementierung der PQC-Signaturalgorithmen in einem echten Authoriative DNS-Server aussehen könnten.
 In diesem Proof-of-Concept wurden die standartisierten PQC-Signaturalgorithmen implementiert und weitere, die in der liboqs Bibliothek vorhanden sind, siehe Tabelle \ref{fig:PQC-in-PoC}.
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
+        \hline
+        Algorithmus & ID & Security (Bit) & Länge öffentlicher Schlüssel (Byte)& Länge Signatur (Byte)\\
+        \hline
+        FALCON512 & 240 & 128 & 897 & 656\\
+        \hline
+        MAYO1 & 241 & 128 & 1456 & 464\\
+        \hline
+        SNOVAIK & 242 & 128 & 376 & 528\\
+        \hline
+        MQOM3GF16 & 243 & 128 & 64 & 3316\\
+        \hline
+        SLHDSASHA2128S & 244 & 128 & 32 & 7856\\
+        \hline
+        CROSSRSDP128 & 245 & 128 & 77 & 13152\\
+        \hline
+    \end{tabular}
+    \caption{PQC-Algorithmen im PoC}
+    \label{fig:PQC-in-PoC}
+\end{table}
 
 Das Ziel war es, den Server um alle Funktionalitäten der klassischen Algorithmen, auf PQC zu erweitern.
 Dazu gehören: Algorithmus-Nummer, Namen, Schlüsselverwaltung über pdnsutil, Online-Signing zur Antwortzeit und Unterstützung des ISC-kompatiblen Schlüsselformats.
 
-Als Referenz Implementierung der PQC-Signaturalgorithmen wurde \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark/blob/main/poc/pqc_sig.c} verwendet.
+Die Verwendete PQC-Bibliothek ist (\url{https://github.com/open-quantum-safe/liboqs}) und der Authorative DNS-Server (\url{https://github.com/PowerDNS/pdns}).
+
+Als Referenz Implementierung der PQC-Signaturalgorithmen von liboqs wurde \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark/blob/main/poc/pqc_sig.c} verwendet.
 
 \section{Auswahl der Coding-KI}
 Zum Erstellen des PoC, sollte eine KI gewählt werden, mit der ein großes Projekt umgebaut werden kann und viele Abhängigkeiten berücksichtigt werden müssen, damit die Software noch funktioniert.
@@ -25,10 +101,10 @@ Ideal wäre deshalb ein möglichst großes Kontextfenster um einen möglichst gr
 Zudem ist ein Agenten System nützlich, um kleinere Teile der Software zu erstellen um im großen die Funktionalität zu gewährleisten.
 
 Kimi-K3 ist ein LLM, mit sehr großem Kontextfenster, von einer Millionen Token und ist auf long-horizon tasks und Agentenschwärme ausgelegt.
-Sie ist sehr gut geeignet für ein Projekt dieser Größe.
+Sie ist zusammen mit Kimi-Code sehr gut geeignet für ein Projekt dieser Größe \cite{MoonshotaiKimiK3Hugging2026,KimiCodeAI}.
 
 \section{DNSSEC-Architektur in PowerDNS}
-Der PowerDNS-Server verwendet eine abstrakte Klasse in C++ namens \texttt{DNSCryptoKeyEngine}.
+Der PowerDNS-Server verwendet eine abstrakte Klasse in C++ namens \texttt{DNSCryptoKeyEngine} (pdns/pdns/dnssecinfra.hh).
 Jedes Kryto-Backend verwendet \texttt{DNSCryptoKeyEngine::report()} mit ihrer Algorithmus-ID.
 Zu den Funktionen der Klasse gehören unter anderem:
 \begin{itemize}
@@ -51,7 +127,7 @@ Signatur-Cache macht dies praktikabel.
 \end{quote}
 
 \section{Evaluierung der PQC-Verfahren zur Implementierung}
-Dadurch dass die PQC-Verfahren sich in den Schlüssellängen sehr stark unterscheiden, ist es wichtig zu evaluieren welche dieser Verfahren alleine schon aus diesen Gründen ausgeschlossen werden müssen.
+Dadurch dass die PQC-Verfahren sich in den Schlüssellängen sehr stark unterscheiden, ist es wichtig zu evaluieren welche dieser Verfahren alleine schon aus diesen Gründen, wegen der limitierung der Paketgröße ausgeschlossen werden müssen.
 
 \begin{table}[h]
 \centering
@@ -74,10 +150,11 @@ cross\_rsdp\_128\_balanced           & 77 B     & 32 B     & 13152 B     & geeig
 
 Durch die Größe des Public Key von UOV muss dieser Algorithmus ausgeschlossen werden.
 Das RDATA-Maximum eines DNS-Record liegt bei 65535 Bytes, UOV übersteigt dies mit 412KB um mehr als das Sechsfache.
-UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: mqom, slh-dsa und cross auch nur mit TCP zu nutzen.
+UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: MQOM, SLH-DSA und CROSS auch nur mit TCP zu nutzen.
 
 \section{PQC-Erweiterung}
-PowerDNS wurde um die Funktionalität folgender PQC-Signaturalgorithmen erweitert:
+\subsection{Nummern und utilities}
+PowerDNS wurde um die Funktionalität in \texttt{pdns/pdns/dnssec.hh} um folgende PQC-Signaturalgorithmen erweitert:
 \begin{table}[h]
 \centering
 \begin{tabular}{rll}
@@ -101,7 +178,7 @@ Damit diese Nummern gültig sind, wurde das Enum \texttt{DNSSECAlgorithm} um die
 Zusätzlich wurde die Funktion \texttt{algorithm2name()} (Anzeigenamen) und \texttt{shorthand2algorithm()} (CLI-Aliase) um die neuen Algorithmen ergänzt.
 
 \subsection{PQC-Backend Signer}
-In Anlehnung an \texttt{sodiumsigners.cc} wurde eine generische Engine (pnds/pdns/oqssigners.cc) implementiert:
+In Anlehnung an \texttt{sodiumsigners.cc} wurde eine generische Engine (\texttt{pnds/pdns/oqssigners.cc}) implementiert:
 \begin{itemize}
   \item Ein \textbf{Deskriptor-Struct} (\texttt{OQSParams}) kapselt pro Algorithmus:
     DNSSEC-Nummer, Anzeigename, Längenkonstanten (Public Key, Secret Key, max.\ Signatur)
@@ -177,7 +254,7 @@ Folgend die in diesem Build verwendeten Build-Tools:
     den Testrunner
 \end{itemize}
 
-Wichtige Anmerkung zu Meson: Der Meon-Pfad wurde zwar implementiert, konnte aber nicht getestet werden, da Meson nicht auf dem Testsystem installiert war.
+Wichtige Anmerkung zu Meson: Der Meson-Pfad wurde zwar implementiert, konnte aber nicht getestet werden, da Meson nicht auf dem Testsystem installiert war.
 
 \section{Testen der Implementierung}
 \subsection{Kryptografie Algorithmen Test}
@@ -194,7 +271,7 @@ Testing algorithm 245(CROSSRSDP128): 'liboqs CROSS-rsdp-128-balanced' ... ok
 \end{lstlisting}
 
 \subsection{Live-Testing}
-Um live zu testen ob die Implementierung funktioniert, wurde für jeden Algorithmus eine eigene \texttt{pdns.conf}, \texttt{named.conf} und SQLite-DNSSEC-DB \texttt{dnssec.db} Datei angelegt mit \texttt{pdnsutil create-bind-db}.
+Um live zu testen ob die Implementierung funktioniert, wurde für jeden Algorithmus in \url{https://github.com/MarkPublicRepo/powerDNS-PQC/tree/main/test-pqc} eine eigene \texttt{pdns.conf}, \texttt{named.conf} und SQLite-DNSSEC-DB \texttt{dnssec.db} Datei angelegt mit \texttt{pdnsutil create-bind-db}.
 
 \begin{itemize}
   \item Sechs Testzonen (\texttt{falcon.pqc}, \texttt{mayo.pqc}, \texttt{snova.pqc},
@@ -210,60 +287,11 @@ Um live zu testen ob die Implementierung funktioniert, wurde für jeden Algorith
 Mit dem Befehl dig lassen sich alle Resource Records anzeigen und verfizieren ob es entsprechend richtig funktioniert hat.
 Durch testen hat sich gezeigt, dass die Implementierung wie erwartet funktioniert.
 
-\section{Durchführung des Projekts}
-%Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
-Zur durchführung des PoC wurde mit der open-source Bibliothek liboqs (\url{https://github.com/open-quantum-safe/liboqs}) PQC in den DNS Server, powerDNS (\url{https://github.com/PowerDNS/pdns}) integriert und dessen Performance gemessen.
-Die Implementierung dieser des PoC und des benchmarkings wurde mit Hilfe des LLM Kimi-K3 geschrieben \cite{MoonshotaiKimiK3Hugging2026}.
-
-Das PoC ist ein Fork des powerDNS Servers.
-Es wurde eine neue Datei \enquote{oqssigners.cc} erstellt, sie bietet ein template für die PQC-Algorithmen.
-Die Datei dnssec.hh wurde um die enum-Werte 240-245 ergänzt.
-Die Dateien dbdnsseckeeper.cc und dnssecinfra.cc wurden angepasst, damit die Bits-default (128, NIST-Level 1) verfügbar sind.
-Noch zusätzlich wurden weitere Autotools hinzugefügt um die verwendung der neuen Algorithmen zu ermöglichen.
-Es wurden keine angepassten NSEC-Versionen implementiert, das PoC wurde auf die einfache Erweiterung der Signaturalgorithmen beschränkt.
-
-Die Signaturverfahren von DNSSEC wurden um folgende erweitert:
-\begin{table}[htbp]
-    \centering
-    \begin{tabular}{|c|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
-        \hline
-        Algorithmus & ID & Security (Bit) & Länge öffentlicher Schlüssel (Byte)& Länge Signatur (Byte)\\
-        \hline
-        FALCON512 & 240 & 128 & 897 & 656\\
-        \hline
-        MAYO1 & 241 & 128 & 1456 & 464\\
-        \hline
-        SNOVAIK & 242 & 128 & 376 & 528\\
-        \hline
-        MQOM3GF16 & 243 & 128 & 64 & 3316\\
-        \hline
-        SLHDSASHA2128S & 244 & 128 & 32 & 7856\\
-        \hline
-        CROSSRSDP128 & 245 & 128 & 77 & 13152\\
-        \hline
-    \end{tabular}
-    \caption{PQC-Algorithmen im PoC}
-    \label{fig:PQC-in-PoC}
-\end{table}
-
-Die ID-Nummern wurden nach den freien Nummern der IANA gewählt.
-Das UOV-Verfahren kann nicht praktisch verwendet werden, weil der public key den Rahmen eines DNSKEY-Records (RDATA-Maximum: 65535 Byte) sprengt mit seinen 412KB.
-Manche dieser Verfahren liegen, mit der göße des öffentlichen Schlüssels, noch in der größenordnung, welches UDP zulässt, wie FALCON.
-Für CROSS z.B. ist TCP-fallback notwendig.
-Für das PoC wurde die minimalen Sicherheitsniveaus verwendet, die annahme ist, dass der Time-to-Live (TTL) Wert für einen DNSKEY, wie in Abbildung-\ref{fig:rrsig} von unter einer Stunde, einem Angriff standhalten sollte.
-Auch die geringste Sicherheitsstufe sollte bei einem modernen Kryptografischen Algorithmus hier standhalten.
-
-Das PoC, das benchmarking und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
-\begin{itemize}
-    \item https://github.com/MarkPublicRepo/powerDNS-PQC.git \textbf{Proof-of-Concept PowerDNS Server fork}
-    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark.git \textbf{Benchmarking}
-    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark-auswertung.git \textbf{Benchmarking Auswertung}
-\end{itemize}
 
 \section{Benchmarking Implementierung}
 Es wurden zwei Ebenen für das Benchmarking berücksichtigt.
 Ein Testprogramm um die liboqs-primitive zu messen und in einer CSV-Datei zu speichern.
-Eine Server-Integration als Kommandozeilen-Tool, im PowerDNS-Baum selbst (\texttt{pdns/dnssecbench.cc}).
+Eine Server-Integration als Kommandozeilen-Tool, im PowerDNS-Baum selbst (\texttt{pdns/pdns/dnssecbench.cc}).
 
 
 \subsection{Ebene 1: liboqs-Primitiven --- \texttt{liboqs/poc/pqc\_bench.c}}
@@ -514,9 +542,11 @@ Wesentliche Beobachtungen:
     erzeugen aber Signaturen jenseits der UDP-Praxisgröße und erfordern DNS über TCP.
 \end{itemize}
 
+\newpage
+
 \section{Dateiübersicht}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{p{7.5cm}p{7cm}}
 \toprule
@@ -536,7 +566,7 @@ Datei & Änderung \\
 \caption{Geänderte/neue Dateien im PowerDNS-Baum (\texttt{pdns/})}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{p{7.5cm}p{7cm}}
 \toprule
