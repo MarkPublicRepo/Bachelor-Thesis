@@ -39,15 +39,15 @@ Es muss berücksichtigt werden, dass dadurch aber keine Vertraulichkeit der Date
 
 \section{DNSSEC Resource Record Typen}
 Um eine PKI für DNS möglich zu machen, müssen zusätzlich neue RR und Schlüssel hinzukommen.
-Die wichtigsten sind, DNSKEY, RRSIG sowie DS und NSEC(3).
+Die wichtigsten sind, DNSKEY, RRSIG sowie DS und NSEC/NSEC3.
 
 \subsection{ZSK und KSK}
 Für DNSSEC sind zwei neue Schlüssel erforderlich:
 \begin{itemize}
     \item \textbf{Zone Signing Key (ZSK)} ein privater Schlüssel um die DNSKEY-Record der Zone zu signieren.
-    \item \textbf{Key Signing Key (KSK)} ein privater Schlüssel um den Schlüssel einer Zone (ZSK) zu signieren, dieser hat oftmals eine längere Gültigkeitsdauer als ein ZSK.
+    \item \textbf{Key Signing Key (KSK)} ein privater Schlüssel um den Schlüssel einer Zone (ZSK) zu signieren, dieser hat oftmals eine längere Gültigkeitsdauer als ein ZSK. Den Schlüssel auszutauschen benötigt ein Austausch mit der übergeordneten Zone.
 \end{itemize}
-Die beiden öffentlichen Schlüssel zum Verifizieren für ZSK und KSK sind im DNSKEY Record enthalten.
+Die beiden öffentlichen Schlüssel zum Verifizieren für ZSK und KSK sind im DNSKEY-Record enthalten.
 
 \subsection{DNS Public Key (DNSKEY)}
 Der öffentliche Schlüssel für die Zone. Mit diesem RR kann der Resolver die digitalen Signaturen der Zone prüfen.
@@ -73,7 +73,7 @@ In Abbildung-\ref{fig:rrsig} ist der Output von \textbf{dig example.com RRSIG} z
 
 \subsection{Delegation Signer (DS)}
 Verknüpft eine delegierte Kindzone mit der übergeordneten Zone.
-Es ist ein RR, der zum Schützen Delegierung verwendet wird.
+Es ist ein RR, der zum Schützen der Delegierung verwendet wird.
 Es gibt diesen RR auch für untergeordnete Delegierungssignaturgeber, sog. child delegation signer (CDS).
 \subsection{Next Secure (NSEC)}
 NSEC ist ein Beweis der nicht-Existenz einer Zone oder eines Domänennamens.
@@ -181,5 +181,5 @@ Die Post-Quantum Signatur Algorithmen gehen allerdings teilweise bereits in den 
 \end{table}
 %SPHINCS$^+$-SHAKE256-128s/128f/192s/192f/256s/256f-simple/robust & Hashbasiert & 32/48/64 Bytes & 8 080/16 976/17 064/35 664/29 792/49 216 Bytes\\
 
-Wie in Abbildung-\ref{fig:NIST-PQC-Standarts} zu sehen ist, sprengen bereits die kleinsten Signatur- und Schlüssellängen den Rahmen von einfachen UDP Paketen.
+Wie in Abbildung \ref{fig:NIST-PQC-Standarts} zu sehen ist, sprengen bereits die kleinsten Signatur- und Schlüssellängen den Rahmen von einfachen UDP Paketen.
 Jede der SPHINCS$^+$-Varianten kann mit mit den Hashfunktionen, SHAKE oder SHA betrieben werden \cite{Falcon,PQCRainbow,schwabeDilithium,computersecuritydivision3SubmissionsPostQuantum2017,bernsteinSPHINCSSignatureFramework2019}.
