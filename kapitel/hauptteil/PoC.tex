@@ -106,14 +106,14 @@ Das PoC, das benchmarking, die Referenz Implementierung und die Auswertung des B
 
 \section{Auswahl der Coding-KI}
 Zum Erstellen des PoC, sollte eine KI gewählt werden, mit der ein großes Projekt umgebaut werden kann und viele Abhängigkeiten berücksichtigt werden müssen, damit die Software noch funktioniert.
-Ideal wäre deshalb ein möglichst großes Kontextfenster um einen möglichst großes Teil der Software berücksichtigen zu können.
+Ideal wäre deshalb ein möglichst großes Kontextfenster um einen möglichst großen Teil der Software berücksichtigen zu können.
 Zudem ist ein Agenten System nützlich, um kleinere Teile der Software zu erstellen um im großen die Funktionalität zu gewährleisten.
 
 Kimi-K3 ist ein LLM, mit sehr großem Kontextfenster, von einer Millionen Token und ist auf long-horizon tasks und Agentenschwärme ausgelegt.
 Sie ist zusammen mit Kimi-Code sehr gut geeignet für ein Projekt dieser Größe \cite{MoonshotaiKimiK3Hugging2026,KimiCodeAI}.
 
 \section{DNSSEC-Architektur in PowerDNS}
-Der PowerDNS-Server verwendet eine abstrakte Klasse in C++ namens \texttt{DNSCryptoKeyEngine} (pdns/pdns/dnssecinfra.hh).
+Der PowerDNS-Server verwendet eine abstrakte Klasse in C++ namens \texttt{DNSCryptoKeyEngine} (\texttt{pdns/pdns/dnssecinfra.hh}).
 Jedes Kryto-Backend verwendet \texttt{DNSCryptoKeyEngine::report()} mit ihrer Algorithmus-ID.
 Zu den Funktionen der Klasse gehören unter anderem:
 \begin{itemize}
