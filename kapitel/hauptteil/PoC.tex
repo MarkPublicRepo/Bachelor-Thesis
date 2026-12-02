@@ -11,6 +11,7 @@
 In einem Proof-of-Concept wird gezeigt wie die PQC-Signieralgorithmen in einen DNS-Server integriert werden können.
 
 Die Tabellen, Listen, mitsammt deren Inhalt in diesem Kapitel wurden von Kimi-K3 für den Bericht erstellt.
+Sie wurde entweder komplett übernommen oder inhaltlich angepasst.
 
 \section{Durchführung des Projekts (Kapitel soll entfernt werden. Es soll in "Zielsetzung" integriert werden)}
 %Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
@@ -94,6 +95,14 @@ Dazu gehören: Algorithmus-Nummer, Namen, Schlüsselverwaltung über pdnsutil, O
 Die Verwendete PQC-Bibliothek ist (\url{https://github.com/open-quantum-safe/liboqs}) und der Authorative DNS-Server (\url{https://github.com/PowerDNS/pdns}).
 
 Als Referenz Implementierung der PQC-Signaturalgorithmen von liboqs wurde \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark/blob/main/poc/pqc_sig.c} verwendet.
+
+Das PoC, das benchmarking, die Referenz Implementierung und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
+\begin{itemize}
+    \item \url{https://github.com/MarkPublicRepo/powerDNS-PQC.git} \textbf{Proof-of-Concept PowerDNS Server fork}
+    \item \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark.git} \textbf{Benchmarking}
+    \item \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark-auswertung.git} \textbf{Benchmarking Auswertung}
+    \item \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark/blob/main/poc/pqc_sig.c} \textbf{Referenz Implementierung}
+\end{itemize}
 
 \section{Auswahl der Coding-KI}
 Zum Erstellen des PoC, sollte eine KI gewählt werden, mit der ein großes Projekt umgebaut werden kann und viele Abhängigkeiten berücksichtigt werden müssen, damit die Software noch funktioniert.
@@ -593,4 +602,5 @@ Pfad & Inhalt \\
     (\texttt{validate.cc}) ist zwar generisch kompatibel, wurde aber nicht Teil der Tests.
   \item UOV ist aufgrund der Public-Key-Größe (412~KB $>$ 65535~B RDATA-Maximum) im DNS
     grundsätzlich nicht darstellbar und wurde bewusst nicht integriert.
+  \item NSEC/NSEC3 wurde nicht für die neuen Algorithmen implementiert.
 \end{itemize}
