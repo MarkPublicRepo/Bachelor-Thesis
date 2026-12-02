@@ -38,12 +38,14 @@ Als digitalen signatur Standart zugelassen sind momentan CRYSTALS-Dilithium (ML-
 Zusätzliche Kandidaten für Digitale Signatur Schemas, die noch standartisiert werden sollen, sind noch in der Evalution.
 Am Anfang der dritten Runde waren noch  FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, und UOV vorhanden \cite{moodyStatusReportSecond2026}.
 
-\subsection{Crystals-Dilithium}
-Das von der NIST favorisierte Verfahren, es wurde unter anderem von Deutschen Kryptographen entwickelt und basiert auf der schwierigkeit den nächsten Gitterpunkt zu einem Punkt in einem Hochdimensionalem Gitter zu finden.
+\subsection{CRYSTALS-Dilithium}
+Das von der NIST favorisierte Verfahren.
+Es wurde unter anderem von Deutschen Kryptographen entwickelt und basiert auf der Schwierigkeit den nächsten Gitterpunkt von einem anderer Punkt aus, in einem Hochdimensionalem Gitter zu finden.
 Es wird ein Gleichungssystem aufgestellt für das eine Lösung mit kleinen Zahlen gefunden werden muss.
 Es basiert auf dem Short Integer Solution (SIS) Problem.
 Das Gleichungssystem, welches auch der öffentliche Schlüssel ist, enthält zudem kleine Fehler.
 Der private Schlüssel ist die Lösung dieses Gleichungssystems.
+
 Um aus der Einwegfunktion (aufstellen eines fehlerhaftes Gleichungssystems) ein valides Kryptosystem zu bauen, wird die sog. Fiat-Shamir Funktion angewandt.
 Wenn die Einwegfunktion sich auch mit Quantencomputern nicht effizient lösen lässt, ist das Verfahren durch die Fiat-Shamir-Transformation Quanten sicher \cite{schmehFiatShamirTransformation2026,schmehGitterbasierteAlgorithmen2026}.
 
@@ -62,24 +64,28 @@ Es muss ein höherdimensionales Gitter und eine schlechte Basis verwendet werden
 \textbf{Fa}st-Fourier \textbf{L}attice-based \textbf{Co}mpact Signatures over \textbf{N}TRU, kurz \textbf{FALCON}.
 Das einzige dieser Kryptosystem, welches mit Gleitkommzahlen rechnet.
 Es basiert auch auf dem Short Integer Solution (SIS) Problem über NTRU Gittern \cite{Falcon}.
+
 FALCON gilt aufgrund von Gleitkommazahlen, rekursiven Funktionen und mehreren diskreten Gaussverteilungen als schwerig zu implementieren.
 FALCON hat den Vorteil, dass es kleine Signaturen und öffentliche Schlüssel hat und das es schneller im verifizieren ist.
 Unter anderem nutzt es die Fast-Fourier-Transformation mit einer Superlinearen Laufzeitkomplexität von $O(n \log n)$ anstelle der Fourier-Transformation mit einer quadratischen Laufzeitkomplexität $O(n^2)$.\cite{nguyenFastFalconSignature2023,soniFALCON2021}
-Crystals-Dilithium und FALCON nutzen zur Verifikation \enquote{Fiat-Shamir with aborts}, welches ein challenge-response Verfahren ist\cite{LatticeSignaturesFiatShamir}.
+CRYSTALS-Dilithium und FALCON nutzen zur Verifikation \enquote{Fiat-Shamir with aborts}, welches ein challenge-response Verfahren ist\cite{LatticeSignaturesFiatShamir}.
 
 \subsection{SPHINCS$^+$}
 Ein konservatives Verfahren, welches auf der Sicherheit von Hashfunktionen aufbaut.
-Da Hashfunktionen gut erforscht sind und nicht anfällig sind durch Shor's Algorithmus und Grover's Algorithmus die Sicherheit nur bedingt beeinträchtigt, gelten sie als ziemlich sichere Alternative.
+Da Hashfunktionen gut erforscht sind und nicht anfällig für Shor's Algorithmus sind und Grover's Algorithmus die Sicherheit nur bedingt beeinträchtigt, gelten sie als ziemlich sichere Alternative.
 SPHINCS$^+$ ist eine modifizierte Version von SPHINCS und ein sogenanntes \enquote{zustandloses Signaturverfahren}.
 Es unterstützt die Hashfunktionen, SHAKE und SHA, zudem in unterschiedlichen Längen und als short oder fast.
 Intern funktioniert dieses Verfahren auch mit Merkle-Trees und dem HORST-few-times Signaturverfahren,
 dabei werden auch Schlüssel zufällig gewählt.
-Hashbasierte Verfahren haben den Vorteil dass sie, wie in Abbildung-\ref{fig:NIST-PQC-Standarts} zu sehen ist, kurze öffentliche Schlüssel, aber dafür sehr lange Signaturlängen haben \cite{soniHardwareArchitecturesPostQuantum2021,aumassonSeriousCryptographyPractical2018,bernsteinSPHINCSSignatureFramework2019,fussKryptographie2025}.
+
+Hashbasierte Verfahren haben den Vorteil dass sie, wie in Abbildung-\ref{fig:NIST-PQC-Standarts} zu sehen ist, kurze öffentliche Schlüssel haben.
+Dafür haben sie aber sehr lange Signaturlängen \cite{soniHardwareArchitecturesPostQuantum2021,aumassonSeriousCryptographyPractical2018,bernsteinSPHINCSSignatureFramework2019,fussKryptographie2025}.
 
 \section{weitere PQC-Signatur-Verfahren}
 \subsection{Rainbow}
 Rainbow ist ein multivariates Polynomiales Kryptosystem, welches eine Generalisierung des Oil and Vinegar scheme (UOV) ist.
 Das unterliegende Problem ist, dass ein multivariates Gleichungssystem von Polynomen über einem endlichen Feld ein NP-schweres Problem ist.
+
 Ein Gleichungssystem wie das folgende (aus serious cryptography\cite{aumassonSeriousCryptographyPractical2018}) mit vier unbekannten ist gegeben, um es zu lösen müssen alle vier unbekannten $x_1,x_2,x_3,x_4$ gefunden werden.
 \begin{align*}
 &x_1x_2\ +\ x_3x_4\ +\ x_2\ =\ 1\\
@@ -88,7 +94,9 @@ Ein Gleichungssystem wie das folgende (aus serious cryptography\cite{aumassonSer
 &x_2x_3\ +\ x_2x_4\ +\ x_1\ x_4\ =\ 0
 \end{align*}
 Solch ein Gleichungssystem zu lösen ist NP-schwer und lässt sich auch mit Quantencomputern nicht effizient lösen.
+
 Multivariate Kryptosysteme wurden bereits öfters gebrochen, trotz der Annahme sicher zu sein und die Berechnungen sich oft auch ressourcen lastig, auch wenn die Signaturen eher kurz sind, was dazu führt, dass der Einsatz dieser Systeme in der Praxis recht selten ist\cite{aumassonSeriousCryptographyPractical2018}.
+
 Das Rainbow kryptosystem wird beschrieben als eine mehrschichtige oil-and-vinegar konstruktion und dessen Generalisierung \cite{dingRainbowNewMultivariable2005}.
 Rainbow wurde im Laufe des NIST-Verfahrens vollständig gebrochen und soll nicht mehr verwendet werden.
 Es wurde gezeigt, dass sich der private Schlüssel durchschnittlich innerhalb 53 Stunden berechnen lässt \cite{beullensBreakingRainbowTakes2022}.
@@ -99,8 +107,10 @@ Hawk sein privater Schlüssel ist selbst eine Matrix und es nutzt als Signatur u
 
 Das Unternehmen Anthropic hat mit einer angepassten version ihres large language models \enquote{Mythos 6} (vor offiziellem Release) einen Angriff auf dieses Kryptosystem gebaut, welches innerhalb von 60 Stunden eine signifikaten Verbesserung des bisher besten Angriffs gefunden hat.
 Um dieses Projekt durchzuführen, wurde eine Sandbox Umgebung eingerichtet mit python, Sage und Zugang zu kryptografischen Publikationen, überwacht von einem menschlichen Operator mit einem Hintergrund in Theorethischer Informatik.
+
 Nach 60 Stunden und Kosten von 100.000\$ in Token, hat das System dessen Ergebnisse mittels einer verfikations pipeline verfiziert und dessen Ergebnisse präsentiert.
 Die bisher angenommene Sicherheit von HAWK-256 von $2^{64}$ lies sich auf $2^{38}$ reduzieren, das Team von HAWK spricht von einer ungefähren halbierung der Blockgröße um einen equivalenten privaten Schlüssel zu berechnen.
+
 Nach der entdeckung des Angriffs durch Anthropic wurde HAWK vom NIST Auswahlprozess zurückgezogen, weil HAWK kein konkurent mehr ist für derzeitige Gitter-basierte Kryptosysteme, trotz dass Anthropic diesen Angriff als \enquote{unpraktisch für größere Schlüssel} beschrieben hat \cite{DiscoveringCryptographicWeaknesses2026,Hawk,straznickasHAWKnKeyRecoveryReduces}.
 
 \subsection{SIKE}
@@ -110,7 +120,7 @@ Das Verfahren in irgendeiner Sicherheitsrelevanten Sicht zu verwenden, ist absol
 
 \subsection{SNOVA}
 Ein Multivariates Kryptosystem, welches auf dem Unbalanced Oil and Vinegar (UOV) Schema aufbaut.
-Dadurch dass es über nicht-kommutativen Ringen rechnet, soll es im gegensatz zu OUV hat es kürzere Schlüssellängen haben effizienter rechnen.
+Dadurch dass es über nicht-kommutativen Ringen rechnet, soll es im gegensatz zu OUV, kürzere Schlüssellängen haben und effizienter rechnen.
 SNOVA's Schlüssellängen für den öffentlichen Schlüssel und für die Signatur sind sogar kürzer als die von FALCON \cite{SNOVAPostQuantumDigital,saarinenPostQuantumCryptography15th2024}.
 
 \subsection{UOV}
