@@ -379,7 +379,7 @@ Die Datei \texttt{dnssec\_bench.xlsx} enthält drei Sheets:
 
 \section{Benchmarking Auswertung}
 
-Durch benchmarking der einzelnen Algorithmen, eines Ressource Record, für jeweils keypair, signieren und verifizieren für 100 iterationen, haben sich folgende Messwerte ergeben.
+Durch Benchmarking der einzelnen Algorithmen, eines Ressource Record, für jeweils keypair, signieren und verifizieren für 100 iterationen, haben sich folgende Messwerte ergeben.
 Zu beachten ist, dass wegen der starken Unterschiede in den Messergebnissen, für jede Auswertung eine logarithmische Skala erforderlich ist.
 
 \begin{table}[htbp]
@@ -389,14 +389,15 @@ Zu beachten ist, dass wegen der starken Unterschiede in den Messergebnissen, fü
     \label{fig:auswertung-keypair}
 \end{table}
 
-In Abbildung-\ref{fig:auswertung-keypair} lässt sich ablesen, dass die Laufzeit für die klassischen Verfahren die deutlich längste Laufzeit für keypair haben.
-Ebenso haben sie eine signifikant höhere Standartabweichung im Gegensatz zu den PQC-Signaturverfahren.
-Die längste Laufzeit hat allerdings SLHDSASHA2128S bei Keypair/Schlüsselerzeugung, mit 71496.01 µs im Mittel $\sigma^2$ gefolgt von RSASHA512 mit 71496.01 µs.
+In \ref{fig:auswertung-keypair} lassen sich die Laufzeiten von klassischen und PQC Verfahren sehen.
+Deutlich erkennbar ist, dass die klassischen Verfahren neben SLH-DSA, die deutlich längsten Laufzeiten zur Schlüsselerzeugung (keypair) haben.
+An den Boxplots lässt sich auch ablesen, dass die klassischen Verfahren, ebenso eine signifikant höhere Standartabweichung im Gegensatz zu den PQC-Signaturverfahren haben.
+Deutlich geringer ist FALCON512 im Gegensatz zu den klassischen Verfahren, aber mit einer höheren Standartabweichung als die restlichen PQC-Verfahren.
+
+Die längste Laufzeit hat SLHDSASHA2128S bei Keypair/Schlüsselerzeugung, mit 71496.01 µs im Mittel ($\sigma^2$) gefolgt von RSASHA512 mit 71496.01 µs.
 Was sich anhand der Boxplots gut ablesen lässt, ist das die klassischen Verfahren auch im unteren Bereich noch neben SLHDSASHA2128S die längsten Laufzeiten haben.
 Mit Abstand hat danach, hat FALCON512 die längste Laufzeit.
 Die Schnellsten Verfahren sind die Elliptische Kurven Varianten und der schnellste ist ED25519, was nicht überrascht, da dieser extra auf geschwindigkeit ausgelegt ist.
-
-\newpage
 
 \begin{table}[htbp]
     \centering
@@ -407,7 +408,8 @@ Die Schnellsten Verfahren sind die Elliptische Kurven Varianten und der schnells
 
 Auf den ersten Blick lässt sich in \ref{fig:auswertung-sign} die deutlich geringere Streuung im Gegensatz zu \ref{fig:auswertung-keypair} sehen.
 Bis auf ML-DSA44 liegt hier nur geringe Streuung vor.
-Unter den Post-quanten Verfahren sind , FALCON512, MAYO1, SNOVAIK, teilweise ML-DSA44 und MQOM3GF16 (annähern) so effizient wie die RSA Varianten.
+
+Unter den Post-quanten Verfahren sind , FALCON512, MAYO1, SNOVAIK und teilweise ML-DSA44 (annähern) so effizient wie die RSA Varianten, sie kommen aber trotzdem bei weitem nicht an ED25519 und ECDSAP256SHA256 heran.
 Ebenso wie bei der Schlüsselerzeugung, siehe \ref{fig:auswertung-keypair}, ist SLHDSASHA2128S, exponentiell langsamer als die restlichen Verfahren.
 
 \begin{table}[htbp]
@@ -418,16 +420,16 @@ Ebenso wie bei der Schlüsselerzeugung, siehe \ref{fig:auswertung-keypair}, ist 
 \end{table}
 
 Was Signaturverifikation angeht ist RSA weit vorne.
-Die beste Alternative ist FALCON, welches immer noch exponentiell schlechter ist, mit deutlich höherer Standartabweichung.
-Die Elliptischen Kurven Verfahren sind hier vergleichsweise deutlich langsamer als zur Schlüsselerzeugung und Signatur.
+Die beste Alternative ist FALCON, welche immer noch exponentiell schlechter ist und mit deutlich höherer Standartabweichung.
+Die Elliptischen Kurven Verfahren sind hier vergleichsweise deutlich langsamer als zu ihrer Schlüsselerzeugung und Signaturerstellung.
 
-Für DNSSEC speziell sind nicht alle Laufzeiten gleichwichtig.
-Einen Schlüssel muss der Herausgeber selbst erzeugen, er ist schließlich die \enquote{Person}, die dessen Identität beweisen muss.
-Ebenso ist das Signieren etwas, das durch offline signing geschehen kann.
-Was wirklich wichtig für den DNS service ist, ist dass die Signaturen effizient von DNS Dienst verfiziert werden können.
-Ebenso sind auch die Größen von privatem/öffentlichem- Schlüssel und Signatur.
-In dieser Hinsicht ist SLHDSASHA2128S in jeder Hinsicht der schlechteste Wahl, hashbasierte Verfahren haben den Vorteil dass sie auf der bekannten Sicherheit von Hashverfahren basieren\cite{aumassonSeriousCryptographyPractical2018},
-sind aber für DNSSEC der falsche Einsatz.
+Für DNSSEC speziell sind nicht alle Operationen gleich wichtig.
+Einen Schlüssel muss der Herausgeber selbst erzeugen, er ist schließlich die \enquote{Person}, dessen Identität beweisen werden muss.
+Ebenso ist das Signieren etwas, das durch offline-signing geschehen kann.
+Was wirklich wichtig für den DNS service ist, dass die Signaturen effizient vom DNS Dienst verfiziert werden können.
+Ebenso sind auch die Größen von privatem/öffentlichem- Schlüssel und Signatur wichtig.
+Abgesehen von Signaturverfikation, hat SLHDSASHA2128S wieder die längsten Laufzeiten.
+FALCON ist in der Schlüsselerzeugung im Gegensatz Signatur- Erstellung und Verifikation, hier eines der langsamsten PQC-Verfahren.
 
 \begin{table}[htbp]
     \centering
@@ -436,17 +438,14 @@ sind aber für DNSSEC der falsche Einsatz.
     \label{fig:auswertung-median}
 \end{table}
 
-Trotz dass SLHDSASHA2128S konsistent in Schlüsselerzeugung, Signieren und in Verifikation ist, sind die Laufzeiten im Vergleich zu allen anderen viel schlechter,
-wenn nicht die größe der Schlüssel den Algorithmus als Wahl für DNSSEC im vornherein ausschließt.
-CROSSRSDP128 und MQOM3GF16 liegen bei der Laufzeit für Verifikation stehen sogar noch schlechter als SLHDSASHA2128S da.
-Unter berücksichtigung der Schlüssel/Signatur- größen, der priorisierung von Signaturerstellung und besonders der Signaturverfikation,
-sind die Algorithmen, die noch in Frage kommen:
+In anbetracht der Messwerte und der größe von Schlüsseln und Signaturen, lassen sich die Algorithmen, die noch sich für die DNSSEC Ansprüche eignen, auf folgende reduzieren:
 \begin{itemize}
     \item ML-DSA44
     \item FALCON512
     \item MAYO1
     \item SNOVAIK
 \end{itemize}
+
 
 \begin{table}[htbp]
     \centering
@@ -455,16 +454,15 @@ sind die Algorithmen, die noch in Frage kommen:
     \label{fig:auswertung-variation}
 \end{table}
 
-Die Standartabweichung ist wichtig zu betrachten.
-Falls ein Algorithmus im Median effizient ist, aber dazu neigt stark auszuschlagen, kann das häufig Performance Kosten verursachen.
-Das ist die einzige im PoC betrachtete Kategorie, in der SLHDSASHA2128S gute Messwerte zeigt, anhand der anderen Messwerte, ist dieser aber bereits als Kriterium ausgeschlossen.
+Die Standartabweichungen \ref{fig:auswertung-variation} sind wichtig zu beachten.
+Falls ein Algorithmus im Median effizient ist, aber dazu neigt stark auszuschlagen, kann das unerwartete Performance Kosten verursachen.
 Die PQ-Signaturverfahren, die noch zu berücksichtigen sind, ML-DSA44, FALCON512, MAYO1 und SNOVAIK, haben folgende Ergebnisse.
 
-\textbf{ML-DSA44} hat zur Signaturerstellung deutlich die höchte Abweichung, die Verfikation gehört ebenso zu den höchsten.
-Wie in Abbildung-\ref{fig:auswertung-variation} deutlich wird, hat ML-DSA44 auch deutlich die höchte Abweichung, nicht zur unter post-quanten Verfahren.
+\textbf{ML-DSA44} hat zur Signaturerstellung die deutlich höchste Abweichung, die Verfikation gehört ebenso zu den höchsten.
+Wie in \ref{fig:auswertung-variation} deutlich wird, hat ML-DSA44 auch eine deutliche die höhere Abweichung, als die klassischen Verfahren.
 Dennoch ist auch die maximale Abweichung noch totellierbar.
 Ebenso ist die Verfikation die höchste Standartabweichung unter den vier.
-Dennoch akzeptabel, aus Abbildung-\ref{fig:auswertung-sign} lässt sich entnehmen, dass auch der worst-case noch gut ist.
+Dennoch akzeptabel, aus \ref{fig:auswertung-sign} lässt sich entnehmen, dass auch der worst-case noch gut ist.
 
 \textbf{FALCON512} hat die geringste Abweichung in der Signaturerstellung und in Verfikation.
 FALCON512 ist somit nicht nur das Verfahren, welches die geringe Performance einbüsungen bringt, sondern mit Signatur- und Schlüsselgröße lässt es sich auch weiterhin über UDP nutzen.
@@ -474,38 +472,6 @@ Mit vergleichweise kurzen Schlüssel- und Signaturlängen, ist es eine mögliche
 
 \textbf{SNOVAIK} hat im Vergleich zu FALCON512, geringe Laufzeiten aber dafür mehr Abweichung, bis auf Schlüsselerzeugung, was aber für DNSSEC nicht so wichtig ist.
 
-
-\subsection{Erkenntnisse des PoC}
-Durch die Berücksichtigung von Schlüssel- und Signaturlängen, sowie Laufzeit und abweichungen, sind die PQC-Signaturalgorithmen aus der libqos bibliothek die noch in Frage kommen, bezüglich Median und Standartabweichung:
-\begin{enumerate}
-    \item ML-DSA44
-    \item FALCON512
-    \item MAYO1
-    \item SNOVAIK
-\end{enumerate}
-Das BSI empfiehlt als PQC-Signatur alternative für DNSSEC, ML-DSA im Merkle-Tree-Ladder Modus zu nutzen.
-Durch die Auswertung des PoC hat sich ergeben, dass ML-DSA nicht die performanteste Alternative ist.
-ML-DSA schlägt zwar SNOVAIK, manchmal in der Signaturerstellung und dessen öffentlicher Schlüssel ist 144 Byte kürzer als der von MAYO1, ansonsten hat es aber die schlechtesten Werte in jedem Fall.
-Zusätzlich ist durch ML-DSA44 auch ein TCP-fallback notwendig, siehe Abbildung-\ref{fig:rrsig-ml-dsa44}.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=1.0\textwidth]{bilder/ml-dsa.png}
-    \caption{Screenshot, Wireshark captures eines RRSIG-Paketes mit ML-DSA44 Signatur}
-    \label{fig:rrsig-ml-dsa44}
-\end{figure}
-
-Für MAYO1, FALCON512 und SNOVAIK, ist immer noch UDP möglich.
-
-Da NIST den Merkle-Tree-Ladder Modus empfiehlt, wäre es in diesem Modus nur notwendig, hin- und wieder die Ladder selbst zu signieren, ansonsten wird gezieltes hashen verwendet.
-Wenn nur hin- und wieder die teure PQC-Signatur eingesetzt werden muss, macht das insgesamt keinen großen Unterschied welcher Algorithmus verwendet wird.
-Nach diesem Prinzip könnte sogar der SHA-DSA eingesetzt werden, sollte ML-DSA kryptoanalytische Schwächen aufweisen sollte.
-
-Dennoch zeigen MAYO1, SNOVAIK und FALCON512 bessere performance und könnte alle weiterhin mit UDP-only betrieben werden.
-Warum NIST diesen dennoch bevorzugt, könnte daran liegen dass FALCON durch dessen komplexe implementierung und häufige Verwendung von Zufallszahlengeneratoren,
-eine hohe Wahrscheinlichkeit für implementierungsschwächen zeigt.
-Multivariate Verfahren wie SNOVA und MAYO haben oftmals gezeigt, trotz annahme sicher zu sein, signifikante Schwächen zu haben, wie z.B. das Verfahren \enquote{Rainbow},
-welches im Laufe des NIST Prozess vollständig gebrochen wurde \cite{beullensBreakingRainbowTakes2022}.
 
 \subsection{Ergebnisse}
 
@@ -550,6 +516,45 @@ Wesentliche Beobachtungen:
   \item \textbf{MQOM und CROSS} sind kryptografisch brauchbar (ca.\ 1~ms sign/verify),
     erzeugen aber Signaturen jenseits der UDP-Praxisgröße und erfordern DNS über TCP.
 \end{itemize}
+
+\subsection{Erkenntnisse des PoC}
+Durch die Berücksichtigung von Schlüssel- und Signaturlängen, sowie Laufzeit und abweichungen, sind die PQC-Signaturalgorithmen aus der libqos bibliothek die noch in Frage kommen, bezüglich Median und Standartabweichung: ML-DSA44, FALCON512, MAYO1 und SNOVAIK.
+
+Durch die Auswertung des PoC hat sich ergeben, dass ML-DSA nicht die performanteste Alternative ist.
+ML-DSA schlägt zwar SNOVAIK, manchmal in der Signaturerstellung und dessen öffentlicher Schlüssel ist 144 Byte kürzer als der von MAYO1, ansonsten hat es aber die schlechtesten Werte in jedem Fall.
+Zusätzlich ist durch ML-DSA44 auch ein TCP-fallback notwendig, siehe \ref{fig:rrsig-ml-dsa44}.
+
+\newpage
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{bilder/ml-dsa.png}
+    \caption{Screenshot, Wireshark captures eines RRSIG-Paketes mit ML-DSA44 Signatur}
+    \label{fig:rrsig-ml-dsa44}
+\end{figure}
+
+Für MAYO1, FALCON512 und SNOVAIK, ist immer noch UDP möglich.
+
+Die NIST empfiehlt als PQC-Signatur alternative für DNSSEC, SLH-DSA im Merkle-Tree-Ladder Modus zu nutzen.
+Die NIST empfiehlt tatsächlich den ineffizientesten Algorithmus aus dem PoC als PQC-Signaturalgorithmus für DNSSEC zu verwenden.
+
+Da NIST den Merkle-Tree-Ladder Modus empfiehlt, wäre es in diesem Modus nur notwendig, hin- und wieder die Ladder selbst zu signieren, ansonsten wird gezieltes hashen verwendet (eine Erläuterung dazu in \ref{section-merkle-tree-ladder}).
+Wenn nur hin- und wieder die teure PQC-Signatur eingesetzt werden muss, macht das insgesamt keinen großen Unterschied welcher Algorithmus verwendet wird.
+
+Die NIST nennt SLH-DSA, weil dieser als konservativer Ansatz gesehen wird, der möglicherweise nicht ersetzt werden muss.
+Die NIST sucht daneben aber auch noch nach alternativen Algorithmen, die benutzt werden können, auf SLH-DSA soll zurückgegriffen werden, wenn die alternativen Algorithmen gebrochen werden.
+Des weiteren ist CRYSTALS-Dilithium standardisiert worden und eine angepasste Version von FALCON soll noch standardisiert werden \cite{freglyMerkleTreeLadder2023,regenscheidTransitionPostQuantumCryptography2026}.\\
+
+Dennoch zeigen MAYO1, SNOVAIK und FALCON512 bessere performance und könnten alle weiterhin mit UDP-only betrieben werden.
+Warum NIST SLH-DSA dennoch bevorzugt, könnte daran liegen dass FALCON durch dessen komplexe implementierung und häufige Verwendung von Zufallszahlengeneratoren,
+eine hohe Wahrscheinlichkeit für implementierungsschwächen zeigt.
+Multivariate Verfahren wie SNOVA und MAYO haben oftmals gezeigt, trotz annahme sicher zu sein, signifikante Schwächen zu haben, wie z.B. das Verfahren \enquote{Rainbow},
+welches im Laufe des NIST Prozess vollständig gebrochen wurde \cite{beullensBreakingRainbowTakes2022}.
+
+Wenn durch durch das PoC, Sieger hervorgehen sollen, dann wäre unter ML-DSA44, FALCON512, MAYO1 und SNOVAIK auszuwählen.
+Dadurch dass für ML-DSA44 für die Signatur, ein TCP-fallback für die RRSIG notwendig ist, scheidet ML-DSA44 aus.
+Gleiches gilt für SNOVAIK, FALCON512.
+Damit bleibt MAYO1 als einziger Kandidat stehen, der performant ist und SOA-, A- und DNSKEY-Records über UDP-only leiten kann.
 
 \newpage
 
