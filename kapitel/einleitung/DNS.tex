@@ -4,14 +4,13 @@ Im Internet kennen sich Computer über IP-Adressen.
 Da es für Menschen nicht realistisch ist, sich für jeden Computer, der angesprochen werden soll die IP-Adresse des Computers zu merken,
 gibt es das Domain Name System (DNS).
 Bevor es DNS gab, wurde eine HOSTS.TXT Datei verwendet, in der alle Namen der Computer festgehalten wurden.
-Weil durch die wachsende Größe des Internets die Anzahl nicht mehr überschaubar und das Heraussuchen der Namen zu uneffizient wurde,
-wurde DNS eingeführt.
+Weil durch die wachsende Größe des Internets die Anzahl nicht mehr überschaubar und das Heraussuchen der Namen zu ineffizient wurde, wurde DNS eingeführt.
 
-DNS ist ein System zu Umwandlung von IP-Adressen in Namen, die für Menschen lesbar und umgänglich sind.
-Ebenso kann DNS auch Namen in IP-Adressen umwandeln, was als reverse-DNS bezeichnet wird.
+DNS ist ein System verteiltes Namensauflösungssystem, das Domänennamen in IP-Adressen umwandelt, die für Menschen lesbar und umgänglich sind.
+Ebenso kann DNS auch IP-Adressen in Namen umwandeln, was als reverse-DNS bezeichnet wird.
 In \ref{fig:output-host-example.com} lässt sich sehen, dass zum Beispiel zu der IP-Adresse 104.20.23.154 der Computername example.com gehört.
 
-Mit \textbf{host example.com} lässt sich abrufen, zu welcher IP-Adresse die Domäne example.com gehört. Alternativ lässt sich dies auch mit z.B. \enquote{dig} auflösen.
+Mit \textbf{host example.com} lässt sich unter anderem abrufen, zu welcher IP-Adresse die Domäne example.com gehört. Alternativ lässt sich dies auch mit z.B. \enquote{dig} auflösen.
 Mit \enquote{dig example.com} enthält man einen Resource Record, worauf noch eingegangen wird.
 \begin{figure}[htbp]
   \centering
@@ -22,16 +21,17 @@ Mit \enquote{dig example.com} enthält man einen Resource Record, worauf noch ei
 
 DNS ist ein wichtiger Dienst um die Kommunikation im Internet zu ermöglichen. Meistens ist es sogar einer der ersten Dienste überhaupt, der die Kommunikation von Computern im Internet ermöglicht.\\
 
-\section{Domain Name Space und Ressource Records}
+\section{Domain Name Space und Resource Records}
 Der Domain Name Space (DNS-Namespace, (DNS-)Namensraum) beschreibt den kompletten Baum aller vorhandenen Domänen.
 
 Der DNS Baum teilt sich anhand dessen Domänen auf. Die oberste Domäne ist die sogenannte root-Domain und wird mit einem \enquote{.} gekennzeichnet.
 Unter der root-Domain liegen die Top-Level-Domains (TLD).
 In \ref{fig:dns-baum} sind com, de und org die TLDs, es sind immer die Domänen, die unmittelbar unter der root-Domain liegen.
-Die Knoten darunter, die keine Blätter sind, sind weitere Domänen, wenn sie weitere Kinder haben, wie in \ref{fig:dns-baum}, com, de, org und auch example.com, dann werden diese als Subdomänen bezeichnet.
+Die Knoten darunter, die keine Blätter sind, sind weitere Domänen, wenn sie weitere Kinder haben, wie in \ref{fig:dns-baum}, com, de, org und auch example.com, sind weitere Domänen.
+Die Domänen, www.example.com und mail.example.com sind Subdomänen von example.com.
 Jeder Bestandteil eines Domänennamens, zwischen zwei Punkten, wie in www.example.com, \enquote{www}, \enquote{example} und \enquote{com}, wird als Label bezeichnet.
 
-Wie die DNS-Server verteilt sind ist unterschiedlich, ihre Zuordnung ist rein logisch, Domänen-Server sind verteilte Datenbanksysteme und die einzelnen Computer können unterschiedlich auf der ganzen Welt verteilt sein \cite{baunComputernetzeKompaktPraxisorientierte2025}.
+Wie die DNS-Server verteilt sind ist unterschiedlich, ihre Zuordnung ist rein logisch, Namensserver-Server sind verteilte Datenbanksysteme und die einzelnen Computer können unterschiedlich auf der ganzen Welt verteilt sein \cite{baunComputernetzeKompaktPraxisorientierte2025}.
 
 % diese figure ist von claude generiert worden. Muss erwähnt werden!
 \begin{figure}[htbp]
@@ -60,17 +60,17 @@ for tree={
 \label{fig:dns-baum}
 \end{figure}
 
-Die Hirarchie der Domänen wird von rechts nach links gelesen.
+Die Hierarchie der Domänen wird von rechts nach links gelesen.
 Die jeweilige Zone kann mehrere Labels haben oder wiederum Subdomänen.
 Im Beispiel von \ref{fig:dns-baum} haben org und de, jeweils ein Label namens example.
 Das der Name example in beiden Domänen vorkommt, führt zu keinem Konflikt.
 Trotz dass der Name der Gleiche ist können beide unterschieden werden, weil beide nicht in der selben Domäne sind.
 Im Fall von der com Domäne ist example wieder eine Subdomäne, die die Labels \enquote{www} und \enquote{mail} besitzt.
 
-\subsection{Ressource Records}
+\subsection{Resource Records}
 
-Alle Knoten und Blätter beinhalten Informationen. Diese werden in Ressource Records gespeichert.
-Es gibt unterschiedliche Ressourcen mit unterschiedlichen Ressource Records, wie in \ref{tab:rr-types} zu sehen ist.
+Alle Knoten und Blätter beinhalten Informationen. Diese werden in Resource Records gespeichert.
+Es gibt unterschiedliche Ressourcen mit unterschiedlichen Resource Records. In \ref{tab:rr-types} sind einige davon zu sehen.
 \begin{table}[htbp]
   \centering
   \begin{tabular}{|c|c|}
@@ -91,7 +91,7 @@ Es gibt unterschiedliche Ressourcen mit unterschiedlichen Ressource Records, wie
     \hline
     PTR & pointer zu einem anderen Teil des Namensraumes\\
     \hline
-    SOA & Identifiziert den Beginn einer Authoritätszone\\
+    SOA & Identifiziert den Beginn einer authoritativen Zone\\
     \hline
     TXT & Reiner Text\\
     \hline
@@ -100,11 +100,11 @@ Es gibt unterschiedliche Ressourcen mit unterschiedlichen Ressource Records, wie
   \label{tab:rr-types}
 \end{table}
 
-In Ressource Records (RR) werden Informationen über die Domänen gespeichert.
+In Resource Records (RR) werden Informationen über die Domänen gespeichert.
 
 \section{Namensserver und Namensauflösung}
 Diese Server besitzen DNS Informationen über ihre Zone und über die anderen Namensserver im Namensraum, falls auf diese verwiesen werden soll.
-Der haupsächliche Zweck eines Namensservers ist die Nutzung der Daten, die in ihren Zonen vorliegen, um damit Anfragen beantworten zu können.
+Der hauptsächliche Zweck eines Namensservers ist die Nutzung der Daten, die in ihren Zonen vorliegen, um damit Anfragen beantworten zu können.
 Es gibt verschiedene Arten der Namensauflösung.
 
 Die einfachste Art von Anfrage für den Server ist eine \textbf{nicht-rekursive}. Auf diese Weise werden Anfragen nur anhand von lokalen Daten beantwortet.
@@ -121,7 +121,7 @@ Der Resolver übernimmt den gesamten Prozess, Anfragen zu stellen. Entweder bis 
 
 \section{Resolver}
 Sie sind die Schnittstelle zwischen dem Anwender Programm und dem DNS Server.
-Das Anwenderprogramm schickt eine Anfrage an der Resolver und dieser verarbeitet sie weiter.
+Das Anwenderprogramm schickt eine Anfrage an den Resolver und dieser verarbeitet sie weiter.
 Der Resolver selbst übernimmt die Verarbeitung der Anfrage zwischen dem DNS Dienst und dem Programm, welches die Antwort benötigt \cite{ietf-rfc-1034}.
 
 \section{Ablauf einer DNS-Abfrage}
@@ -146,9 +146,9 @@ Wenn ein Anwendungsprogramm eine DNS-Anfrage schickt, werden in den meisten Fäl
 \end{enumerate}
 Das Anwendungsprogramm kann nun mit der IP-Adresse mit dem Server eine Verbindung aufbauen \cite{WhatDNSLearning}.
 
-Interessant ist, dass diese Namensauflösung auch ohne rekursive Abfragen funktioniert. Es ist aber eleganter, bzw. einfacher für den Client.
+Die Namensauflösung würde auch ohne rekursive Abfragen funktioniert. Es ist aber einfacher für den Client.
 
 %DNS wurde entworfen möglichst leichtgewichtig zu sein, mit kleinen Paketen und wenig overhead (durch UDP), und dadurch auch geringeren Latenzen.
-%Das DNS Protokoll läuft standartmäßig auf UDP mit Port 53. TPC-fallback ist möglich, wenn die Nachrichten wegen der Größe fehlschlagen sollten, es ist aber auch möglich direkt DNS Pakete über TCP zu senden, mit gesetztem Bit\cite{ietf-rfc-1034,ServiceNameTransport}.
-%Die UPD Nachrichtengröße ist auf 512 Byte beschränkt, für DNS Nachrichten reicht das eigentlich aus\cite{ietf-rfc-1034,ietf-rfc-1035}.
+%Das DNS Protokoll läuft standardmäßig auf UDP mit Port 53. TPC-fallback ist möglich, wenn die Nachrichten wegen der Größe fehlschlagen sollten, es ist aber auch möglich direkt DNS Pakete über TCP zu senden, mit gesetztem Bit\cite{ietf-rfc-1034,ServiceNameTransport}.
+%Die UDP Nachrichtengröße ist auf 512 Byte beschränkt, für DNS Nachrichten reicht das eigentlich aus\cite{ietf-rfc-1034,ietf-rfc-1035}.
 %Die Domänen werden wie in \ref{fig:dns-baum} zu sehen ist, in einer Baumstruktur angeordnet.
