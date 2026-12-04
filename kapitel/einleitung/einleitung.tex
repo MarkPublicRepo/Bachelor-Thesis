@@ -2,7 +2,7 @@
 Durch die Fortschritte in der Entwicklung von Quantencomputern steigt die Notwendigkeit von kryptographischen Verfahren,
 die auch gegen Angriffe von Quantencomputern resistent sind.
 
-Verfahren für digitale Signaturen wie Diffie-Hellman, DSA, oder das ElGamal Signaturverfahren bauen auf dem diskreten Logarithmusproblem von großen Zahlen auf.
+Verfahren für digitale Signaturen wie DSA oder das ElGamal Signaturverfahren bauen auf dem diskreten Logarithmusproblem von großen Zahlen auf.
 
 Formal bedeutet das, wir haben eine zyklische Gruppe $\mathbb{Z}^*_p$ der Ordnung $p-1$ (wobei $p$ eine Primzahl ist).
 Wir brauchen ein primitives Element $\alpha \in \mathbb{Z}^*_p$ und ein weiteres Element $\beta \in \mathbb{Z}^*_p$.
@@ -14,7 +14,7 @@ Lässt sich $x$ durch den diskreten Logarithmus berechnen:
 \begin{align}
     x = \log_\alpha \beta \mod p
 \end{align}
-Für einen herkömmlichen Computer ist das ein schwieriges Problem zu berechnen.
+Für einen herkömmlichen Computer ist ein Algorithmus zum effizienten Berechnen des diskreten Logarithmus bislang nicht bekannt.
 
 Das Exponentieren ist einfach zu berechnen. Den Logarithmus bei großen Zahlen dagegen zu berechnen ist nicht so einfach.
 So etwas wird als Einwegfunktion bezeichnet \cite{paarKryptografieVerstaendlichLehrbuch2016}.
@@ -35,28 +35,26 @@ BIND9 unterstützt auch Kerberos zum Austausch von DNS Daten \cite{bind9-kerbero
 Auf das Thema Vertraulichkeit in DNS wird in dieser Bachelorarbeit nicht weiter eingegangen.\\
 
 In den 90er Jahren veröffentlichte Peter Shor eine Arbeit mit dem Titel \enquote{Polynomial-Time Algorithms for Prime Factorization
-and Discrete Logarithms on a Quantum Computer}. Darin zeigte er, dass es theoretisch möglich wäre, mit einem Quantencomputer
-diskrete Logarithmen und auch Primfaktorzerlegung \cite{shorPolynomialTimeAlgorithmsPrime1997} effizient zu berechnen. 
+and Discrete Logarithms on a Quantum Computer}. Darin bewies er, dass es möglich ist, mit einem fehlertolleranten Quantencomputer, von bestimmter größe,
+diskrete Logarithmen und auch Primfaktorzerlegung effizient zu berechnen \cite{shorPolynomialTimeAlgorithmsPrime1997}. 
 2024 wurde von dem Theoretischen Informatiker Oded Regev ein Algorithmus vorgestellt, der sogar nochmals effizienter ist als Shor's Algorithmus\cite{regevEfficientQuantumFactoring2024}.
 
-Durch klassische Computer es nicht bekannt, wie man effizient diskrete Logarithmen, elliptische Kurven oder Primfaktorzerlegung berechnen kann.
-Durch die Entdeckung von Shor's Algorithmus ist es aber nun theoretisch möglich, mit einem Computer diese Probleme effizient zu berechnen.
-
-Durch Quantenalgorithmen auf Quantencomputern entsteht die Möglichkeit, effizient die mathematischen Probleme zu berechnen, auf denen einige Verfahren der asymmetrischen Kryptografie basieren. Dadurch entstand wiederum die Notwendigkeit zur Entwicklung von Kryptografie, welche auch gegen Angriffe von Qunantencomputern resistent ist.
+Durch Quantenalgorithmen auf Quantencomputern entsteht die Möglichkeit, effizient die mathematischen Probleme zu berechnen, auf denen einige Verfahren der asymmetrischen Kryptografie basieren.
+Dadurch entstand wiederum die Notwendigkeit zur Entwicklung von Kryptografie, welche auch gegen Angriffe von Quantencomputern resistent ist.
 Verfahren der Post-Quanten-Kryptografie wurden bereits standardisiert, weitere befinden sich teilweise noch im NIST-Auswahlverfahren.
 
 Was DNSSEC betrifft, ist der wesentliche Unterschied von klassischen Verfahren und Post-Quanten-Kryptografie (PQC), dass PQC-Signaturen deutlich größere Schlüsselllängen haben.
-Die Schlüssellängen sind für das DNS Protokoll im Vergleich zu TLS beispielsweise besonders problematisch, da DNS standardmäßig über UDP läuft und eine maximale Paket Größe hat, die bei PQC schnell überschritten werden kann \cite{ietf-rfc-1034,ietf-rfc-1035}.\\
+Die Schlüssellängen sind für das DNS-Protokoll im Vergleich zu TLS beispielsweise besonders problematisch, da DNS standardmäßig über UDP läuft und eine maximale Paket Größe hat, die bei PQC schnell überschritten werden kann \cite{ietf-rfc-1034,ietf-rfc-1035}.\\
 Wie DNSSEC mit PQC Algorithmen umgehen kann, wie das NIST dieses Problem betrachtet, und wie es praktisch umgesetzt werden kann, ist die zentrale Fragestellung dieser Bachelorarbeit.\\
 
-Im ersten Kapitel, \ref{chapter-DNS} wird das DNS Prokoll kurz vorgestellt und dessen Funktionalität, welche für die Arbeit relevant ist.
+Im ersten Kapitel, \ref{chapter-DNS} wird das DNS-Protokoll kurz vorgestellt und dessen Funktionalität, welche für die Arbeit relevant ist.
 Anschließend wird in Kapitel \ref{section-DNSSEC} die DNSSEC Erweiterung vorgestellt und erläutert, um welche für diese Arbeit relevanten Funktionalitäten sie DNS erweitert.
 Danach wird in Kapitel \ref{section-Quantencomputer} grundlegend darauf eingegangen wie Quantencomputer funktionieren, und was sie von klassischen Computern unterscheidet.
 Eine kurze Einführung in Quantenalgorithmen und eine kurze Beschreibung von wichtigen Algorithmen wird in Kapitel \ref{section-Quantenalgorithmen} gegeben.
 Kapitel \ref{section-Post-Quanten-Kryptografie-algorithmen} stellt die standardisierten PQC Algorithmen vor und einige die zurzeit im NIST-Auswahlverfahren stehen, sowie ehemalige Kandidaten.
 Die vorgestellten Algorithmen sind entweder interessant, weil sie für DNSSEC geeignet sind. Oder auch weil sie ein gutes Beispiel für eine Klasse von Algorithmen sind, wie z.B. gitterbasiert wie CRYSTALS-Dilithium, FALCON oder multivariat wie Rainbow, UOV.
-Im laufe dieser Arbeit wurde ein Proof-of-Concept entwickelt, welches hier in Kapitel \ref{section-poc} vorgestellt und bewertet wird.
+Im Laufe dieser Arbeit wurde ein Proof-of-Concept entwickelt, welches hier in Kapitel \ref{section-poc} vorgestellt und bewertet wird.
 Das Proof-of-Concept ist ein umgebauter DNS Server, der die PQC-Algorithmen implementiert hat und PQC-DNSKEY nutzt. Dadurch lassen sich Paketlimitierungen und TCP-Fallback veranschaulicht zeigen.
 Ebenso ist durch die Auswertung eines Benchmarkings zu sehen, wie sich die verschiedenen Algorithmen in deren Performance unterscheiden.
-Es wird in folgenden Kapitel, Kapitel \ref{section-merkle-tree-ladder} der Merkle-Tree-Ladder Mode vorgestellt, der von der NIST für die Implementierung für eine PQC Lösung für DNSSEC empfohlen wird.
-Abschließend werden in Kapitel \ref{chapter-fazit} in einem Fazit die Erkenntnisse aus der Arbeit zusammengefasst. Weiterhin wird eine Sicht der aktuellen Lage von Quantencomputern gegeben und ein Ausglick, welche Chancen sich durch Quantenkryptografie bieten und zuletzt eine abschließende Zusammenfassung.
+Es wird im folgenden Kapitel, Kapitel \ref{section-merkle-tree-ladder} der Merkle-Tree-Ladder Mode vorgestellt, der von der NIST für die Implementierung für eine PQC Lösung für DNSSEC empfohlen wird.
+Abschließend werden in Kapitel \ref{chapter-fazit} in einem Fazit die Erkenntnisse aus der Arbeit zusammengefasst. Weiterhin wird eine Sicht der aktuellen Lage von Quantencomputern gegeben und ein Ausblick, welche Chancen sich durch Quantenkryptografie bieten und zuletzt eine abschließende Zusammenfassung.
