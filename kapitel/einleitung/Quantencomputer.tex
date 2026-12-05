@@ -24,7 +24,7 @@ Allerdings hat sich der Begriff Quantencomputer durchgesetzt.
 
 Zur Zeit dieser Arbeit (November 2026) stecken Quantencomputer noch in ihren Kinderschuhen.
 Es gibt bereits Fortschritte (wie IBM quantum error-correction code in 2024 \cite{LandmarkIBMError,smalleyWasIstQuantencomputing2025}) aber noch ist ein allgemeiner praktischer Einsatz von Quantencomputern nicht in Sicht.
-Das Jahr, in dem es die ersten funktionsfähigen Quantencomputer geben wird, wird als als Y2Q bezeichnet, der genaue Tag als Q-Day \cite{schmehQuantencomputer2026}.
+Das Jahr, in dem es die kryptoanalytisch relevanten Quantencomputer geben wird, wird als als Y2Q bezeichnet, der genaue Tag als Q-Day \cite{schmehQuantencomputer2026}.
 
 \newpage
 
@@ -41,7 +41,7 @@ In \ref{fig:quantencomputer} ist ein analoger 10-Qubit Quantencomputer für 8.5 
 \section{Qubits}
 Ein klassischer Computer arbeitet mit Bits.
 Bits können einen festen Wert von null oder eins annehmen.
-Ein Qubit andererseits ist ein Zustandsraum von $|0\rangle$ oder $|1\rangle$ Zuständen, die eine Wahrscheinlichkeit für $0$ oder $1$ ergeben, wenn sie gemessen werden.
+Ein Qubit andererseits ist ein Zustand von $|0\rangle$ oder $|1\rangle$ in einem komplexen Zustandsraum, der eine Wahrscheinlichkeit für $0$ oder $1$ ergeben, wenn sie gemessen werden.
 Ein Qubit wird als Linearkombination wie in \ref{eq:qubit} dargestellt, mit den Amplituden $\alpha$ und $\beta$.
 
 \begin{equation}
@@ -92,6 +92,7 @@ Wenn mehrere Qubits zusammen einen gemeinsamen Zustand besitzen, spricht man dav
 \end{equation}
 
 Auch bei einem acht-Qubit system wie in \ref{eq:acht-qubit}, müssen die einzelnen Wahrscheinlichkeiten wieder zusammen eins ergeben.
+Gatter sind immer unitäre Matrizen.
 \begin{align}
     &{\left|\alpha_0\right|}^2+{\left|\alpha_1\right|}^2+\dots+{\left|\alpha_{255}\right|}^2=1
 \end{align}
@@ -233,14 +234,18 @@ Die Entwicklung von NISQ-Quantencomputer basiert derzeit mehr auf Heuristiken al
 
 Zur Zeitspanne bis zu einem kryptoanalytisch relevanten Quantencomputer schreibt das BSI, dass Zukunftsprognosen oft genau 20 Jahre vor Eintritt eines Durchbruchs vorausgesagt werden. Durch neue Entwicklungen im Bereich der Quantum Low-Density Parity-Check Codes (qLDPC-Codes) könnte sich der Bereich sogar noch weiter
 bis auf etwa 10 Jahre verkürzen \cite{EntwicklungsstandQuantencomputer}.
-Das Unternehmen Gartner spricht sogar von einem Zeitraum von fünf bis zehn Jahren, bis zum Auftreten von fehlerkorrigierenden Quantencomputern.
-Das Mittel zwischen den breit gestreuten Zeitabschätzungen von 5-20 Jahren wären danach 12.5 Jahre.
+Das Unternehmen Gartner spricht sogar von einem Zeitraum von fünf bis zehn Jahren, bis zum Auftreten von fehlerkorrigierenden Quantencomputern \cite{WhatCIOsNeed}.
+Eine Abschätzung des Zeitraums ist schwierig, da teilweise auch andere Ziele als Maßstab genommen werden.
 
-Wenn im Mittel, von 12.5 Jahren bis zu einem kryptoanalytisch relevanten Quantencomputer ausgegangen wird, ist die Notwendigkeit von PQC bitter notwendig.
-Bereits in der Gegenwart ist das Sammeln von verschlüsselten Nachrichten relevant, da diese von Quantencomputern in einigen Jahren entschlüsselt werden könnten, sogenanntes \enquote{harvest now, decrypt later}.
-Für DNSSEC speziell ist das nicht der Fall, da die Signaturen in geringeren Zeitabständen erneuert werden. Das hiesse für Signaturen eher \enquote{collect now, forge later}.
-Für vertrauliche Nachrichten ist das ein größeres Problem, denn digitale Signaturen wie bei DNSSEC haben nur kurze Gültigkeitszeiten von Stunden bis Tagen.
-Dadurch ist die Gefahr von Signatur Fälschung ein geringeres Problem als das Entschlüsseln von gelagerten Nachrichten oder Angriffe auf die Implementierungen.
+Entscheidender als der genaue Zeitpunkt bis zum Q-Day ist die Migrationsdauer bis zur Umstellung auf PQC.
+Wenn die Zeit bis zur Umstellung auf PQC und die Zeit der Schutzdauer von Daten zusammen länger ist, bis zum Zeitpunkt eines kryptoanalytisch relevanten Quantencomputers, ist es bereits zu spät (Mosca's Ungleichung \cite{ivezicMoscasTheoremPostQuantum2019}).
+Für Vertrauliche Daten ist bereits in der Gegenwart das Sammeln von verschlüsselten Nachrichten relevant, da diese in einigen Jahren von Quantencomputern entschlüsselt werden könnten, was man als \enquote{harvest now, decrypt later} bezeichnet.
+
+Das Vorgehen nach \enquote{harvest now, decrypt later} ist für DNSSEC speziell nicht der Fall, da die Signaturen in geringeren Zeitabständen erneuert werden.
+In DNSSEC wird mit Signaturen die Echtheit der Daten bewiesen, es werden keine Vertraulichen Daten gelagert.
+Wenn ein Angreifer die Signatur fälschen kann, kann er eigene Pakete einschleusen, mit der Identität des richtigen Absenders.
+Dgitale Signaturen wie bei DNSSEC haben nur kurze Gültigkeitszeiten, das hilft aber nicht viel, denn vollständige Schlüssel rollover des Namensraumes brauchen immer noch lange.
+Daher ist die Zeit bis zur Umstellung auf PQC wichtiger als der Schutz von bereits bestehenden Daten.
 
 \newpage
 
