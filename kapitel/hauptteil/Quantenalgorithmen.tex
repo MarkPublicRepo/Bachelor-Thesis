@@ -265,7 +265,7 @@ Allerding lässt sich Simon's Problem mit probalistischen Algorithmen auch mit k
 
 \section{Grover's Algorithmus}
 Grover's Algorithmus ist in der Lage einen String in einem unstrukturierten Datensatz zu finden.
-Klassische Verfahren brauchen für n Strings, durchschnittlich $O(\frac{n}{2})$ Schritte um einen Eintrag zu finden, mit Grover's Algorithmus in das in nur $O(\sqrt{N})$ Schritten möglich.
+Klassische Verfahren brauchen für n Strings, durchschnittlich $O(\frac{N}{2})$ Schritte um einen Eintrag zu finden, mit Grover's Algorithmus in das in nur $O(\sqrt{N})$ Schritten möglich.
 Grover's Algorithmus lässt sich folgendermaßen definieren:
 \begin{problem}{Unstrukturierte Suche}
     \Input $f:\Sigma^n\to \Sigma$
@@ -310,12 +310,12 @@ Die Notation $H^{\otimes n}$ in \ref{eq:grover-operator} bedeutet, anwendung des
 Um diese Gleichung als Algorithmus zu verstehen, muss man sie von rechts nach links lesen.
 Die Schritte des Grover's Algorithmus kann wie folgt beschreiben:
 \begin{enumerate}
-    \item Initialisierung: n-Qubits werden mit $H^{\otimes n|0^n\rangle}$ initilisiert.
+    \item Initialisierung: n-Qubits werden mit $H^{\otimes n}|0^n\rangle$ initilisiert.
     \item Iteration: Der Grover Operator G, wird t-mal angewandt.
     \item Messung: Nach t iterationen, werden die Qubits gemessen, mit hoher Wahrscheinlichkeit auf Korrektheit gemessen.
 \end{enumerate}
 
-Für t wird $\frac{\pi}{4}\sqrt{n}$ verwendet, warum es diese Anzahl ist, soll nicht darauf eingegangen werden.
+Für t wird $\frac{\pi}{4}\sqrt{N}$ verwendet, warum es diese Anzahl ist, soll nicht darauf eingegangen werden.
 
 \subsection{Beispielhafte Anwendung}
 Abschließend ein Beispiel wie der Algorithmus schrittweise angewendet wird.
@@ -336,12 +336,21 @@ Nun wird der Grover Operator t-mal angewendet:
 \end{equation}
 
 Dann erfolgt die Messung und mit hoher Wahrscheinlichkeit sollte der String gefunden worden sein, falls dieser existiert.
-für $t\approx\frac{\pi}{4}\sqrt{n}$ haben wir eine Laufzeitkomplexität von $O(\sqrt{N})$, es wird vermutet dass es unmöglich ist, dieses Problem in weniger als $O(\sqrt{N})$ Schritten zu lösen \cite{groverFastQuantumMechanical1996}.
+für $t\approx\frac{\pi}{4}\sqrt{N}$ haben wir eine Laufzeitkomplexität von $O(\sqrt{N})$, es wird vermutet dass es unmöglich ist, dieses Problem in weniger als $O(\sqrt{N})$ Schritten zu lösen \cite{groverFastQuantumMechanical1996}.
 Dieses Problem lässt sich nicht mit randomisierten Algorithmen in $O(\sqrt{N})$ lösen.
 Dieser Algorithmus auf einem Quantencomputer, ist einem klassischen bei unstrukturierter Suche, überlegen.
 
+\subsection{Kryptoanalytische Relevanz}
+Das vollständige Durchsuchen eines Schlüsselraums entspricht einer unstrukturierten Suche.
+Dabei müssten für einen n-Bit Schlüssel, $2^n$ Fälle durchprobiert werden (ohne Geburtstagsparadoxon).
+Durch Grover's Algorithmus, liese sich das auf $\sqrt{2^n}$ reduzieren.
+Es kann einen Brute-Force-Angriff quadratisch beschleunigen, dieser Quantenvorteil ist aber gering für Schlüsselräume wie beispielsweise AES-256 mit $2^{256}$ Möglichkeiten, die sich dadurch auf $2^{128}$ reduzieren lassen.
+Das Problem lässt sich einfach lösen, indem man die Schlüssellängen vergrößert.
+
 \section{Shor's Algorithmus}
-Wegen diesem Algorithmus besteht die Notwendigkeit der Post-Quanten-Kryptografie und folglich diese Bachelorarbeit.
+Wegen diesem Algorithmus besteht die Notwendigkeit der Post-Quanten-Kryptografie.
+Mit Shors Algorithmus lassen sich ganze Zahlen faktorisieren und diskrete Logarithmen und Polynomialzeit berechnen.\\
+
 Shor's Algorithmus ist ein hybrider Algorithmus, teile davon werden klassisch berechnet und der rechenintensive Teil, nämlich das unterliegende Problem der Periodenfindung, wird auf einem Quantencomputer ausgeführt.
 
 Es ist möglich herauszufinden, ob eine Funktion periodisch ist oder nicht.
@@ -351,7 +360,7 @@ Wenn mit der Periode $\omega$ eine Funktion gesucht wird, für:
     \label{eq:shors-problem}
 \end{equation}
 Dann kann shor's Algorithmus, effizient die Periode $\omega$ finden, wenn diese existiert.
-Durch die Gleichung von \ref{eq:shors-problem} wird die Ähnlichkeit zu Simon's Problem sichbar, tatsächlich war Simon's Algorithmus auch eine Inspiration für Shor's Algorithmus.
+Durch die Gleichung von \ref{eq:shors-problem} wird die Ähnlichkeit zu Simon's Problem sichbar, tatsächlich war Simon's Algorithmus auch eine Inspiration für Shor's Algorithmus \cite{Seriouscrytography}.\\
 
 Um grob zu verstehen, wie Shor's Algorithmus funktioniert, wird das finden von Primfaktoren am Bespiel von $N=15$, $p=3$ und $q=5$ gezeigt.
 Angenommen wir wissen nur das $N=15$ ist, $p$ und $q$ sind unbekannt.
@@ -382,7 +391,7 @@ Nach der dritten Binomischen Formel, können wir es auch so umschreiben:
 \left(a^{r/2}-1\right)\left(a^{r/2}+1\right)=lN.
 \end{equation}
 
-Das bedeutet, es muss $p=gcd(a^2-1, N)\ \text{und}\ q=gcd(a^2+1, N)$ gelten, oder umgekehrt.
+Das bedeutet, es muss $p=gcd(a^{r/2}-1, N)\ \text{und}\ q=gcd(a^{r/2}+1, N)$ gelten, oder umgekehrt.
 
 Um den größten gemeinsamen Teiler zwischen zwei Zahlen, $a$ und $b$, zu nennen, verwenden wir die Bezeichnung $\gcd(a,b)$.
 \begin{algorithm}[htbp]
@@ -464,4 +473,31 @@ U_2|8\rangle&=|1\rangle\\
 &\vdots
 \end{align*}
 
-Im Anschluss wird eine Quanten-Fourier-Transformation auf die ersten Register angwendet, durch diese lassen sich Messwerte erzeugen, aus denen sich die Periodenlänge $r$ bestimmen lässt.
+Im Anschluss wird eine inverse Quanten-Fourier-Transformation auf die ersten Register angwendet, durch diese lassen sich Messwerte erzeugen, aus denen sich die Periodenlänge $r$ bestimmen lässt.
+
+\subsection{Bedeutung für DNSSEC}
+Mit Shors Algorithmus lassen sich aus den DNSKEYs die privaten Schlüssel für Digitale Signaturen, effizient berechnen und somit fälschen.
+Um mit einem Quantencomputer erfolgreich einen Angriff auf DNSSEC-Signaturen mit Shors Algorithmus durchführen zu können, sind für RSA schätzungsweise etwas weniger als 1 Million verrauschte (physische) Qubits notwendig um einen Schlüssel in unter einer Woche zu berechnen, nach Gidney \cite{gidneyHowFactor20482025}.
+
+Wenn einem Angreifer das möglich sein sollte, dann könnte er gefälschte Antworten erzeugen, die von Resolvern akzeptiert werden.
+Mit einem gefälschten ZSK würde das die ganze Zone betreffen.
+Auch cache-poisoning-Angriffe wären wieder möglich.
+
+\section{Zusammenfassung der Quantenalgorithmen}
+Tabelle~\ref{tab:algorithmen-zusammenfassung} fasst die für diese Arbeit relevanten Ergebnisse zusammen.
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{p{2.3cm}p{4.6cm}p{6.2cm}}
+        \toprule
+        Algorithmus & Vorteil gegenüber klassisch & Konsequenz für DNSSEC \\
+        \midrule
+        Shor & superpolynomiell bis exponentiell (Faktorisierung (RSA), diskreter Logarithmus) & RSA, ECDSA und EdDSA gebrochen, Ersatz durch PQC-Signatur Verfahren nötig\\
+        Grover & Quadratisch ($\sqrt{N}$ statt $N$) & Hash- und Schlüssellängen müssen verdoppelt werden.\\
+        Simon & Exponentiell, nur in Spezialfällen anwendbar & keine\\
+        Deutsch, Deutsch-Jozsa & Geringfügig. Gut als Lehrbeispiel & keine\\
+        \bottomrule
+    \end{tabular}
+    \caption{Quantenalgorithmen und ihre Bedeutung für DNSSEC}
+    \label{tab:algorithmen-zusammenfassung}
+\end{table}
