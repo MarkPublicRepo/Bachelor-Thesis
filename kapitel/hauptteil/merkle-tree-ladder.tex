@@ -101,6 +101,54 @@ for tree={
 \end{forest}
 }
 
+\newcommand{\achtPfadBaum}{
+\begin{forest}
+    for tree={
+        circle, draw, minimum size=2em,
+        l sep=20pt, s sep=10pt
+    }
+    [1:8, fill=yellow!35
+        [1:4, fill=yellow!35
+            [1:2, fill=blue!15
+                [1:1
+                    [1]
+                ]
+                [2:2
+                    [2]
+                ]
+            ]
+            [3:4, fill=yellow!35
+                [3:3, fill=yellow!35
+                    [3, fill=yellow!35]
+                ]
+                [4:4, fill=blue!15
+                    [4]
+                ]
+            ]
+        ]
+        [5:8, fill=blue!15
+            [5:6
+                [5:5
+                    [5]
+                ]
+                [6:6
+                    [6]
+                ]
+            ]
+            [7:8
+                [7:7
+                    [7]
+                ]
+                [8:8
+                    [8]
+                ]
+            ]
+        ]
+    ]
+\end{forest}
+}
+
+
 \newcommand{\siebenLadder}{
 \begin{tikzpicture}[
   rung/.style={rectangle, draw, minimum width=2.2em, minimum height=1.4em, fill=gray!10},

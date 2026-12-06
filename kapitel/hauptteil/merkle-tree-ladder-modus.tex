@@ -1,24 +1,38 @@
-\chapter{Merkle Tree Ladder (MTL) Modus}
+\section{Merkle Tree Ladder (MTL) Modus}
 \label{section-merkle-tree-ladder}
-Das NIST empfielt dieses Verfahren für den Einsatz von PQC in DNSSEC zu verwenden.
-Gründe dafür sind, dass Hash Verfahren gut untersucht sind, hashes sich noch in der akzeptaplen Länge von UDP Paketen befinden und nicht durch jede Änderung eine teure PQC-Signatur notwendig ist \cite{freglyMerkleTreeLadder2023}.\\
+Für DNSSEC sind große PQC-Sinaturen problematisch, mit overhead wird leicht die UDP-Paketgröße überschritte.
+Eine Möglichkeit dieses Problem zu umgehen, ist den Merkle Tree Ladder (MTL) Modus zu verwenden, dieser wird derzeit als IETF Draft spezifiziert \cite{freglyMerkleTreeLadder2023,harveyMerkleTreeLadder2026}.
+der MTL-Modus ist keine neues Signaturverfahren, sondern ein Betriebsmodus in dem sich Verfahren wie SLH-DSA, ML-DSA oder FN-DSA verwenden lassen.
+Es wird geziehltes Hashen verwendet und gelegentliches Signieren mit dem verwendeten Verfahren.
+Der Draft sieht Hashverfahren aus der SHA-2 oder SHAKE (eine aus SHA-3 abgeleitete Hashfunktion \cite{homeisterQuantumComputingVerstehen2015}) Familie vor.
 
-Anstelle davon jede Nachricht einzeln zu signieren, lassen sich die Nachrichten auch als, fortschreitende Folge von Nachrichten betrachten.
+\subsection{Prinzip des MTL}
+
+Anstelle davon jede Nachricht einzeln zu signieren, lassen sich die Nachrichten auch als, fortschreitende Folge von Nachrichten betrachten $M_1,M_2,\ldots,M_N$.
+Aus dieser Folge entsteht eine sog. \texttt{Ladder} $\Lambda_N$.
+Nur die Ladder wird mit dem teuren PQC-Signatur $\sigma$ signiert.
+Jede Nachricht wird über einen kurzen Merkle-Pfad (\emph{Authentication Path}) mit der Ladder verifiziert.
+Die Kosten der PQC-Signatur verteilen sich dann über mehrere Nachrichten.
 Das ist die Idee des MTL-Modus.
-Nicht nur PQC-Signaturen wie SLH-DSA oder CROSS verwenden intern Merkle-Trees, sonders wie lassen sich auch in sonstiger Software effizient einsetzen.
+Auch PQC-Signaturen wie SLH-DSA oder CROSS verwenden intern Merkle-Trees, sie wie lassen sich auch in sonstiger Software effizient einsetzen.
 Im Fall von DNSSEC, lässt sich damit ein effizientes Signatur Schema erstellen.
 
-Nicht jede neue Nachricht wird mit einem PQC-Algorithmus wie ML-DSA, FN-DSA oder SLH-DSA signiert.
-Es werden Nachrichten, jeh nach deren Anzahl in einem Baum \enquote{Rung} angeordnet. Die Bäume ergeben zusammen die \enquote{Ladder}. Diese Ladder wird dann mit einem Algorithmus wie ML-DSA signiert.
-Der Baum verwendet für Nachrichten eine PQC-sichere Hashfunktion mit dieser die Knoten der Nachrichten signiert werden \cite{freglyMerkleTreeLadder2023}.
-Die \enquote{Ladder}, die aus den einzelnen Bäumen besteht, wird dann nicht nach jeder neuen Nachricht signiert, sondern nur nach einer bestimmten Anzahl an Nachrichten wird der Rung mit dem PQC-Algorithmus neu signiert.
-Insgesamt verringert das den Aufwand zum Signieren, durch das hashen deutlich und es bleibt Quantensicher.
+\subsection{Aufbau des Merkle-Tree}
+Die Anzahl $N$ der Nachrichten wird in Binärstellung geschrieben.
+Für jedes gesetzte Bit entsteht durch dessen Stellenwert $2^k$, ein perfekter Binärbaum mit $2^k$ Blättern.
+Die Bäume werden von Links nach Rechts, von absteigender Größe angeordnet.
+Die Nachrichten werden der Reihe nach aufgenommen.
+Diese Bäume werden \emph{Rung} genannt.
+Die Ladder $\Lambda$ ist die Folge der Wurzelhashes aller Rungs.
 
-Folgendes Beispiel, behandelt den Fall, dass es sich um sieben Nachrichten handelt.
-Die Anzahl der Nachrichten wird in Binär umgewandelt, die Binärstellung gibt an wie viele Bäume es sind und wie groß sie sind.
-Als Beispiel werden sieben Nachrichten in einen Baum zusammengeführt. Durch die Umwandlung in Binär lässt sich ablesen $7_{10} = 111_{2}$, es sind drei Bits gesetzt,
-demnach gibt es drei Bäume. Das Höchstwärtige Bit ist vier, demnach enthält dieser Baum vier Elemente, der nächstgrößte Baum hat zwei Elemente und das letzte Bit gibt ein Element an.
-Für sieben Nachrichten sehen die Bäume, nach eigener Darstellung, folgendermaßen aus:
+Ein Knoten der die Hashes von $i$ bis $j$ bildet, hat den Hash $h_{i:j}$.
+Blätter haben den Hash $h_{i:i}=H(M_i)$, für innere Knoten gilt $h_{i:j}=H(h_{i:m}||h_{m+1:j})$ die Hashfunktion ist $H$ und es wird von der Mitte des $m$-Bereichs ausgegangen.
+Es gibt weitere Bedingungen nach denen entsprechend gehashet wird, zur Vereinfachung wird darauf nicht eingegangen.
+
+\subsection{Beispiel Merkle-Pfade}
+
+Für $N=7$ Nachrichten gilt $7_{10}=111_2$.
+Durch drei gesetzte Bits, ergeben sich drei Rungs, mit jeweils vier, drei und einem Blatt (\autoref{fig:merkle-tree}).
 
 \begin{figure}[htbp]
     \begin{subfigure}[b]{0.3\textwidth}
@@ -41,19 +55,19 @@ Für sieben Nachrichten sehen die Bäume, nach eigener Darstellung, folgenderma�
         \caption{Baum 001}
         \label{fig:thirdTree}
     \end{subfigure}
-    \caption{Binärbaume des Merkle-Baumes für sieben Nachrichten}
+    \caption{Binärbaume des Merkle-Baumes für sieben Nachrichten, aus eigener Darstellung nach \cite{harveyMerkleTreeLadder2026}}
     \label{fig:merkle-tree}
 \end{figure}
 
-Unterstützte Hash Funktionen sind aus der SHAKE oder SHA2 Familie.\cite{harveyMerkleTreeLadder2026}
 Es werden folgende Hashes $h$ für die Knoten und Blätter mit der Hashfunktion $H$ berechnet:
 \begin{align}
-&h_{1}=H(1);\ h_{2}=H(2);\ h_{3}=H(3);\ h_{4}=H(4);\ h_{5}=H(5);\ h_{6}=H(6);\ h_{7}=H(7)\\
-&h_{1:2}=H(h_{1}||h_{2});\ h_{3:4}=H(h_{3}||h_{4});\ h_{5:6}=H(h_{5}||h_{6});\ h_{7:7}=H(7)
+    &h_{i:i} = H(M_i), \quad i = 1, \dots, 7 \\
+    &h_{1:2} = H(h_{1:1} \parallel h_{2:2}); \ h_{3:4} = H(h_{3:3} \parallel h_{4:4}); \ h_{5:6} = H(h_{5:5} \parallel h_{6:6}) \\
+    &h_{1:4} = H(h_{1:2} \parallel h_{3:4})
 \end{align}
 \cite{cooperRecommendationStatefulHashBased2020a}
 
-Die Ladder $\Lambda_{7}$ sieht so aus:
+Die Ladder $\Lambda_{7}$ aus den Wurzelhashes der drei Rungs, sieht so aus:
 \begin{figure}[hbtp]
     \centering
     \siebenLadder
@@ -62,7 +76,8 @@ Die Ladder $\Lambda_{7}$ sieht so aus:
 \end{figure}
 
 Die Ladder wird dann mit einer PQC-Signatur $\sigma$ wie ML-DSA oder SLH-DSA signiert. Die Signatur $\sigma(\Lambda_{N})$ wird nach $N$ Nachrichten ausgeführt, nicht nach jeder einzelnen, weil dann wäre keine Performance verbesserung vorhanden.
-Wenn eine weitere Nachricht aufgenommen wird, erhöht sich die Gesammtzahl auf acht. Dann ändert sich die Baumstruktur mit $8_{10} = 1000_{2}$ folgendermaßen:
+Wenn eine weitere Nachricht aufgenommen wird, erhöht sich die Gesammtzahl auf acht $8_{10}=1000_2$.
+Das neue Blatt verschmilzt mit $h_{7:7}$ zu $h_{7:8}$, dieser Knoten mit $h_{5:6}$ zu $h_{5:8}$ und dieser mit $h_{1:4}$ 
 
 \begin{figure}[htbp]
     \centering
@@ -73,8 +88,8 @@ Wenn eine weitere Nachricht aufgenommen wird, erhöht sich die Gesammtzahl auf a
 
 Hashes werden berechnet:
 \begin{align}
-    &h_8=H(h_8)\\
-    &h_{7:8}=H(h_8);\ h_{5:8}=H(h_{5:6}||h_{7:8})\ h_{1:8}=H(h_{1:4}||h_{5:8})
+    &h_{8:8} = H(M_8); \ h_{7:8} = H(h_{7:7} \parallel h_{8:8}) \\
+    &h_{5:8} = H(h_{5:6} \parallel h_{7:8}); \ h_{1:8} = H(h_{1:4} \parallel h_{5:8})
 \end{align}
 
 Die Ladder $\Lambda_{8}$ sieht nun so aus:
@@ -88,9 +103,38 @@ Die Ladder $\Lambda_{8}$ sieht nun so aus:
 Die Hashes müssen nicht alle neu berechnet werden, nur diejenigen die betroffen sind. Die Berechnungen der Hashes und der Signatur sind hier vereinfacht dargestellt, das Prinzip ist aber dass durch zusätzliche Nachrichten nicht alles neu berechnet werden muss
 und die Berechnungen der Hashfunktionen sind performanter als die Signatur.
 
-Die Merkle-Tree-Ladder besteht aus einem Wald von Binärbaumen, die Baume können aber nicht genau die Domänen abbilden.
-Folgend, ein Beweis durch Wiederspruch, dass eine Domäne nicht immer durch einen Merkle-Tree abgebildet werden kann.
+%Die Merkle-Tree-Ladder besteht aus einem Wald von Binärbaumen, die Baume können aber nicht genau die Domänen abbilden.
+%Folgend, ein Beweis durch Wiederspruch, dass eine Domäne nicht immer durch einen Merkle-Tree abgebildet werden kann.
 
+\subsection{Signieren und Authentifizieren}
+Die Ladder wird nicht nach jeder neuen Nachricht signiert, sondern in festgelegten Abständen.
+\begin{equation}
+    \sigma = \mathrm{Sign}(sk,\ \Lambda_N)
+\end{equation}
+Wenn nach jeder neuen Nachricht die Ladder signiert werden würde, dann würde es keinen Vorteil bringen.
+
+Um eine Nachricht M prüfen zu können, wird der Authentification Path benötigt.
+Das sind die Hashes der Geschwisterknoten auf dem Weg vom Blatt $i$ zur Wurzel des Rungs, der $M_i$ enthält.
+Abbildung~\ref{fig:mtl-pfad} zeigt das für $M_3$ in $\Lambda_8$.
+Der Pfad besteht aus $h_{4:4}$, $h_{1:2}$ und $h_{5:8}$, also aus drei Hashes.
+
+\begin{figure}[htbp]
+    \centering
+    \achtPfadBaum
+    \caption{Authentication Path für $M_3$ in $\Lambda_8$. Gelb sind die bei der Verifikation berechneten Knoten, blau die Hashes des Pfades.}
+    \label{fig:mtl-pfad}
+\end{figure}
+
+Die Verifikation läuft in vier Schritten ab:
+\begin{enumerate}
+    \item Der Verifizierer berechnet $h_{3:3} = H(M_3)$.
+    \item Er kombiniert diesen Hash schrittweise mit den Pfadelementen zu $h_{3:4}$, $h_{1:4}$ und $h_{1:8}$.
+    \item Er vergleicht den berechneten Wurzelhash mit dem passenden Eintrag der Ladder.
+    \item Er prüft die Signatur $\sigma$ der Ladder mit dem öffentlichen Schlüssel.
+\end{enumerate}
+Die Nachricht gilt nur dann als authentisch, wenn Schritt 3 und Schritt 4 erfolgreich sind \cite{harveyMerkleTreeLadder2026}.
+
+\begin{comment}
 \newtheorem{satz}{Satz}
 \newtheorem{bem}{Bemerkung}
 
@@ -128,3 +172,9 @@ Somit ist der Baum in \ref{fig:DNS-Domänenbaum} kein gültiger Rung.
 \end{proof}
 
 Die Struktur der Merkle-Tree-Ladder entsteht nach der Anzahl von Nachrichten, die darin liegen, sie entspricht nicht der der (Sub-) Domäne.
+\end{comment}
+
+\subsection{Merkle-Trees und der DNS-Namensraum}
+Ein Rung kann nicht immer genau einen Namensraum, mit Domänen und Subdomänen abbilden.
+Damit das möglich wäre, müsste ein DNS-Namensraum immer die Struktur eines perfekten Binärbaums haben.
+Die Struktur der Bäume kann deshalb vollständig verschieden sein.
