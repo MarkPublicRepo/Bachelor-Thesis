@@ -13,59 +13,59 @@ In einem Proof-of-Concept wird gezeigt wie die PQC-Signieralgorithmen in einen D
 Die Tabellen, Listen, mitsammt deren Inhalt in diesem Kapitel wurden von Kimi-K3 für den Bericht erstellt.
 Sie wurde entweder komplett übernommen oder inhaltlich angepasst.
 
-\section{Durchführung des Projekts (Kapitel soll entfernt werden. Es soll in "Zielsetzung" integriert werden)}
-%Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
-Zur durchführung des PoC wurde mit der open-source Bibliothek liboqs (\url{https://github.com/open-quantum-safe/liboqs}) PQC in den DNS Server, powerDNS (\url{https://github.com/PowerDNS/pdns}) integriert und dessen Performance gemessen.
-Die Implementierung dieser des PoC und des benchmarkings wurde mit Hilfe des LLM Kimi-K3 geschrieben \cite{MoonshotaiKimiK3Hugging2026}.
-
-Das PoC ist ein Fork des powerDNS Servers.
-Es wurde eine neue Datei \enquote{oqssigners.cc} erstellt, sie bietet ein template für die PQC-Algorithmen.
-Die Datei dnssec.hh wurde um die enum-Werte 240-245 ergänzt.
-Die Dateien dbdnsseckeeper.cc und dnssecinfra.cc wurden angepasst, damit die Bits-default (128, NIST-Level 1) verfügbar sind.
-Noch zusätzlich wurden weitere Autotools hinzugefügt um die verwendung der neuen Algorithmen zu ermöglichen.
-Es wurden keine angepassten NSEC-Versionen implementiert, das PoC wurde auf die einfache Erweiterung der Signaturalgorithmen beschränkt.
-
-Die Signaturverfahren von DNSSEC wurden um folgende erweitert:
-\begin{table}[htbp]
-    \centering
-    \begin{tabular}{|c|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
-        \hline
-        Algorithmus & ID & Security (Bit) & Länge öffentlicher Schlüssel (Byte)& Länge Signatur (Byte)\\
-        \hline
-        FALCON512 & 240 & 128 & 897 & 656\\
-        \hline
-        MAYO1 & 241 & 128 & 1456 & 464\\
-        \hline
-        SNOVAIK & 242 & 128 & 376 & 528\\
-        \hline
-        MQOM3GF16 & 243 & 128 & 64 & 3316\\
-        \hline
-        SLHDSASHA2128S & 244 & 128 & 32 & 7856\\
-        \hline
-        CROSSRSDP128 & 245 & 128 & 77 & 13152\\
-        \hline
-    \end{tabular}
-    \caption{PQC-Algorithmen im PoC}
-    \label{fig:PQC-in-PoC}
-\end{table}
-
-Die ID-Nummern wurden nach den freien Nummern der IANA gewählt.
-Das UOV-Verfahren kann nicht praktisch verwendet werden, weil der public key den Rahmen eines DNSKEY-Records (RDATA-Maximum: 65535 Byte) sprengt mit seinen 412KB.
-Manche dieser Verfahren liegen, mit der göße des öffentlichen Schlüssels, noch in der größenordnung, welches UDP zulässt, wie FALCON.
-Für CROSS z.B. ist TCP-fallback notwendig.
-Für das PoC wurde die minimalen Sicherheitsniveaus verwendet, die annahme ist, dass der Time-to-Live (TTL) Wert für einen DNSKEY, wie in Abbildung-\ref{fig:rrsig} von unter einer Stunde, einem Angriff standhalten sollte.
-Auch die geringste Sicherheitsstufe sollte bei einem modernen Kryptografischen Algorithmus hier standhalten.
-
-Das PoC, das benchmarking und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
-\begin{itemize}
-    \item https://github.com/MarkPublicRepo/powerDNS-PQC.git \textbf{Proof-of-Concept PowerDNS Server fork}
-    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark.git \textbf{Benchmarking}
-    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark-auswertung.git \textbf{Benchmarking Auswertung}
-\end{itemize}
-
+%\section{Durchführung des Projekts (Kapitel soll entfernt werden. Es soll in "Zielsetzung" integriert werden)}
+%%Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
+%Zur durchführung des PoC wurde mit der open-source Bibliothek liboqs (\url{https://github.com/open-quantum-safe/liboqs}) PQC in den DNS Server, powerDNS (\url{https://github.com/PowerDNS/pdns}) integriert und dessen Performance gemessen.
+%Die Implementierung dieser des PoC und des benchmarkings wurde mit Hilfe des LLM Kimi-K3 geschrieben \cite{MoonshotaiKimiK3Hugging2026}.
+%
+%Das PoC ist ein Fork des powerDNS Servers.
+%Es wurde eine neue Datei \enquote{oqssigners.cc} erstellt, sie bietet ein template für die PQC-Algorithmen.
+%Die Datei dnssec.hh wurde um die enum-Werte 240-245 ergänzt.
+%Die Dateien dbdnsseckeeper.cc und dnssecinfra.cc wurden angepasst, damit die Bits-default (128, NIST-Level 1) verfügbar sind.
+%Noch zusätzlich wurden weitere Autotools hinzugefügt um die verwendung der neuen Algorithmen zu ermöglichen.
+%Es wurden keine angepassten NSEC-Versionen implementiert, das PoC wurde auf die einfache Erweiterung der Signaturalgorithmen beschränkt.
+%
+%Die Signaturverfahren von DNSSEC wurden um folgende erweitert:
+%\begin{table}[htbp]
+%    \centering
+%    \begin{tabular}{|c|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
+%        \hline
+%        Algorithmus & ID & Security (Bit) & Länge öffentlicher Schlüssel (Byte)& Länge Signatur (Byte)\\
+%        \hline
+%        FALCON512 & 240 & 128 & 897 & 656\\
+%        \hline
+%        MAYO1 & 241 & 128 & 1456 & 464\\
+%        \hline
+%        SNOVAIK & 242 & 128 & 376 & 528\\
+%        \hline
+%        MQOM3GF16 & 243 & 128 & 64 & 3316\\
+%        \hline
+%        SLHDSASHA2128S & 244 & 128 & 32 & 7856\\
+%        \hline
+%        CROSSRSDP128 & 245 & 128 & 77 & 13152\\
+%        \hline
+%    \end{tabular}
+%    \caption{PQC-Algorithmen im PoC}
+%    \label{fig:PQC-in-PoC}
+%\end{table}
+%
+%Die ID-Nummern wurden nach den freien Nummern der IANA gewählt.
+%Das UOV-Verfahren kann nicht praktisch verwendet werden, weil der public key den Rahmen eines DNSKEY-Records (RDATA-Maximum: 65535 Byte) sprengt mit seinen 412KB.
+%Manche dieser Verfahren liegen, mit der göße des öffentlichen Schlüssels, noch in der größenordnung, welches UDP zulässt, wie FALCON.
+%Für CROSS z.B. ist TCP-fallback notwendig.
+%Für das PoC wurde die minimalen Sicherheitsniveaus verwendet, die annahme ist, dass der Time-to-Live (TTL) Wert für einen DNSKEY, wie in Abbildung-\ref{fig:rrsig} von unter einer Stunde, einem Angriff standhalten sollte.
+%Auch die geringste Sicherheitsstufe sollte bei einem modernen Kryptografischen Algorithmus hier standhalten.
+%
+%Das PoC, das benchmarking und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
+%\begin{itemize}
+%    \item https://github.com/MarkPublicRepo/powerDNS-PQC.git \textbf{Proof-of-Concept PowerDNS Server fork}
+%    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark.git \textbf{Benchmarking}
+%    \item https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark-auswertung.git \textbf{Benchmarking Auswertung}
+%\end{itemize}
+%
 \section{Zielsetzung}
-Die Zielsetzung des Proof-of-Concept ist es zu zeigen, wie eine Implementierung der PQC-Signaturalgorithmen in einem echten Authoriative DNS-Server aussehen könnten.
-In diesem Proof-of-Concept wurden die standartisierten PQC-Signaturalgorithmen implementiert und weitere, die in der liboqs Bibliothek vorhanden sind, siehe Tabelle \ref{fig:PQC-in-PoC}.
+Die Zielsetzung des Proof-of-Concept ist es zu zeigen, wie eine Implementierung von PQC-Signaturalgorithmen in einem echten Authoriative DNS-Server aussehen könnten.
+In diesem Proof-of-Concept wurden die PQC-Signaturalgorithmen aus der liboqs Bibliothek implementiert siehe \autoref{fig:PQC-in-PoC}.
 \begin{table}[htbp]
     \centering
     \begin{tabular}{|c|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
@@ -145,7 +145,7 @@ Dadurch dass die PQC-Verfahren sich in den Schlüssellängen sehr stark untersch
 liboqs-Schema & Public Key & Secret Key & Signatur & Urteil \\
 \midrule
 falcon\_512                          & 897 B    & 1281 B   & $\leq$752 B & geeignet \\
-mayo\_1                              & 1456 B   & 24 B     & 464 B       & geeignet \\
+mayo\_1                              & 1456 B   & 24 B     & 464 B       & geeignet (TCP)\\
 snova\_SNOVA\_I\_K                   & 376 B    & 96 B     & 528 B       & geeignet \\
 mqom\_mqom3\_cat1\_gf16\_fast\_ct    & 64 B     & 96 B     & 3316 B      & geeignet (TCP) \\
 slh\_dsa\_pure\_sha2\_128s           & 32 B     & 64 B     & 7856 B      & geeignet (TCP) \\
@@ -159,7 +159,10 @@ cross\_rsdp\_128\_balanced           & 77 B     & 32 B     & 13152 B     & geeig
 
 Durch die Größe des Public Key von UOV muss dieser Algorithmus ausgeschlossen werden.
 Das RDATA-Maximum eines DNS-Record liegt bei 65535 Bytes, UOV übersteigt dies mit 412KB um mehr als das Sechsfache.
-UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: MQOM, SLH-DSA und CROSS auch nur mit TCP zu nutzen.
+UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: MQOM, SLH-DSA, CROSS und MAYO auch mit TCP zu nutzen.
+Die größe des privaten Schlüssels wirkt sich nicht auf TCP-Fallback aus, da logischerweise kein RR für diesen Schlüssel existiert.
+
+Durch overhead der RR fällt die tatsächliche Länge nochmal etwas größer aus und es kann auch bei Schlüsseln oder Signaturen im UDP-Bereich zu einem TCP-Fallback kommen.
 
 \section{PQC-Erweiterung}
 \subsection{Nummern und utilities}
@@ -334,7 +337,7 @@ den realen DNSSEC-Codepfad misst:
     \texttt{getMessageForRRSET()} für das reale RRset
     \texttt{www.example.testzonefirst. 60 IN A 127.0.0.1} --- also exakt die 82 Bytes, die
     der Server beim Online-Signing einer echten Antwort durch die Crypto-Engine schiebt
-  \item Ablauf pro Algorithmus:
+  \item \textbf{Ablauf pro Algorithmus}:
     \begin{enumerate}
       \item \texttt{create()}: 100$\times$ Schlüsselerzeugung, jede einzeln gemessen
       \item \textbf{ISC-Roundtrip}: Schlüssel wird mit \texttt{convertToISC()}
@@ -345,7 +348,7 @@ den realen DNSSEC-Codepfad misst:
         Key} kennt (\texttt{makeFromPublicKeyString()}), wie ein Validator --- 100$\times$
         einzeln gemessen; jede Verifikation wird auf Korrektheit geprüft
     \end{enumerate}
-  \item Ausgabe: \texttt{dnssec\_bench.csv} (Messungen) und
+  \item \textbf{Ausgabe}: \texttt{dnssec\_bench.csv} (Messungen) und
     \texttt{dnssec\_bench\_meta.csv} (Nummer, Name, Bits, Nachrichten-, Public-Key- und
     Signaturgrößen pro Algorithmus)
   \item Aufruf: \texttt{./dnssecbench [iterationen] [out.csv] [meta.csv]}
@@ -377,6 +380,11 @@ Die Datei \texttt{dnssec\_bench.xlsx} enthält drei Sheets:
     Keys und Signaturen
 \end{enumerate}
 
+\subsection{Messumgebung}
+Die Benchmarking Auswertung wurde mit folgenden Systemanforderungen durchgeführt:
+
+AMD Ryzen 7 1700 Eight-Core Processor, 8GiB DIMM Synchronous Unbuffered 2133 MHz, Ubuntu 26.04.1 LTS.
+
 \section{Benchmarking Auswertung}
 
 Durch Benchmarking der einzelnen Algorithmen, eines Ressource Record, für jeweils keypair, signieren und verifizieren für 100 iterationen, haben sich folgende Messwerte ergeben.
@@ -389,14 +397,14 @@ Zu beachten ist, dass wegen der starken Unterschiede in den Messergebnissen, fü
     \label{fig:auswertung-keypair}
 \end{table}
 
-In \ref{fig:auswertung-keypair} lassen sich die Laufzeiten von klassischen und PQC Verfahren sehen.
+In \autoref{fig:auswertung-keypair} lassen sich die Laufzeiten von klassischen und PQC Verfahren sehen.
 Deutlich erkennbar ist, dass die klassischen Verfahren neben SLH-DSA, die deutlich längsten Laufzeiten zur Schlüsselerzeugung (keypair) haben.
 An den Boxplots lässt sich auch ablesen, dass die klassischen Verfahren, ebenso eine signifikant höhere Standartabweichung im Gegensatz zu den PQC-Signaturverfahren haben.
 Deutlich geringer ist FALCON512 im Gegensatz zu den klassischen Verfahren, aber mit einer höheren Standartabweichung als die restlichen PQC-Verfahren.
 
-Die längste Laufzeit hat SLHDSASHA2128S bei Keypair/Schlüsselerzeugung, mit 71496.01 µs im Mittel ($\sigma^2$) gefolgt von RSASHA512 mit 71496.01 µs.
-Was sich anhand der Boxplots gut ablesen lässt, ist das die klassischen Verfahren auch im unteren Bereich noch neben SLHDSASHA2128S die längsten Laufzeiten haben.
-Mit Abstand hat danach, hat FALCON512 die längste Laufzeit.
+Die längste Laufzeit hat SLHDSASHA2128S bei Keypair/Schlüsselerzeugung, gefolgt von den RSA Varianten.
+Was sich anhand der Boxplots gut ablesen lässt, ist das die RSA Varianten auch im unteren Bereich noch neben SLHDSASHA2128S die längsten Laufzeiten haben.
+Mit Abstand hat danach, benötigt FALCON512 eine lange Laufzeit.
 Die Schnellsten Verfahren sind die Elliptische Kurven Varianten und der schnellste ist ED25519, was nicht überrascht, da dieser extra auf geschwindigkeit ausgelegt ist.
 
 \begin{table}[htbp]
@@ -406,11 +414,13 @@ Die Schnellsten Verfahren sind die Elliptische Kurven Varianten und der schnells
     \label{fig:auswertung-sign}
 \end{table}
 
-Auf den ersten Blick lässt sich in \ref{fig:auswertung-sign} die deutlich geringere Streuung im Gegensatz zu \ref{fig:auswertung-keypair} sehen.
-Bis auf ML-DSA44 liegt hier nur geringe Streuung vor.
+Auf den ersten Blick lässt sich in \autoref{fig:auswertung-sign} die deutlich geringere Standardabweichung im Gegensatz zu \ref{fig:auswertung-keypair} sehen.
+Bis auf MLDSA44 liegt hier nur geringe Streuung vor.
 
-Unter den Post-quanten Verfahren sind , FALCON512, MAYO1, SNOVAIK und teilweise ML-DSA44 (annähern) so effizient wie die RSA Varianten, sie kommen aber trotzdem bei weitem nicht an ED25519 und ECDSAP256SHA256 heran.
-Ebenso wie bei der Schlüsselerzeugung, siehe \ref{fig:auswertung-keypair}, ist SLHDSASHA2128S, exponentiell langsamer als die restlichen Verfahren.
+Unter den Post-quanten Verfahren sind, FALCON512, MAYO und SNOVAIK effizienter als die RSA Varianten und ML-DSA44 ist bis auf Ausnahmen auch noch effizienter, sie kommen aber trotzdem bei weitem nicht an ED25519 und ECDSAP256SHA256, unter den klassischen Verfahren, heran.
+Ebenso wie bei der Schlüsselerzeugung, siehe \autoref{fig:auswertung-keypair}, ist SLHDSASHA2128S, mit Abstand das langsamste Verfahren.
+
+\newpage
 
 \begin{table}[htbp]
     \centering
@@ -419,17 +429,17 @@ Ebenso wie bei der Schlüsselerzeugung, siehe \ref{fig:auswertung-keypair}, ist 
     \label{fig:auswertung-verify}
 \end{table}
 
-Was Signaturverifikation angeht ist RSA weit vorne.
-Die beste Alternative ist FALCON, welche immer noch exponentiell schlechter ist und mit deutlich höherer Standartabweichung.
-Die Elliptischen Kurven Verfahren sind hier vergleichsweise deutlich langsamer als zu ihrer Schlüsselerzeugung und Signaturerstellung.
+Was Signaturverifikation sind die RSA Varianten weit vorne.
+Die beste unter den PQC-Verfahren ist FALCON, welche immer noch exponentiell schlechter ist und mit deutlich höherer Standartabweichung.
+Die Elliptischen Kurven Verfahren sind hier vergleichsweise deutlich langsamer als zu ihrer Schlüsselerzeugung und Signaturerstellung.\\
 
 Für DNSSEC speziell sind nicht alle Operationen gleich wichtig.
 Einen Schlüssel muss der Herausgeber selbst erzeugen, er ist schließlich die \enquote{Person}, dessen Identität beweisen werden muss.
 Ebenso ist das Signieren etwas, das durch offline-signing geschehen kann.
 Was wirklich wichtig für den DNS service ist, dass die Signaturen effizient vom DNS Dienst verfiziert werden können.
 Ebenso sind auch die Größen von privatem/öffentlichem- Schlüssel und Signatur wichtig.
-Abgesehen von Signaturverfikation, hat SLHDSASHA2128S wieder die längsten Laufzeiten.
-FALCON ist in der Schlüsselerzeugung im Gegensatz Signatur- Erstellung und Verifikation, hier eines der langsamsten PQC-Verfahren.
+
+\newpage
 
 \begin{table}[htbp]
     \centering
@@ -438,7 +448,10 @@ FALCON ist in der Schlüsselerzeugung im Gegensatz Signatur- Erstellung und Veri
     \label{fig:auswertung-median}
 \end{table}
 
-In anbetracht der Messwerte und der größe von Schlüsseln und Signaturen, lassen sich die Algorithmen, die noch sich für die DNSSEC Ansprüche eignen, auf folgende reduzieren:
+Abgesehen von Signaturverfikation, hat SLHDSASHA2128S wieder die längsten Laufzeiten.
+FALCON512 ist in der Schlüsselerzeugung im Gegensatz zur Signatur- Erstellung und Verifikation, in der Schlüsselerzeugung eines der langsamsten PQC-Verfahren.
+
+In anbetracht der Messwerte und der Größen von Schlüsseln und Signaturen, lassen sich die Algorithmen, die noch sich für die DNSSEC Ansprüche eignen, auf folgende reduzieren:
 \begin{itemize}
     \item ML-DSA44
     \item FALCON512
@@ -446,6 +459,7 @@ In anbetracht der Messwerte und der größe von Schlüsseln und Signaturen, lass
     \item SNOVAIK
 \end{itemize}
 
+\newpage
 
 \begin{table}[htbp]
     \centering
@@ -456,21 +470,29 @@ In anbetracht der Messwerte und der größe von Schlüsseln und Signaturen, lass
 
 Die Standartabweichungen \ref{fig:auswertung-variation} sind wichtig zu beachten.
 Falls ein Algorithmus im Median effizient ist, aber dazu neigt stark auszuschlagen, kann das unerwartete Performance Kosten verursachen.
-Die PQ-Signaturverfahren, die noch zu berücksichtigen sind, ML-DSA44, FALCON512, MAYO1 und SNOVAIK, haben folgende Ergebnisse.
+Bemerkbar ist dabei die Streuung bei der Signaturerstellung für MLDSA44 und MAYO1, ebenso wie für die Schlüsselerzeugung für FALCON512 und MAYO1.
+Da die Werte aber noch in einem akzeptablen Bereich liegen, sollte es tolerierbar sein.
 
-\textbf{ML-DSA44} hat zur Signaturerstellung die deutlich höchste Abweichung, die Verfikation gehört ebenso zu den höchsten.
+Die PQ-Signaturverfahren, die weiterhin zur engeren Auswahl berücksichtigt werden, ML-DSA44, FALCON512, MAYO1 und SNOVAIK, haben folgende Ergebnisse.
+
+\textbf{ML-DSA44} hat zur Signaturerstellung die deutlich höchste Abweichung, die Verfikation ist ebenfalls hoch, aber nicht auffällig im Vergleich zu den anderen PQC-Verfahren.
 Wie in \ref{fig:auswertung-variation} deutlich wird, hat ML-DSA44 auch eine deutliche die höhere Abweichung, als die klassischen Verfahren.
-Dennoch ist auch die maximale Abweichung noch totellierbar.
+Dennoch ist auch die maximale Abweichung noch tollerierbar.
 Ebenso ist die Verfikation die höchste Standartabweichung unter den vier.
 Dennoch akzeptabel, aus \ref{fig:auswertung-sign} lässt sich entnehmen, dass auch der worst-case noch gut ist.
 
 \textbf{FALCON512} hat die geringste Abweichung in der Signaturerstellung und in Verfikation.
-FALCON512 ist somit nicht nur das Verfahren, welches die geringe Performance einbüsungen bringt, sondern mit Signatur- und Schlüsselgröße lässt es sich auch weiterhin über UDP nutzen.
+FALCON512 ist somit nicht nur das Verfahren, welches die geringsten Performance Einbüsungen bringt, sondern mit Signatur- und Schlüsselgröße lässt es sich auch weiterhin über UDP nutzen (zumindest was die Schlüsselgröße betrifft).
+Trotz geringen Abweichungen, ist es trotzdem nicht das effizienteste.
 
 \textbf{MAYO1} liegt unter den vier Verfahren zwischen ML-DSA44 und FALCON512 was Abweichung angeht.
-Mit vergleichweise kurzen Schlüssel- und Signaturlängen, ist es eine möglicherweise eine interessante alternative zu klassische Verfahren.
+Mit vergleichweise kurzen Signaturlängen, ist es eine möglicherweise eine interessante alternative zu klassische Verfahren, bedauerlicherweise wird durch die Größe des Public Key bei DNSKEY-RR, TCP-Fallback notwendig.
 
 \textbf{SNOVAIK} hat im Vergleich zu FALCON512, geringe Laufzeiten aber dafür mehr Abweichung, bis auf Schlüsselerzeugung, was aber für DNSSEC nicht so wichtig ist.
+Was bei SNOVAIK von Vorteil ist, ist dass Signatur und Schlüsselgrößen alle im UDP-Bereich liegen.
+Durch Wireshark captures von RRs mit mit SNOVAIK hat sich gezeigt, dass es das einzige Verfahren ist, welches SOA- und DNSKEY-RRs weiterhin mit UDP betreiben kann.
+Von allen getesten Verfahren ist SNOVAIK mit performance und vor allem, bis auf A-Records, das einzige Verfahren welches weiterhin UDP für SOA- und DNSKEY-RRs benutzen kann.
+Nach diesen Kriterien ist es das beste PQC-Signaturverfahren für DNSSEC.
 
 
 \subsection{Ergebnisse}
@@ -511,8 +533,7 @@ Wesentliche Beobachtungen:
     analysierbar.
   \item \textbf{SLH-DSA-SHA2-128s ist für Online-Signing ungeeignet}: ca.\ 620~ms pro
     Signatur und ca.\ 80~ms pro Schlüsselerzeugung.
-  \item \textbf{RSA-Schlüsselerzeugung dominiert} (ca.\ 65~ms, rechtschiefe Verteilung:
-    Median ca.\ 50~ms).
+  \item \textbf{ED25519-Schlüsselerzeugung dominiert} (ca.\ 25~µs).
   \item \textbf{MQOM und CROSS} sind kryptografisch brauchbar (ca.\ 1~ms sign/verify),
     erzeugen aber Signaturen jenseits der UDP-Praxisgröße und erfordern DNS über TCP.
 \end{itemize}
@@ -523,8 +544,6 @@ Durch die Berücksichtigung von Schlüssel- und Signaturlängen, sowie Laufzeit 
 Durch die Auswertung des PoC hat sich ergeben, dass ML-DSA nicht die performanteste Alternative ist.
 ML-DSA schlägt zwar SNOVAIK, manchmal in der Signaturerstellung und dessen öffentlicher Schlüssel ist 144 Byte kürzer als der von MAYO1, ansonsten hat es aber die schlechtesten Werte in jedem Fall.
 Zusätzlich ist durch ML-DSA44 auch ein TCP-fallback notwendig, siehe \ref{fig:rrsig-ml-dsa44}.
-
-\newpage
 
 \begin{figure}[htbp]
     \centering
