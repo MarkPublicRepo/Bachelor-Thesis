@@ -345,7 +345,7 @@ Das vollständige Durchsuchen eines Schlüsselraums entspricht einer unstrukturi
 Dabei müssten für einen n-Bit Schlüssel, $2^n$ Fälle durchprobiert werden (ohne Geburtstagsparadoxon).
 Durch Grover's Algorithmus, liese sich das auf $\sqrt{2^n}$ reduzieren.
 Es kann einen Brute-Force-Angriff quadratisch beschleunigen, dieser Quantenvorteil ist aber gering für Schlüsselräume wie beispielsweise AES-256 mit $2^{256}$ Möglichkeiten, die sich dadurch auf $2^{128}$ reduzieren lassen.
-Das Problem lässt sich einfach lösen, indem man die Schlüssellängen vergrößert.
+Das Problem lässt sich einfach lösen, indem man die Schlüssellängen verdoppeln.
 
 \section{Shor's Algorithmus}
 Wegen diesem Algorithmus besteht die Notwendigkeit der Post-Quanten-Kryptografie.
@@ -473,11 +473,11 @@ U_2|8\rangle&=|1\rangle\\
 &\vdots
 \end{align*}
 
-Im Anschluss wird eine inverse Quanten-Fourier-Transformation auf die ersten Register angwendet, durch diese lassen sich Messwerte erzeugen, aus denen sich die Periodenlänge $r$ bestimmen lässt.
+Im Anschluss wird eine inverse Quanten-Fourier-Transformation auf die ersten Register angewandt, durch diese lassen sich Messwerte erzeugen, aus denen sich die Periodenlänge $r$ annähernd bestimmen lässt.
 
 \subsection{Bedeutung für DNSSEC}
 Mit Shors Algorithmus lassen sich aus den DNSKEYs die privaten Schlüssel für Digitale Signaturen, effizient berechnen und somit fälschen.
-Um mit einem Quantencomputer erfolgreich einen Angriff auf DNSSEC-Signaturen mit Shors Algorithmus durchführen zu können, sind für RSA schätzungsweise etwas weniger als 1 Million verrauschte (physische) Qubits notwendig um einen Schlüssel in unter einer Woche zu berechnen, nach Gidney \cite{gidneyHowFactor20482025}.
+Um mit einem Quantencomputer erfolgreich einen Angriff auf DNSSEC-Signaturen mit Shors Algorithmus durchführen zu können, sind für RSA schätzungsweise etwas weniger als 1 Million verrauschte (physische) Qubits, auf einem fehlerkorrigierenden Quantencomputer notwendig um einen Schlüssel in unter einer Woche zu berechnen, nach Gidney \cite{gidneyHowFactor20482025}.
 
 Wenn einem Angreifer das möglich sein sollte, dann könnte er gefälschte Antworten erzeugen, die von Resolvern akzeptiert werden.
 Mit einem gefälschten ZSK würde das die ganze Zone betreffen.
