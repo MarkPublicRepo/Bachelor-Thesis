@@ -42,7 +42,7 @@ Wichtig für einen Quantenalgorithmus ist zudem das \textbf{Orakel / die Blackbo
 Quantenalgorithmen wie der Deutsch- oder Deutsch-Jozsa-Algorithmus funktionieren nach dem query model.
 Es können Anfragen an das Orakel gestellt werden und dafür jeweils Antworten erhalten, wie häufig Anfragen gestellt werden, bestimmt die effizienz des Algorithmus.
 Das Orakel wird als unitary query-gate $U_f$ definiert, für das kann eine Anfrage mit $x$ gestellt werden und eine Antwort $f(x)$ erhalten werden.
-Ein Quantencomputer kann mehrere Eingabe auf einmal an das Orakel stellen, dadurch wird parallelität und Interferenz deutlich.
+Ein Quantencomputer kann mehrere Eingabe auf einmal an das Orakel stellen, dadurch wird parallelität und Interferenz deutlich \cite{QueryModelComputation}.
 
 \section{Deutsch-Algorithmus}
 Der Deutsch Algorithmus ist einer der ersten Quantenalgorithmen, der gezeigt hat, dass ein Quantencomputer theoretisch einen Vorteil gegenüber einem klassischen Computern haben kann.
@@ -189,7 +189,7 @@ Nun kann zuletzt die Messung des rechten Qubits erfolgen, dadurch bricht die Sup
 Bei einer konstanten Funktion nimmt das Qubit den Wert 0 an und bei einer balancierten den Wert 1.
 
 Mit einem klassischen Computer müsste man $f(0)$ und $f(1)$ prüfen, um festzustellen ob $f$ konstant oder balanciert ist, mit einem Quantencomputer und dem Deutsch-Algorithmus genügt eine Anfrage.
-Der Vorteil ist realistisch nicht wahrnehmbar, aber es zeigt das es theoretisch möglich ist, einen Quantenvorteil zu schaffen.
+Der Vorteil ist realistisch nicht wahrnehmbar, aber es zeigt das es theoretisch möglich ist, einen Quantenvorteil zu schaffen \cite{DeutschsAlgorithm}.
 
 Dieser Algorithmus ist bereits kompliziert und abstrakt, er ist aber noch ziemlich simpel im Vergleich zu anderen, die folgend nicht mehr so ausführlich erklärt werden.
 
@@ -213,7 +213,7 @@ Interressant zu sehen, ist auch das in \ref{fig:deutsch-jozsa-algorithmus} ein Q
 
 Wenn alle ouput Qubits 0 sind, dann ist die Funktion $f$ balanciert, falls mindestens ein Qubit des Output den Wert 1 hat, ist sie konstant.
 Funktionen, die weder balanciert noch konstant sind, werden nicht berücksichtigt und als sogenannten \enquote{dont-care input} bezeichnet.
-Dieser Quantenalgorithmus benötigt $O(1)$ Operationen um das Problem zu lösen, ein klassischer determisitischer Algorithmus liegt im schlechtesten Fall bei $2^{n-1}+1$ Anfragen.
+Dieser Quantenalgorithmus benötigt $O(1)$ Operationen um das Problem zu lösen, ein klassischer determisitischer Algorithmus liegt im schlechtesten Fall bei $2^{n-1}+1$ Anfragen \cite{DeutschJozsaAlgorithm}.
 
 Der Deutsch-Jozsa Algorithmus ist eine Generalisierung des Deutsch Algorithmus, dieser Algorithmus kann auch auf andere Probleme übertragen werden, wie z.B. auf das Bernstein-Vazirani Problem.
 Das Bernstein-Vazarani Problem kann wie folgt beschrieben werden:
@@ -315,7 +315,7 @@ Die Schritte des Grover's Algorithmus kann wie folgt beschreiben:
     \item Messung: Nach t iterationen, werden die Qubits gemessen, mit hoher Wahrscheinlichkeit auf Korrektheit gemessen.
 \end{enumerate}
 
-Für t wird $\frac{\pi}{4}\sqrt{N}$ verwendet, warum es diese Anzahl ist, soll nicht darauf eingegangen werden.
+Für t wird $\frac{\pi}{4}\sqrt{N}$ verwendet, warum es diese Anzahl ist, soll nicht darauf eingegangen werden \cite{GroversAlgorithm}.
 
 \subsection{Beispielhafte Anwendung}
 Abschließend ein Beispiel wie der Algorithmus schrittweise angewendet wird.
@@ -416,7 +416,7 @@ Um den größten gemeinsamen Teiler zwischen zwei Zahlen, $a$ und $b$, zu nennen
 
 Der schwierige und rechenintensive Teil des Algorithmus ist ist in Zeile 7, die Ordnung $r$ zu finden.
 Um dies effizient zu berechnen, ist ein Quantencomputer notwendig.
-Der Algorithmus zur Periodenfindung wird anschließend vereinfacht erklärt und warum das überhaupt auf das finden der Ordnung angewandt werden kann.
+Der Algorithmus zur Periodenfindung wird anschließend vereinfacht erklärt und warum das überhaupt auf das finden der Ordnung angewandt werden kann \cite{ShorsAlgorithm,ShorsAlgorithma,ShorsFactorizationAlgorithm12:00:12+00:00}.
 
 Wenn man sich die Reihe der berechnungen von $2^n \bmod 15$ anschaut, sieht man dass sich die Werte in gleichen Abständen wiederholen.
 \begin{align*}
@@ -473,7 +473,7 @@ U_2|8\rangle&=|1\rangle\\
 &\vdots
 \end{align*}
 
-Im Anschluss wird eine inverse Quanten-Fourier-Transformation auf die ersten Register angewandt, durch diese lassen sich Messwerte erzeugen, aus denen sich die Periodenlänge $r$ annähernd bestimmen lässt.
+Im Anschluss wird eine inverse Quanten-Fourier-Transformation auf die ersten Register angewandt, durch diese lassen sich Messwerte erzeugen, aus denen sich die Periodenlänge $r$ annähernd bestimmen lässt \cite{QuantumFourierTransform}.
 
 \subsection{Bedeutung für DNSSEC}
 Mit Shors Algorithmus lassen sich aus den DNSKEYs die privaten Schlüssel für Digitale Signaturen, effizient berechnen und somit fälschen.
