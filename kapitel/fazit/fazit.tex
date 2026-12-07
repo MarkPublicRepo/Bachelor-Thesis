@@ -1,6 +1,38 @@
 \label{chapter-fazit}
+%PoC Ergebnisse
+In dieser Arbeit wurde die zentrale Frage gestellt, wie eine Migration von DNSSEC auf Post-Quanten-Krytografie aussehen könnte.
+Um diese Zentrale Frage beantworten zu können, wurde ein Proof-of-Concept entwickelt, indem einige der die Standardisierten PQC-Signaturverfahren, ML-DSA, SLH-DSA, FN-DSA und weitere in die Funktionalität eines DNS-Servers integriert wurden.
+Diese Verfahren wurden nach Schlüssel- und Signaturgrößen und nach einem Benchmarking bewertet.
 
-Quantencomputer sind noch lange nicht auf dem Stand, eine akute Gefahr darszustellen.
+Der Algorithmus, welcher sich nach den Tests am besten für DNSSEC eignet, ist SNOVA.
+Mit guter Performance, verhältnismäßig kleinen Schlüsseln und Signaturgröße, lässt sich zu einem großen Teil, weiterhin UDP nutzen.
+Falls sich SNOVA als unsicher herausstellt, kann immer noch auf SLH-DSA im Merkle-Tree-Ladder-Mode (SLH-DSA-MTL mode) ausgewichen werden.
+Zudem wurde zum ersten Mal eine Implementierung von CROSS in DNSSEC umgesetzt.
+
+%Grenzen des PoC
+Die Arbeit hat Grenzen.
+Die Algorithmus-Nummern für die PQC-Verfahren sind im experimentellen Bereich und können nicht für produktiv Systeme eingesetzt werden.
+UOV ist wegen dessen großen Public Key von 412KB nicht integrierbar.
+Der Meson-Build Pfad konnte nicht getestet werden.
+Die Recursor-Binärdatei validate.cc wurde nicht neu gelinkt.
+
+Zur Zeit der Implementierung waren in liboqs noch nicht alle Signaturverfahren verfügbar, die im NIST Auswahlverfahren für zusätzliche Signaturverfahren stehen.
+Algorithmen wie SQIsign und SDitH wurden nicht getestet.
+
+%Stand der Quantencomputer
+Zur Einordnung der Dringlichkeit:
+Quantencomputer sind noch weit entfernt davon auf dem Stand zu sein, eine akute Gefahr darszustellen.
+Um RSA-2048 mit fehlerkorrigierenden Quantencomputern zu brechen, wären dafür bis zu einer Millionen von physicher Qubits (einschließlich Fehlerkorrektur) erforderlich \cite{gidneyHowFactor20482025}.
+Wann es soweit ist, ist nicht bekannt.
+
+Das BSI geht davon aus, dass es in 10-20 Jahren kryptoanalytische Quantencomputer geben könnte \cite{EntwicklungsstandQuantencomputer}.
+Wenn sicherheitshalber von 10 Jahren augegangen wird, dann muss bis dahin nicht nur ein Implementierungsstandard für PQC in DNSSEC vorhanden sein, sondern die Systeme müssen dann auch schon bereits darauf ausgerichtet sein.
+
+Damit weiterhin eine kryptografische Sicherheit gewährleistet ist, muss die Umstellung sobald wie möglich erfolgen.
+Um dies so gut es geht zu ermöglichen, müssen weitere Entwicklungen so gut es geht recherchiert und umgesetzt werden.
+Nur so lassen sich Zero-Days weitestgehend ausmerzen und im endeffenkt die PQC umsetzen.
+
+\begin{comment}
 Es ist nicht bewusst, zu was NISQ Quantencomputer in der Lage sind, es ist aber klar, dass sie keine exponetielle Beschleunigung wie Grover's- oder Shor's Algorihmus bringen können
 und sie sind nicht in der Lage, in mittel großer Anzahl Qubit, durch Shor's Algorithmus, wirklich Kryptografie zu brechen.
 Quantenalgorithmen existieren bereits, man weiß aber auch nicht ob z.B. Regev's Algorithmus in der Realität hinsichtlich Interferenz, Dekohärenz und rauschen wirklich effizienter als der von Shor ist, oder sich überhaupt effizient unzusetzen lässt.
@@ -25,3 +57,4 @@ Eine Post-Quanten Alternative muss denoch gefunden werden, auch wenn der Fortsch
 
 Das Risiko ist noch gering, im Ernstfall ist der worst-case aber nicht akzeptabel.
 Die Lösung sollte gefunden werden, bevor das Problem eingetreten ist.
+\end{comment}
