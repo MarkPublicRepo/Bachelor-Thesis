@@ -53,7 +53,7 @@ Sie wurde entweder komplett übernommen oder inhaltlich angepasst.
 %Das UOV-Verfahren kann nicht praktisch verwendet werden, weil der public key den Rahmen eines DNSKEY-Records (RDATA-Maximum: 65535 Byte) sprengt mit seinen 412KB.
 %Manche dieser Verfahren liegen, mit der göße des öffentlichen Schlüssels, noch in der größenordnung, welches UDP zulässt, wie FALCON.
 %Für CROSS z.B. ist TCP-fallback notwendig.
-%Für das PoC wurde die minimalen Sicherheitsniveaus verwendet, die annahme ist, dass der Time-to-Live (TTL) Wert für einen DNSKEY, wie in Abbildung-\ref{fig:rrsig} von unter einer Stunde, einem Angriff standhalten sollte.
+%Für das PoC wurde die minimalen Sicherheitsniveaus verwendet, die annahme ist, dass der Time-to-Live (TTL) Wert für einen DNSKEY, wie in Abbildung-\autoref{fig:rrsig} von unter einer Stunde, einem Angriff standhalten sollte.
 %Auch die geringste Sicherheitsstufe sollte bei einem modernen Kryptografischen Algorithmus hier standhalten.
 %
 %Das PoC, das benchmarking und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
@@ -414,7 +414,7 @@ Die Schnellsten Verfahren sind die Elliptische Kurven Varianten und der schnells
     \label{fig:auswertung-sign}
 \end{table}
 
-Auf den ersten Blick lässt sich in \autoref{fig:auswertung-sign} die deutlich geringere Standardabweichung im Gegensatz zu \ref{fig:auswertung-keypair} sehen.
+Auf den ersten Blick lässt sich in \autoref{fig:auswertung-sign} die deutlich geringere Standardabweichung im Gegensatz zu \autoref{fig:auswertung-keypair} sehen.
 Bis auf MLDSA44 liegt hier nur geringe Streuung vor.
 
 Unter den Post-quanten Verfahren sind, FALCON512, MAYO und SNOVAIK effizienter als die RSA Varianten und ML-DSA44 ist bis auf Ausnahmen auch noch effizienter, sie kommen aber trotzdem bei weitem nicht an ED25519 und ECDSAP256SHA256, unter den klassischen Verfahren, heran.
@@ -468,7 +468,7 @@ In anbetracht der Messwerte und der Größen von Schlüsseln und Signaturen, las
     \label{fig:auswertung-variation}
 \end{table}
 
-Die Standartabweichungen \ref{fig:auswertung-variation} sind wichtig zu beachten.
+Die Standartabweichungen \autoref{fig:auswertung-variation} sind wichtig zu beachten.
 Falls ein Algorithmus im Median effizient ist, aber dazu neigt stark auszuschlagen, kann das unerwartete Performance Kosten verursachen.
 Bemerkbar ist dabei die Streuung bei der Signaturerstellung für MLDSA44 und MAYO1, ebenso wie für die Schlüsselerzeugung für FALCON512 und MAYO1.
 Da die Werte aber noch in einem akzeptablen Bereich liegen, sollte es tolerierbar sein.
@@ -476,10 +476,10 @@ Da die Werte aber noch in einem akzeptablen Bereich liegen, sollte es tolerierba
 Die PQ-Signaturverfahren, die weiterhin zur engeren Auswahl berücksichtigt werden, ML-DSA44, FALCON512, MAYO1 und SNOVAIK, haben folgende Ergebnisse.
 
 \textbf{ML-DSA44} hat zur Signaturerstellung die deutlich höchste Abweichung, die Verfikation ist ebenfalls hoch, aber nicht auffällig im Vergleich zu den anderen PQC-Verfahren.
-Wie in \ref{fig:auswertung-variation} deutlich wird, hat ML-DSA44 auch eine deutliche die höhere Abweichung, als die klassischen Verfahren.
+Wie in \autoref{fig:auswertung-variation} deutlich wird, hat ML-DSA44 auch eine deutliche die höhere Abweichung, als die klassischen Verfahren.
 Dennoch ist auch die maximale Abweichung noch tollerierbar.
 Ebenso ist die Verfikation die höchste Standartabweichung unter den vier.
-Dennoch akzeptabel, aus \ref{fig:auswertung-sign} lässt sich entnehmen, dass auch der worst-case noch gut ist.
+Dennoch akzeptabel, aus \autoref{fig:auswertung-sign} lässt sich entnehmen, dass auch der worst-case noch gut ist.
 
 \textbf{FALCON512} hat die geringste Abweichung in der Signaturerstellung und in Verfikation.
 FALCON512 ist somit nicht nur das Verfahren, welches die geringsten Performance Einbüsungen bringt, sondern mit Signatur- und Schlüsselgröße lässt es sich auch weiterhin über UDP nutzen (zumindest was die Schlüsselgröße betrifft).
@@ -497,7 +497,7 @@ Nach diesen Kriterien ist es das beste PQC-Signaturverfahren für DNSSEC.
 
 \subsection{Ergebnisse}
 
-Tabelle~\ref{tab:ergebnisse} zeigt die Mittelwerte (100 Iterationen, in µs).
+\autoref{tab:ergebnisse} zeigt die Mittelwerte (100 Iterationen, in µs).
 
 \begin{table}[h]
 \centering
@@ -544,7 +544,7 @@ Durch die Berücksichtigung von Schlüssel- und Signaturlängen, sowie Laufzeit 
 
 Durch die Auswertung des PoC hat sich ergeben, dass ML-DSA nicht die performanteste Alternative ist.
 ML-DSA schlägt zwar SNOVAIK, manchmal in der Signaturerstellung und dessen öffentlicher Schlüssel ist 144 Byte kürzer als der von MAYO1, ansonsten hat es aber die schlechtesten Werte in jedem Fall.
-Zusätzlich ist durch ML-DSA44 auch ein TCP-fallback notwendig, siehe \ref{fig:rrsig-ml-dsa44}.
+Zusätzlich ist durch ML-DSA44 auch ein TCP-fallback notwendig, siehe \autoref{fig:rrsig-ml-dsa44}.
 
 \begin{figure}[htbp]
     \centering
@@ -558,7 +558,7 @@ Für MAYO1, FALCON512 und SNOVAIK, ist immer noch UDP möglich.
 Die NIST empfiehlt als PQC-Signatur alternative für DNSSEC, SLH-DSA im Merkle-Tree-Ladder Modus zu nutzen.
 Die NIST empfiehlt tatsächlich den ineffizientesten Algorithmus aus dem PoC als PQC-Signaturalgorithmus für DNSSEC zu verwenden.
 
-Da NIST den Merkle-Tree-Ladder Modus empfiehlt, wäre es in diesem Modus nur notwendig, hin- und wieder die Ladder selbst zu signieren, ansonsten wird gezieltes hashen verwendet (eine Erläuterung dazu in \ref{section-merkle-tree-ladder}).
+Da NIST den Merkle-Tree-Ladder Modus empfiehlt, wäre es in diesem Modus nur notwendig, hin- und wieder die Ladder selbst zu signieren, ansonsten wird gezieltes hashen verwendet (eine Erläuterung dazu in \autoref{section-merkle-tree-ladder}).
 Wenn nur hin- und wieder die teure PQC-Signatur eingesetzt werden muss, macht das insgesamt keinen großen Unterschied welcher Algorithmus verwendet wird.
 
 Die NIST nennt SLH-DSA, weil dieser als konservativer Ansatz gesehen wird, der möglicherweise nicht ersetzt werden muss.

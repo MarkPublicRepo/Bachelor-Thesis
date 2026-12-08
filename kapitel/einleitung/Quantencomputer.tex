@@ -35,14 +35,14 @@ Das Jahr, in dem es die kryptoanalytisch relevanten Quantencomputer geben wird, 
     \label{fig:quantencomputer}
 \end{figure}
 
-In \ref{fig:quantencomputer} ist ein analoger 10-Qubit Quantencomputer für 8.5 Millionen € zu sehen, der durch die EU und Spanien finanziert wurde.
+In \autoref{fig:quantencomputer} ist ein analoger 10-Qubit Quantencomputer für 8.5 Millionen € zu sehen, der durch die EU und Spanien finanziert wurde.
 
 
 \section{Qubits}
 Ein klassischer Computer arbeitet mit Bits.
 Bits können einen festen Wert von null oder eins annehmen.
 Ein Qubit andererseits ist ein Zustand von $|0\rangle$ oder $|1\rangle$ in einem komplexen Zustandsraum, der eine Wahrscheinlichkeit für $0$ oder $1$ ergeben, wenn sie gemessen werden.
-Ein Qubit wird als Linearkombination wie in \ref{eq:qubit} dargestellt, mit den Amplituden $\alpha$ und $\beta$.
+Ein Qubit wird als Linearkombination wie in \autoref{eq:qubit} dargestellt, mit den Amplituden $\alpha$ und $\beta$.
 
 \begin{equation}
     \ket{\psi}\ =\ \alpha\ket{0}\ +\ \beta\ket{1}
@@ -91,7 +91,7 @@ Wenn mehrere Qubits zusammen einen gemeinsamen Zustand besitzen, spricht man dav
     \label{eq:acht-qubit}
 \end{equation}
 
-Auch bei einem acht-Qubit system wie in \ref{eq:acht-qubit}, müssen die einzelnen Wahrscheinlichkeiten wieder zusammen eins ergeben.
+Auch bei einem acht-Qubit system wie in \autoref{eq:acht-qubit}, müssen die einzelnen Wahrscheinlichkeiten wieder zusammen eins ergeben.
 Gatter sind immer unitäre Matrizen.
 \begin{align}
     &{\left|\alpha_0\right|}^2+{\left|\alpha_1\right|}^2+\dots+{\left|\alpha_{255}\right|}^2=1
@@ -102,14 +102,14 @@ Ein Quantengatter muss vollständig umkehrbar sein und die Summe aller quadriert
 
 Eine bekannte Art ein Qubit grafisch darzustellen ist als Bloch-Kugel.
 
-Ein Qubit wie in \ref{eq:qubit} lässt sich auch in Polarkoordinatendarstellung wie in \ref{eq:qubit-polarkoordinaten} darstellen.
+Ein Qubit wie in \autoref{eq:qubit} lässt sich auch in Polarkoordinatendarstellung wie in \autoref{eq:qubit-polarkoordinaten} darstellen.
 \begin{equation}
   |\psi\rangle =
   \cos(\frac{\theta}{2})|0\rangle + \sin(\frac{\theta}{2})e^{i\varphi}|1\rangle
   \label{eq:qubit-polarkoordinaten}
 \end{equation}\cite{macchiavello210BlochSphere}
 
-Damit lässt sich ein Qubit, wie in \ref{fig:Bloch-Kugel}, grafisch als Kugel darstellen.
+Damit lässt sich ein Qubit, wie in \autoref{fig:Bloch-Kugel}, grafisch als Kugel darstellen.
 Diese Darstellung hilft dabei, sich das abstrakte Konzept von Qubit bildlich vorstellen zu können.
 Dadurch lässt sich auch ein etwas \enquote{intuitiveres} Gefühl vom Verhalten von Qubit entwickeln.
 
@@ -120,7 +120,7 @@ Dadurch lässt sich auch ein etwas \enquote{intuitiveres} Gefühl vom Verhalten 
     \label{fig:Bloch-Kugel}
 \end{figure}
 
-Was in der grafischen Qubit Darstellung in \ref{fig:Bloch-Kugel} zu sehen ist, ist dass neben den Zuständen $|0\rangle$ und $|1\rangle$ mit dem Winkel $\theta$, auch noch eine weitere Achse mit dem Winkel $\varphi$ hinzukommt.
+Was in der grafischen Qubit Darstellung in \autoref{fig:Bloch-Kugel} zu sehen ist, ist dass neben den Zuständen $|0\rangle$ und $|1\rangle$ mit dem Winkel $\theta$, auch noch eine weitere Achse mit dem Winkel $\varphi$ hinzukommt.
 Diese weitere Achse beschreibt die \textbf{Phase} des Qubit, sie ist wichtig für Interferenz und somit auch zur Entwicklung von Quantenalgorithmen.
 
 Wenn Quantengatter auf ein Qubit angewendet werden, lässt sich das als Rotation des Zustandsvektors auf der Bloch-Kugel interpretieren.
@@ -128,7 +128,7 @@ Als Beispiel erfolgt durch die Anwendung eines Hadamard-Gatters $H$ auf den Zust
 Der Einsatz eines Quantengatters lässt sich einfach als Rotation interpretieren. Der Zustand zeigt also in die Richtung des \enquote{$+$}-Zustands auf der x-Achse und liegt genau zwischen $|0\rangle$ und $|1\rangle$ auf.
 Wenn erneut das Hadamard-Gatter angewant wird, rotiert der Zustandsvektor genau in seinen ursprünglichen Zustand zurück.
 
-Die Phase ist interessant, wie später noch in \ref{section-Quantenalgorithmen} zu sehen ist.
+Die Phase ist interessant, wie später noch in \autoref{section-Quantenalgorithmen} zu sehen ist.
 Wenn wir beispielsweise auf zwei verschiedene Qubits $|0\rangle$ und $|1\rangle$ das Hadamard-Gatter anwenden bekommen wir:
 \begin{align}
     H|0\rangle=\frac{|0\rangle+|1\rangle}{\sqrt{2}}=|+\rangle\\
@@ -174,7 +174,7 @@ Dabei sind sie Teilchen und Welle zugleich. Erst wenn man sie observiert, kollab
 Dieses Phänomen der Physik wird als Überlagerung oder Superposition beschrieben.
 Es macht es Quantencomputern möglich, mittels einer Anzahl $n$ an Qubit, $2^n$ Zustände abzubilden.
 
-Ein einzelnes Qubit wie in \ref{eq:einzelnes-qubit} kann $2^1$ Zustände ${0, 1}$ annehmen.
+Ein einzelnes Qubit wie in \autoref{eq:einzelnes-qubit} kann $2^1$ Zustände ${0, 1}$ annehmen.
 Wenn sich dieses Qubit in der Superposition befindet, hat es die Amplituden $\alpha, \beta \in \mathbb{C}$ und die dazugehörigen Wahrscheinlichkeiten $\probalpha$ für null und mit der Gegenwahrscheinlichkeit $\probbeta$ für eins.
 
 \begin{equation}
@@ -182,7 +182,7 @@ Wenn sich dieses Qubit in der Superposition befindet, hat es die Amplituden $\al
     \label{eq:einzelnes-qubit}
 \end{equation}
 
-Der Zustand eines n-Qubit Quantencomputer lässt sich wie in \ref{eq:n-qubit} darstellen.
+Der Zustand eines n-Qubit Quantencomputer lässt sich wie in \autoref{eq:n-qubit} darstellen.
 
 \begin{equation}
     \ket{\psi} = \sum_{k\ =\ 0}^{2^n-1}c_k\ket{k}
@@ -190,14 +190,14 @@ Der Zustand eines n-Qubit Quantencomputer lässt sich wie in \ref{eq:n-qubit} da
 \end{equation}
 
 mit $c\in\mathbb{C}$ als Amplitude und $k\ =\ 0,1,\dots,2^n-1$ in Binärdarstellung der Qubits.
-Ein n-Qubit Quantencomputer wie in \ref{eq:n-qubit} erzeugt Wellenfunktionen in einem $2^n$-dimensionalem komplexen Hilbertraum \cite{QuantumComputationComplex}.
+Ein n-Qubit Quantencomputer wie in \autoref{eq:n-qubit} erzeugt Wellenfunktionen in einem $2^n$-dimensionalem komplexen Hilbertraum \cite{QuantumComputationComplex}.
 
 \subsection{Quantenverschränkung}
 Ein Qubit alleine genüg nicht, um das volle Potenzial des Quantencomputing entfalten zu können.
 Um das volle Potenzial von Quantencomputing nutzen zu können, sind mehrere Qubit nötig. Dabei ist die Quantenverschränkung unerlässlich.
 Wenn zwei (oder mehrere) Qubits verschränkt sind bedeutet das, dass die verschränken Qubits einen gemeinsamen Zustand besitzen.
 
-Ein n-Qubit Quantencomputer wie durch \ref{eq:n-qubit} beschrieben, ist nur wirklich nützlich, wenn die Amplituden auch einen gemeinsamen Zustand haben.
+Ein n-Qubit Quantencomputer wie durch \autoref{eq:n-qubit} beschrieben, ist nur wirklich nützlich, wenn die Amplituden auch einen gemeinsamen Zustand haben.
 Wenn sich die Amplitude (damit auch die Wahrscheinlichkeit) eines der n-Qubits ändert, beinflusst dies auch die Anderen.
 
 \subsection{Interferenz}
@@ -221,7 +221,7 @@ Der aktuelle Entwicklungsstand eines kryptografisch relevanten Quantencomputer i
 NISQ ist eine Komplexitätsklasse von Problemen. Diese können auf einem rauschbehafteten Quantencomputer mit Zugang zu einem klassischen Computer in Polynomialzeit berechnet werden \cite{chenComplexityNISQ2023}.
 Die Quantencomputer, welche innerhalb dieser Komplexitätsklasse liegen, besitzen eine mittlere Anzahl an Qubit im hunderter Bereich. Sie sind nicht Fehler korrigierend.
 Längere Rechenzeiten führen zu Fehlern in Berechnungen.
-Die Entwicklung von NISQ-Quantencomputer basiert derzeit mehr auf Heuristiken als auf mathematischen Auswertungen, wie in der Grafik von \ref{fig:EntwicklungsstandQuantencomputer} zu sehen ist.
+Die Entwicklung von NISQ-Quantencomputer basiert derzeit mehr auf Heuristiken als auf mathematischen Auswertungen, wie in der Grafik von \autoref{fig:EntwicklungsstandQuantencomputer} zu sehen ist.
 
 \newpage
 
@@ -244,7 +244,7 @@ Für Vertrauliche Daten ist bereits in der Gegenwart das Sammeln von verschlüss
 Das Vorgehen nach \enquote{harvest now, decrypt later} ist für DNSSEC speziell nicht der Fall, da die Signaturen in geringeren Zeitabständen erneuert werden.
 In DNSSEC wird mit Signaturen die Echtheit der Daten bewiesen, es werden keine Vertraulichen Daten gelagert.
 Wenn ein Angreifer die Signatur fälschen kann, kann er eigene Pakete einschleusen, mit der Identität des richtigen Absenders.
-Dgitale Signaturen wie bei DNSSEC haben nur kurze Gültigkeitszeiten, das hilft aber nicht viel, denn vollständige Schlüssel rollover des Namensraumes brauchen immer noch lange.
+Dgitale Signaturen wie bei DNSSEC haben nur kurze Gültigkeitszeiten, das hilft aber nicht viel, denn vollständige Schlüssel Rollover des Namensraumes brauchen immer noch lange.
 Daher ist die Zeit bis zur Umstellung auf PQC wichtiger als der Schutz von bereits bestehenden Daten.
 
 \newpage
@@ -256,7 +256,7 @@ Daher ist die Zeit bis zur Umstellung auf PQC wichtiger als der Schutz von berei
 \label{fig:qc-nutzen}
 \end{figure}
 
-In \ref{fig:qc-nutzen} werden die Schritte der Entwicklung von Quantencomputern (nach Gartner) bildlich dargestellt.
+In \autoref{fig:qc-nutzen} werden die Schritte der Entwicklung von Quantencomputern (nach Gartner) bildlich dargestellt.
 Momentan haben Quantencomputer nur einen sehr eingeschränkten Nutzen.
 In nur wenigen, angepassten Fällen haben sie einen Vorteil gegenüber klassichen Computern, wobei sich das hinsichtlich Fortschritten in der Fehlerkorrektur bald ändern kann.
 
@@ -271,7 +271,7 @@ Aus der Sicht der Theoretischen Informatik lassen sich die derzeitigen Quantenco
 NISQ beschreibt eine Komplexitätsklasse von Problemen, die von klassischen Computern mit Zugang zu rauschbehafteten Quanten-Schaltkreisen gelöst werden können.
 
 NISQ Computer sind z.B. in der Lage, angepasste Probleme von Simon's Problem zu lösen. Sie sind aber nicht in der Lage, Beschleunigungen bei unstrukturierter Suche wie Grover's Algorithmus zu erreichen.
-Wenn man die Komplexitätsklassen vergleicht wie in \ref{fig:bpp-nisq-bqp}, lässt sich sehen, dass NISQ durch den Zugang zu rauschbehafteten Quantencomputern zusätzlich in der Lage ist, eine geringfügige Quantenbeschleunigung für manche Probleme zu erreichen. Also zumindest etwas mächtiger ist, als nur die klassischen Computer.
+Wenn man die Komplexitätsklassen vergleicht wie in \autoref{fig:bpp-nisq-bqp}, lässt sich sehen, dass NISQ durch den Zugang zu rauschbehafteten Quantencomputern zusätzlich in der Lage ist, eine geringfügige Quantenbeschleunigung für manche Probleme zu erreichen. Also zumindest etwas mächtiger ist, als nur die klassischen Computer.
 Man definiert drei Komplexitätsklassen:
 \begin{itemize}
     \item BPP (bounded error probabilistic polynomial time)\\
@@ -305,6 +305,6 @@ Manche Probleme sind effizienter auf klassischen Computern zu lösen, als auf ra
 Keine der Fragestellungen von $\mathrm{BPP} \subsetneq \mathrm{NISQ}$, $\mathrm{NISQ} \subsetneq \mathrm{BQP}$ und $\mathrm{BPP} \subsetneq \mathrm{BQP}$ ist bewiesen.\\
 Bekannt ist, dass gilt $\mathrm{BPP} \subseteq \mathrm{NISQ}$, weil NISQ einen klassischen Computer vollständig beinhaltet und eine Schnittstelle zu rauschbehafteten Quantencomputern hat.
 Ein fehlerkorrigierender Quantencomputer muss auch in der Lage sein, einen rauschbehafteten Quantencomputer zu simulieren, deshalb gilt, $\mathrm{NISQ} \subseteq \mathrm{BQP}$.
-Nach der Definition von NISQ als einen klassischen Computer mit Zugang zu rauschbehafteten Quantencomputern haben wir: $\mathrm{BPP} \subseteq \mathrm{NISQ} \subseteq \mathrm{BQP}$, siehe \ref{fig:bpp-nisq-bqp}.
+Nach der Definition von NISQ als einen klassischen Computer mit Zugang zu rauschbehafteten Quantencomputern haben wir: $\mathrm{BPP} \subseteq \mathrm{NISQ} \subseteq \mathrm{BQP}$, siehe \autoref{fig:bpp-nisq-bqp}.
 
 Zudem ist bewiesen, dass NISQ Computer nicht eine quadratische Beschleunigung gegenüber klassischen Computern für unstrukturierte Suche, wie Grover's Algorithmus, erreichen können \cite{chenComplexityNISQ2023}.

@@ -82,7 +82,7 @@ NSEC3 erschwert durch Hashing einen Angriff durch Zonenaufzählungen, der durch 
 
 \section{DNSSEC trust chain}
 
-Wenn der DNS-Namensraum aus \ref{fig:dns-baum} um die DNSSEC Erweiterungen ergänzt wird, dann könnte er aussehen, wie in \ref{fig:dnssec-baum} dargestellt.
+Wenn der DNS-Namensraum aus \autoref{fig:dns-baum} um die DNSSEC Erweiterungen ergänzt wird, dann könnte er aussehen, wie in \autoref{fig:dnssec-baum} dargestellt.
 
 \begin{figure}[htbp]
 \centering
@@ -107,7 +107,7 @@ for tree={
   ]
 ]
 \end{forest}
-\caption{DNS-Namensraum aus \ref{fig:dns-baum} mit DNSSEC Erweiterung}
+\caption{DNS-Namensraum aus \autoref{fig:dns-baum} mit DNSSEC Erweiterung}
 \label{fig:dnssec-baum}
 \end{figure}
 
@@ -120,7 +120,7 @@ Alle Elternzonen enthalten DS Records, um zu bestätigen, welche Kinderzonen zu 
 
 \subsection{Signatur Algorithmen für DNSSEC}
 Durch diese Erweiterungen von DNSSEC ist eine vergrößerung der UDP Pakete (Extension Mechanisms for DNS (EDNS0)) notwendig \cite{ietf-rfc-6891}.
-Von DNNSEC werden die Algorithmen aus \ref{fig:DNSSECalgos}, für digitale Signaturen derzeit folgendermassen unterstützt \cite{roseSecureDomainName2026}.
+Von DNNSEC werden die Algorithmen aus \autoref{fig:DNSSECalgos}, für digitale Signaturen derzeit folgendermassen unterstützt \cite{roseSecureDomainName2026}.
 \begin{table}[htbp]
 \centering
 \begin{tabular}{|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
@@ -142,11 +142,11 @@ Von DNNSEC werden die Algorithmen aus \ref{fig:DNSSECalgos}, für digitale Signa
 \label{fig:DNSSECalgos}
 \end{table}
 
-Wie aus \ref{fig:rrsig} anhand des DNS Code 13 zu entnehmen ist, wird in \ref{fig:rrsig}, ECDSA P-256 mit SHA-256 als Signatur Algorithmus verwendet.
+Wie aus \autoref{fig:rrsig} anhand des DNS Code 13 zu entnehmen ist, wird in \autoref{fig:rrsig}, ECDSA P-256 mit SHA-256 als Signatur Algorithmus verwendet.
 
 \subsubsection{Upgrade auf PQC}
 Die klassischen Signatur Algorithmen haben bereits große Schlüssel- und Signaturlängen und DNSSEC benötigt dadurch eine Erweiterung der UDP Pakete \cite{ietf-rfc-2671}.
-Die Post-Quantum Signatur Algorithmen gehen allerdings teilweise bereits in den KB Bereich. Zum Vergleich in \ref{fig:NIST-PQC-Standarts}, die NIST-PQC-Standards für Digitale Signaturen und deren Varianten.
+Die Post-Quantum Signatur Algorithmen gehen allerdings teilweise bereits in den KB Bereich. Zum Vergleich in \autoref{fig:NIST-PQC-Standarts}, die NIST-PQC-Standards für Digitale Signaturen und deren Varianten.
 \begin{table}[htbp]
     \centering
     \begin{tabular}{|c|c|>{\centering\arraybackslash}p{3.5cm}|c|c|}
@@ -181,5 +181,5 @@ Die Post-Quantum Signatur Algorithmen gehen allerdings teilweise bereits in den 
 \end{table}
 %SPHINCS$^+$-SHAKE256-128s/128f/192s/192f/256s/256f-simple/robust & Hashbasiert & 32/48/64 Bytes & 8 080/16 976/17 064/35 664/29 792/49 216 Bytes\\
 
-Wie in Abbildung \ref{fig:NIST-PQC-Standarts} zu sehen ist, sprengen bereits die kleinsten Signatur- und Schlüssellängen den Rahmen von einfachen UDP Paketen.
+Wie in \autoref{fig:NIST-PQC-Standarts} zu sehen ist, sprengen bereits die kleinsten Signatur- und Schlüssellängen den Rahmen von einfachen UDP Paketen.
 Jede der SPHINCS$^+$-Varianten kann mit mit den Hashfunktionen, SHAKE oder SHA betrieben werden \cite{Falcon,PQCRainbow,schwabeDilithium,computersecuritydivision3SubmissionsPostQuantum2017,bernsteinSPHINCSSignatureFramework2019}.

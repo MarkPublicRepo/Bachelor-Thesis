@@ -4,11 +4,11 @@ Im Internet kennen sich Computer über IP-Adressen.
 Da es für Menschen nicht realistisch ist, sich für jeden Computer, der angesprochen werden soll die IP-Adresse des Computers zu merken,
 gibt es das Domain Name System (DNS).
 Bevor es DNS gab, wurde eine HOSTS.TXT Datei verwendet, in der alle Namen der Computer festgehalten wurden.
-Weil durch die wachsende Größe des Internets die Anzahl nicht mehr überschaubar und das Heraussuchen der Namen zu ineffizient wurde, wurde DNS eingeführt.
+Weil durch die wachsende Größe des Internets die Anzahl nicht mehr überschaubar ist und das Heraussuchen der Namen zu ineffizient wurde, wurde DNS eingeführt.
 
 DNS ist ein System verteiltes Namensauflösungssystem, das Domänennamen in IP-Adressen umwandelt, die für Menschen lesbar und umgänglich sind.
 Ebenso kann DNS auch IP-Adressen in Namen umwandeln, was als reverse-DNS bezeichnet wird.
-In \ref{fig:output-host-example.com} lässt sich sehen, dass zum Beispiel zu der IP-Adresse 104.20.23.154 der Computername example.com gehört.
+In \autoref{fig:output-host-example.com} lässt sich sehen, dass zum Beispiel zu der IP-Adresse 104.20.23.154 der Computername example.com gehört.
 
 Mit \textbf{host example.com} lässt sich unter anderem abrufen, zu welcher IP-Adresse die Domäne example.com gehört. Alternativ lässt sich dies auch mit z.B. \enquote{dig} auflösen.
 Mit \enquote{dig example.com} enthält man einen Resource Record, worauf noch eingegangen wird.
@@ -26,8 +26,8 @@ Der Domain Name Space (DNS-Namespace, (DNS-)Namensraum) beschreibt den komplette
 
 Der DNS Baum teilt sich anhand dessen Domänen auf. Die oberste Domäne ist die sogenannte root-Domain und wird mit einem \enquote{.} gekennzeichnet.
 Unter der root-Domain liegen die Top-Level-Domains (TLD).
-In \ref{fig:dns-baum} sind com, de und org die TLDs, es sind immer die Domänen, die unmittelbar unter der root-Domain liegen.
-Die Knoten darunter, die keine Blätter sind, sind weitere Domänen, wenn sie weitere Kinder haben, wie in \ref{fig:dns-baum}, com, de, org und auch example.com, sind weitere Domänen.
+In \autoref{fig:dns-baum} sind com, de und org die TLDs, es sind immer die Domänen, die unmittelbar unter der root-Domain liegen.
+Die Knoten darunter, die keine Blätter sind, sind weitere Domänen, wenn sie weitere Kinder haben, wie in \autoref{fig:dns-baum}, com, de, org und auch example.com, sind weitere Domänen.
 Die Domänen, www.example.com und mail.example.com sind Subdomänen von example.com.
 Jeder Bestandteil eines Domänennamens, zwischen zwei Punkten, wie in www.example.com, \enquote{www}, \enquote{example} und \enquote{com}, wird als Label bezeichnet.
 
@@ -62,7 +62,7 @@ for tree={
 
 Die Hierarchie der Domänen wird von rechts nach links gelesen.
 Die jeweilige Zone kann mehrere Labels haben oder wiederum Subdomänen.
-Im Beispiel von \ref{fig:dns-baum} haben org und de, jeweils ein Label namens example.
+Im Beispiel von \autoref{fig:dns-baum} haben org und de, jeweils ein Label namens example.
 Das der Name example in beiden Domänen vorkommt, führt zu keinem Konflikt.
 Trotz dass der Name der Gleiche ist können beide unterschieden werden, weil beide nicht in der selben Domäne sind.
 Im Fall von der com Domäne ist example wieder eine Subdomäne, die die Labels \enquote{www} und \enquote{mail} besitzt.
@@ -70,7 +70,7 @@ Im Fall von der com Domäne ist example wieder eine Subdomäne, die die Labels \
 \subsection{Resource Records}
 
 Alle Knoten und Blätter beinhalten Informationen. Diese werden in Resource Records gespeichert.
-Es gibt unterschiedliche Ressourcen mit unterschiedlichen Resource Records. In \ref{tab:rr-types} sind einige davon zu sehen.
+Es gibt unterschiedliche Ressourcen mit unterschiedlichen Resource Records. In \autoref{tab:rr-types} sind einige davon zu sehen.
 \begin{table}[htbp]
   \centering
   \begin{tabular}{|c|c|}
@@ -125,7 +125,7 @@ Das Anwenderprogramm schickt eine Anfrage an den Resolver und dieser verarbeitet
 Der Resolver selbst übernimmt die Verarbeitung der Anfrage zwischen dem DNS Dienst und dem Programm, welches die Antwort benötigt \cite{ietf-rfc-1034}.
 
 \section{Ablauf einer DNS-Abfrage}
-Wenn ein Anwendungsprogramm eine DNS-Anfrage schickt, werden in den meisten Fällen wie in \ref{fig:dns-lookup} zu sehen ist, die folgenden Schritte durchlaufen.
+Wenn ein Anwendungsprogramm eine DNS-Anfrage schickt, werden in den meisten Fällen wie in \autoref{fig:dns-lookup} zu sehen ist, die folgenden Schritte durchlaufen.
 
 \begin{figure}[htbp]
   \centering
@@ -151,4 +151,4 @@ Die Namensauflösung würde auch ohne rekursive Abfragen funktioniert. Es ist ab
 %DNS wurde entworfen möglichst leichtgewichtig zu sein, mit kleinen Paketen und wenig overhead (durch UDP), und dadurch auch geringeren Latenzen.
 %Das DNS Protokoll läuft standardmäßig auf UDP mit Port 53. TPC-fallback ist möglich, wenn die Nachrichten wegen der Größe fehlschlagen sollten, es ist aber auch möglich direkt DNS Pakete über TCP zu senden, mit gesetztem Bit\cite{ietf-rfc-1034,ServiceNameTransport}.
 %Die UDP Nachrichtengröße ist auf 512 Byte beschränkt, für DNS Nachrichten reicht das eigentlich aus\cite{ietf-rfc-1034,ietf-rfc-1035}.
-%Die Domänen werden wie in \ref{fig:dns-baum} zu sehen ist, in einer Baumstruktur angeordnet.
+%Die Domänen werden wie in \autoref{fig:dns-baum} zu sehen ist, in einer Baumstruktur angeordnet.

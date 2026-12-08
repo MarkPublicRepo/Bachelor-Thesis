@@ -47,13 +47,13 @@ Was DNSSEC betrifft, ist der wesentliche Unterschied von klassischen Verfahren u
 Die Schlüssellängen sind für das DNS-Protokoll im Vergleich zu TLS beispielsweise besonders problematisch, da DNS standardmäßig über UDP läuft und eine maximale Paket Größe hat, die bei PQC schnell überschritten werden kann \cite{ietf-rfc-1034,ietf-rfc-1035}.\\
 Wie DNSSEC mit PQC Algorithmen umgehen kann, wie das NIST dieses Problem betrachtet, und wie es praktisch umgesetzt werden kann, ist die zentrale Fragestellung dieser Bachelorarbeit.\\
 
-Im ersten Kapitel, \ref{chapter-DNS} wird das DNS-Protokoll kurz vorgestellt und dessen Funktionalität, welche für die Arbeit relevant ist.
-Anschließend wird in Kapitel \ref{section-DNSSEC} die DNSSEC Erweiterung vorgestellt und erläutert, um welche für diese Arbeit relevanten Funktionalitäten sie DNS erweitert.
-Danach wird in Kapitel \ref{section-Quantencomputer} grundlegend darauf eingegangen wie Quantencomputer funktionieren, und was sie von klassischen Computern unterscheidet.
-Eine kurze Einführung in Quantenalgorithmen und eine kurze Beschreibung von wichtigen Algorithmen wird in Kapitel \ref{section-Quantenalgorithmen} gegeben.
-Kapitel \ref{section-Post-Quanten-Kryptografie-algorithmen} stellt die standardisierten PQC Algorithmen vor und einige die zurzeit im NIST-Auswahlverfahren stehen, sowie ehemalige Kandidaten.
+Im ersten Kapitel, \autoref{chapter-DNS} wird das DNS-Protokoll kurz vorgestellt und dessen Funktionalität, welche für die Arbeit relevant ist.
+Anschließend wird in \autoref{section-DNSSEC} die DNSSEC Erweiterung vorgestellt und erläutert, um welche für diese Arbeit relevanten Funktionalitäten sie DNS erweitert.
+Danach wird in \autoref{section-Quantencomputer} grundlegend darauf eingegangen wie Quantencomputer funktionieren, und was sie von klassischen Computern unterscheidet.
+Eine kurze Einführung in Quantenalgorithmen und eine kurze Beschreibung von wichtigen Algorithmen wird in \autoref{section-Quantenalgorithmen} gegeben.
+\autoref{section-Post-Quanten-Kryptografie-algorithmen} stellt die standardisierten PQC Algorithmen vor und einige die zurzeit im NIST-Auswahlverfahren stehen, sowie ehemalige Kandidaten.
 Die vorgestellten Algorithmen sind entweder interessant, weil sie für DNSSEC geeignet sind. Oder auch weil sie ein gutes Beispiel für eine Klasse von Algorithmen sind, wie z.B. gitterbasiert wie CRYSTALS-Dilithium, FALCON oder multivariat wie Rainbow, UOV.
-Im Laufe dieser Arbeit wurde ein Proof-of-Concept entwickelt, welches hier in Kapitel \ref{section-poc} vorgestellt und bewertet wird.
+Im Laufe dieser Arbeit wurde ein Proof-of-Concept entwickelt, welches hier in \autoref{section-poc} vorgestellt und bewertet wird.
 Das Proof-of-Concept ist ein umgebauter DNS Server, der die PQC-Algorithmen implementiert hat und PQC-DNSKEY nutzt. Dadurch lassen sich Paketlimitierungen und TCP-Fallback veranschaulicht zeigen.
 Ebenso ist durch die Auswertung eines Benchmarkings zu sehen, wie sich die verschiedenen Algorithmen in deren Performance unterscheiden.
-Abschließend werden in Kapitel \ref{chapter-fazit} in einem Fazit die Erkenntnisse aus der Arbeit zusammengefasst. Weiterhin wird eine Sicht der aktuellen Lage von Quantencomputern gegeben und ein Ausblick, welche Chancen sich durch Quantenkryptografie bieten und zuletzt eine abschließende Zusammenfassung.
+Abschließend werden in \autoref{chapter-fazit} in einem Fazit die Erkenntnisse aus der Arbeit zusammengefasst. Weiterhin wird eine Sicht der aktuellen Lage von Quantencomputern gegeben und zuletzt eine abschließende Zusammenfassung.

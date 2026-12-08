@@ -29,7 +29,7 @@ Ein wichtiges Gatter ist das Hadamard-Gatter, dieses wird an den Qubits $|0\rang
     \end{pmatrix}
     \label{eq:Hadamard-matrix}
 \end{equation}
-Die mathematische Darstellung eines Hadamard-Gatters ist \ref{eq:Hadamard-matrix}, mit ihr kann ein Qubit in eine Superposition gebracht und auch wieder in eine feste Position gebracht werden.
+Die mathematische Darstellung eines Hadamard-Gatters ist \autoref{eq:Hadamard-matrix}, mit ihr kann ein Qubit in eine Superposition gebracht und auch wieder in eine feste Position gebracht werden.
 Angewandt auf die Qubits $|0\rangle$ und $|1\rangle$, bringt sie folgende Resultate:
 \begin{align}
     H|0\rangle = \hadamard \qubitnull = \plusspin = |+\rangle\\
@@ -61,7 +61,7 @@ Das zu-lösende Problem ist, wir haben eine Funktion $f$, die entweder konstant 
     \label{fig:deutsch-algorithmus}
 \end{table}
 
-Die Funktion aus \ref{fig:deutsch-algorithmus} ist balanciert wenn sie wie $f_2$ und $f_3$ gleich häufig 0 wie 1 als Ergebnis liefert, im Fall von $f_1$ und $f_4$ ist sie konstant.
+Die Funktion aus \autoref{fig:deutsch-algorithmus} ist balanciert wenn sie wie $f_2$ und $f_3$ gleich häufig 0 wie 1 als Ergebnis liefert, im Fall von $f_1$ und $f_4$ ist sie konstant.
 Der Deutsch-Algorithmus funktioniert nur genau für dieses Problem, in dem wir die Funktion $f\colon\Sigma\to\Sigma$ mit $\Sigma\in\{0,1\}$ haben.
 
 \begin{problem}{Deutsch-Problem}
@@ -78,7 +78,7 @@ der Deutsch Algorithmus kann folgendermaßen als Qiskit-Schaltkreis dargestellt 
     \label{fig:deutsch-schaltkreis}
 \end{figure}
 
-Wie in \ref{fig:deutsch-schaltkreis} zu sehen ist, werden zuerst zwei Qubits initialisiert in den Zuständen $|0\rangle$ und $|1\rangle$.
+Wie in \autoref{fig:deutsch-schaltkreis} zu sehen ist, werden zuerst zwei Qubits initialisiert in den Zuständen $|0\rangle$ und $|1\rangle$.
 in einem n-Qubit system, werden die Qubits über das tensor produkt verbunden.
 Die Qubits werden absichtlich mit $|0\rangle$ und $|1\rangle$ initialisiert, in das erste Qubit $|0\rangle$ wird der Wert für $x$ geschrieben, das andere Qubit wird als hilfsregister verwendet, es wird mit dem Ergebnis der Funktion beschrieben.
 
@@ -88,7 +88,7 @@ Wenn wir bei der initialisierung der Qubits, den Zustand $|\pi_1\rangle$ haben, 
     |\pi_0\rangle=|10\rangle
 \end{align}
 
-Als erster Schritt, wird auf beide Qubits jeweils ein Hadamard-Gatter angewandt, im in \ref{fig:deutsch-schaltkreis} beschriebenem Zustand $|\pi_1\rangle$ bilden die Qubits den Zustand:
+Als erster Schritt, wird auf beide Qubits jeweils ein Hadamard-Gatter angewandt, im in \autoref{fig:deutsch-schaltkreis} beschriebenem Zustand $|\pi_1\rangle$ bilden die Qubits den Zustand:
 \begin{align}
     &H|0\rangle=\plusspin=|+\rangle\\
     &H|1\rangle=\minusspin=|-\rangle\\
@@ -101,7 +101,7 @@ Durch ausmultiplizieren erhalten wir:
 Nachdem sich die Qubit in Superposition befinden, wird das Orakel befragt.
 Das ist der Vorteil eines Quantencomputers, dieser kann mit nur einer Abfrage des zwei-Qubit Systems eine Antwort enthalten, ein klassischer Computer müsste zwei seperate Anfragen für die Fälle 0 oder 1 stellen.
 Das Orakel $U_f$ ist ebenfalls eine unitäre Matrix und wird durch $U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle$ definiert.
-Durch das Orakel wird das $|0\rangle$-Qubit nicht verändert, das $|1\rangle$-Qubit wird abhängig vom $|0\rangle$-Qubit verändert, wie in \ref{fig:orakel-deutsch-algorithmus} zu sehen ist.
+Durch das Orakel wird das $|0\rangle$-Qubit nicht verändert, das $|1\rangle$-Qubit wird abhängig vom $|0\rangle$-Qubit verändert, wie in \autoref{fig:orakel-deutsch-algorithmus} zu sehen ist.
 
 \begin{figure}[htbp]
     \centering
@@ -141,7 +141,7 @@ Dann lässt sich $|\pi_2\rangle$ auch so schreiben:
 Interessanterweise hat dabei das Hilfs-Qubit seinen Zustand $|-\rangle$ behalten.
 Das Eingabe-Qubit erhält abhängig von $f(x)$ eine Phase von $(-1)^{f(x)}$, dadurch wird die Phase auf das Eingabe-Qubit \enquote{zurückübertragen}, das wird als \textbf{Phase Kickback} bezeichnet und ist wichtig für die Interferenz der verschiedenen Rechenpfade.
 
-Vereinfacht lässt sich dann $|\pi_2\rangle$ noch wie in \ref{eq:vereinfacht-pi-zwei} darstellen.
+Vereinfacht lässt sich dann $|\pi_2\rangle$ noch wie in \autoref{eq:vereinfacht-pi-zwei} darstellen.
 \begin{equation}
     |\pi_2\rangle=|-\rangle\left(\frac{
         (-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle
@@ -152,7 +152,7 @@ Vereinfacht lässt sich dann $|\pi_2\rangle$ noch wie in \ref{eq:vereinfacht-pi-
     \label{eq:vereinfacht-pi-zwei}
 \end{equation}
 
-Wenn der Faktor $(-1)^{f(0)}$ aus der Summe von \ref{eq:vereinfacht-pi-zwei} gezogen wird, erhalten wir:
+Wenn der Faktor $(-1)^{f(0)}$ aus der Summe von \autoref{eq:vereinfacht-pi-zwei} gezogen wird, erhalten wir:
 \begin{equation}
     |\pi_2\rangle=
     (-1)^{f(0)}|-\rangle\left(\frac{
@@ -172,7 +172,7 @@ Wenn der Faktor $(-1)^{f(0)}$ aus der Summe von \ref{eq:vereinfacht-pi-zwei} gez
 \end{equation}
 
 Nach der Anwendung des letzten Hadamard-Gatters auf das erste Qubit, erhalten wir den Zustand $|\pi_3\rangle$.
-Der Zustand $|\pi_3\rangle$ sieht so aus wie in \ref{eq:pi-drei}:
+Der Zustand $|\pi_3\rangle$ sieht so aus wie in \autoref{eq:pi-drei}:
 \begin{equation}
 |\pi_3\rangle =
 \begin{cases}
@@ -204,12 +204,12 @@ Der Algorithmus kann bei einer Funktion $f\colon\Sigma^n\to\Sigma$ für alle $n\
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.0\textwidth]{bilder/DJ_algo.png}
+    \includegraphics[width=0.9\textwidth]{bilder/DJ_algo.png}
     \caption{Schaltkreis des Deutsch-Jozsa-Algorithmus \cite{DeutschJozsaAlgorithm}}
     \label{fig:deutsch-jozsa-algorithmus}
 \end{figure}
 
-Interressant zu sehen, ist auch das in \ref{fig:deutsch-jozsa-algorithmus} ein Qubit als $|1\rangle$ initialisiert wird, damit der Phase Kickback später wirken kann.
+Interressant zu sehen, ist auch das in \autoref{fig:deutsch-jozsa-algorithmus} ein Qubit als $|1\rangle$ initialisiert wird, damit der Phase Kickback später wirken kann.
 
 Wenn alle ouput Qubits 0 sind, dann ist die Funktion $f$ balanciert, falls mindestens ein Qubit des Output den Wert 1 hat, ist sie konstant.
 Funktionen, die weder balanciert noch konstant sind, werden nicht berücksichtigt und als sogenannten \enquote{dont-care input} bezeichnet.
@@ -238,7 +238,7 @@ Mit einem Quantencomputer lässt sich das in $O(n)$ schritten lösen.
 
 \newpage
 
-In Abbildung \ref{fig:Simons-algorithmus} kann man sehen, dass der Schaltkreis dem vom Deutsch-Jozsa Algorithmus sehr ähnlich sieht.
+In Abbildung \autoref{fig:Simons-algorithmus} kann man sehen, dass der Schaltkreis dem vom Deutsch-Jozsa Algorithmus sehr ähnlich sieht.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\textwidth]{bilder/Simon.png}
@@ -306,7 +306,7 @@ Die Grover operation ist selbst definiert als:
     G=H^{\otimes n}Z_{OR}H^{\otimes n}Z_f
     \label{eq:grover-operator}
 \end{equation}
-Die Notation $H^{\otimes n}$ in \ref{eq:grover-operator} bedeutet, anwendung des Hadamard-Gatters auf n-Qubits.
+Die Notation $H^{\otimes n}$ in \autoref{eq:grover-operator} bedeutet, anwendung des Hadamard-Gatters auf n-Qubits.
 Um diese Gleichung als Algorithmus zu verstehen, muss man sie von rechts nach links lesen.
 Die Schritte des Grover's Algorithmus kann wie folgt beschreiben:
 \begin{enumerate}
@@ -345,7 +345,7 @@ Das vollständige Durchsuchen eines Schlüsselraums entspricht einer unstrukturi
 Dabei müssten für einen n-Bit Schlüssel, $2^n$ Fälle durchprobiert werden (ohne Geburtstagsparadoxon).
 Durch Grover's Algorithmus, liese sich das auf $\sqrt{2^n}$ reduzieren.
 Es kann einen Brute-Force-Angriff quadratisch beschleunigen, dieser Quantenvorteil ist aber gering für Schlüsselräume wie beispielsweise AES-256 mit $2^{256}$ Möglichkeiten, die sich dadurch auf $2^{128}$ reduzieren lassen.
-Das Problem lässt sich einfach lösen, indem man die Schlüssellängen verdoppeln.
+Das Problem lässt sich einfach lösen, indem man die Schlüssellängen verdoppelt.
 
 \section{Shor's Algorithmus}
 Wegen diesem Algorithmus besteht die Notwendigkeit der Post-Quanten-Kryptografie.
@@ -360,7 +360,7 @@ Wenn mit der Periode $\omega$ eine Funktion gesucht wird, für:
     \label{eq:shors-problem}
 \end{equation}
 Dann kann shor's Algorithmus, effizient die Periode $\omega$ finden, wenn diese existiert.
-Durch die Gleichung von \ref{eq:shors-problem} wird die Ähnlichkeit zu Simon's Problem sichbar, tatsächlich war Simon's Algorithmus auch eine Inspiration für Shor's Algorithmus \cite{Seriouscrytography}.\\
+Durch \autoref{eq:shors-problem} wird die Ähnlichkeit zu Simon's Problem sichbar, tatsächlich war Simon's Algorithmus auch eine Inspiration für Shor's Algorithmus \cite{Seriouscrytography}.\\
 
 Um grob zu verstehen, wie Shor's Algorithmus funktioniert, wird das finden von Primfaktoren am Bespiel von $N=15$, $p=3$ und $q=5$ gezeigt.
 Angenommen wir wissen nur das $N=15$ ist, $p$ und $q$ sind unbekannt.
@@ -443,9 +443,9 @@ An einem Funktionsgrafen lässt sich das deutlicher sehen.
 
 \newpage
 
-Wie in \ref{fig:funktionsgrafen} zu sehen ist, weißt die Funktion ein Muster auf.
+Wie in \autoref{fig:funktionsgrafen} zu sehen ist, weißt die Funktion ein Muster auf.
 Sie wiederholt sich nach einer bestimmten Anzahl an Schritten, dadurch lässt sich der Algorithmus der Periodenfindung ebenfalls auf sie anwenden.
-Die Funktion aus \ref{fig:funktionsgrafen}, wiederholt sich immer nach 4 Schritten, dabei spricht man von einer Ordnung ($r$) von $r=4$.
+Die Funktion aus \autoref{fig:funktionsgrafen}, wiederholt sich immer nach 4 Schritten, dabei spricht man von einer Ordnung ($r$) von $r=4$.
 
 Der Algorithmus zur Periodenfindung, lässt sich mit IBM's Qiskit, folgendermaßen als Schaltkreis darstellen:
 \begin{figure}[htbp]
@@ -455,7 +455,7 @@ Der Algorithmus zur Periodenfindung, lässt sich mit IBM's Qiskit, folgendermaß
     \label{fig:periodenfindung-schaltkreis}
 \end{figure}
 
-In \ref{fig:periodenfindung-schaltkreis} sind gleich einige Qubit Zustände zu sehen und Unitäre Operatoren, die vereinfacht der Reihe nach erklärt werden sollen.
+In \autoref{fig:periodenfindung-schaltkreis} sind gleich einige Qubit Zustände zu sehen und Unitäre Operatoren, die vereinfacht der Reihe nach erklärt werden sollen.
 
 Die Qubits in $|0^m\rangle$ sind da für die Phasenabschätzung, durch die steigende Anzahl an verwendeten Qubits, steigt die genauigkeit der Phasenabschätzung.
 Die eigentlichen Zustände werden in $|\psi\rangle$ berechnet, durch die Parallelisierung von Quantenprozessoren kann eine sehr große Menge an Zuständen gleichzeitig berechnet werden.
@@ -484,7 +484,7 @@ Mit einem gefälschten ZSK würde das die ganze Zone betreffen.
 Auch cache-poisoning-Angriffe wären wieder möglich.
 
 \section{Zusammenfassung der Quantenalgorithmen}
-Tabelle~\ref{tab:algorithmen-zusammenfassung} fasst die für diese Arbeit relevanten Ergebnisse zusammen.
+Tabelle~\autoref{tab:algorithmen-zusammenfassung} fasst die für diese Arbeit relevanten Ergebnisse zusammen.
 \begin{table}[htbp]
     \centering
     \small
