@@ -1,7 +1,7 @@
 \chapter{Post-Quanten-Kryptografie Signatur Algorithmen}
 \label{section-Post-Quanten-Kryptografie-algorithmen}
-Durch die mögliche Bedrohung von Quantencomputern in der Zukunft, werden neue Kryptographische Verfahren standartisiert.
-Das NIST hat dabei fünf Sicherheitsstufen definiert als Referenz welches Niveau für die Algorithmen zu erbringen ist.
+Durch die mögliche Bedrohung von Quantencomputern in der Zukunft, werden neue kryptografische Verfahren standardisiert.
+Das NIST hat dabei fünf Sicherheitsstufen als Referenz definiert, welche für die Algorithmen zu erbringen sind.
 Die Sicherheitsstufen und deren Referenz sind in \autoref{fig:NIST-Sicherheitslevel} zu sehen \cite{soniHardwareArchitecturesPostQuantum2021}.
 
 \begin{table}[htbp]
@@ -25,34 +25,35 @@ Die Sicherheitsstufen und deren Referenz sind in \autoref{fig:NIST-Sicherheitsle
     \label{fig:NIST-Sicherheitslevel}
 \end{table}
 
-\section{Der Umstieg von derzeitigen Digitalen Signaturen zu PQC}
-Die heutigen Digitalen Signaturen ((EC)DSA, (EC)ElGamal) basieren auf dem diskreten Logarithmus Problem, oder bei RSA auf der schwierigkeit des faktorisierens großer Semi-Primzahlen in dessen beiden Primfaktoren.
-RSA hat den Vorteil, dass die verschlüsselung und die Signatur sich nicht stark von einander unterscheiden.\cite{paarKryptografieVerstaendlichLehrbuch2016}
+\section{Der Umstieg von derzeitigen digitalen Signaturen zu PQC}
+Die heutigen digitalen Signaturen ((EC)DSA, (EC)ElGamal) basieren auf dem diskreten Logarithmus-Problem, oder bei RSA auf der Schwierigkeit des Faktorisierens großer Semi-Primzahlen in dessen beiden Primfaktoren.
+RSA hat den Vorteil, dass die Verschlüsselung und die Signatur sich nicht stark von einander unterscheiden.\cite{paarKryptografieVerstaendlichLehrbuch2016}
 
-Die Verfahren aus dem NIST-Auswahlprozess haben längere Signaturen und nicht so einfach wie RSA.
-Der Signatur- und Verschlüsselungsalgorithmus unterscheiden sich stärker voneinander. Für DNSSEC sind nur die Signaturen interessant.
+Die Verfahren aus dem NIST-Auswahlprozess haben längere Signaturen und sind nicht so einfach wie RSA.
+Der Signatur- und Verschlüsselungsalgorithmus unterscheiden sich stärker voneinander.
+Für DNSSEC sind nur die Signaturen interessant.
 
-\section{NIST Auswahlprozess für Digitale Signaturen}
-Zur Zeit dieser Arbeit befindet sich der NIST Auswahlprozess in der 4-ten Runde, nach dem Stand vom 11.März.2025.
-Als digitalen signatur Standart zugelassen sind momentan CRYSTALS-Dilithium (ML-DSA), SPHINCS$^+$ (SLH-DSA) und FALCON (FN-DSA) soll noch standardisiert werden \cite{alagicStatusReportFourth2025}.
-Zusätzliche Kandidaten für Digitale Signatur Schemas, die noch standartisiert werden sollen, sind noch in der Evalution.
-Am Anfang der dritten Runde waren noch  FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, und UOV vorhanden \cite{moodyStatusReportSecond2026}.
+\section{NIST Auswahlprozess für digitale Signaturen}
+Zur Zeit dieser Arbeit befindet sich der NIST-Auswahlprozess in der 4-ten Runde, nach dem Stand vom 11.März.2025.
+Als digitalen Signatur-Standard zugelassen sind momentan CRYSTALS-Dilithium (ML-DSA), SPHINCS$^+$ (SLH-DSA) und FALCON (FN-DSA) soll noch standardisiert werden \cite{alagicStatusReportFourth2025}.
+Zusätzliche Kandidaten für digitale Signatur-Algorithmen, die noch standartisiert werden sollen, sind noch in der Evalution.
+Am Anfang der dritten Runde waren noch FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign und UOV vorhanden \cite{moodyStatusReportSecond2026}.
 
 \subsection{CRYSTALS-Dilithium (ML-DSA)}
-Unter anderem von Kryptographen aus Bochum entwickelt und das erste standartisierte Gitterbasierte Signaturverfahren.
+Unter anderem von Kryptographen aus Bochum entwickelt und das erste standardisierte Gitterbasierte Signaturverfahren.
 
-Es basiert auf der Schwierigkeit den nächsten Gitterpunkt von einem anderer Punkt aus, in einem Hochdimensionalem Gitter zu finden.
-Es wird ein Gleichungssystem aufgestellt für das eine Lösung mit kleinen Zahlen gefunden werden muss.
+Es basiert auf der Schwierigkeit den nächsten Gitterpunkt von einem andereren Punkt aus in einem Hochdimensionalem Gitter zu finden.
+Es wird ein Gleichungssystem aufgestellt, für das eine Lösung mit kleinen Zahlen gefunden werden muss.
 Es basiert auf dem Short Integer Solution (SIS) Problem.
 Das Gleichungssystem, welches auch der öffentliche Schlüssel ist, enthält zudem kleine Fehler.
 Der private Schlüssel ist die Lösung dieses Gleichungssystems.
 
-Um aus der Einwegfunktion (aufstellen eines fehlerhaftes Gleichungssystems) ein valides Kryptosystem zu bauen, wird die sog. Fiat-Shamir Funktion angewandt.
-Wenn die Einwegfunktion sich auch mit Quantencomputern nicht effizient lösen lässt, ist das Verfahren durch die Fiat-Shamir-Transformation Quanten sicher \cite{schmehFiatShamirTransformation2026,schmehGitterbasierteAlgorithmen2026}.
+Um aus der Einwegfunktion (Aufstellen eines fehlerhaften Gleichungssystems) ein valides Kryptosystem zu bauen, wird die sog. Fiat-Shamir-Funktion angewandt.
+Wenn die Einwegfunktion sich auch mit Quantencomputern nicht effizient lösen lässt, ist das Verfahren durch die Fiat-Shamir-Transformation quantensicher \cite{schmehFiatShamirTransformation2026,schmehGitterbasierteAlgorithmen2026}.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\textwidth]{bilder/lattice-reduction-3867677526.png}
+    \includegraphics[width=0.6\textwidth]{bilder/lattice-reduction-3867677526.png}
     \caption{2-dimensionales Gitter mit einem Punkt und dem nächstgelegenen Gitterpunkt \cite{barakIntensiveIntroductionCryptography}.}\hfill
     \label{fig:gitter-sis}
 \end{figure}
@@ -63,17 +64,17 @@ Es muss ein höherdimensionales Gitter und eine schlechte Basis verwendet werden
 
 \subsection{FALCON (FN-DSA)}
 \textbf{Fa}st-Fourier \textbf{L}attice-based \textbf{Co}mpact Signatures over \textbf{N}TRU, kurz \textbf{FALCON}.
-Das einzige dieser Kryptosystem, welches mit Gleitkommzahlen rechnet.
+Das einzige dieser Kryptosystem, welches mit Gleitkommazahlen rechnet.
 Es basiert auch auf dem Short Integer Solution (SIS) Problem über NTRU Gittern \cite{Falcon}.
 
-FALCON gilt aufgrund von Gleitkommazahlen, rekursiven Funktionen und mehreren diskreten Gaussverteilungen als schwerig zu implementieren.
-FALCON hat den Vorteil, dass es kleine Signaturen und öffentliche Schlüssel hat und das es schneller im verifizieren ist.
-Unter anderem nutzt es die Fast-Fourier-Transformation mit einer Superlinearen Laufzeitkomplexität von $O(n \log n)$ anstelle der Fourier-Transformation mit einer quadratischen Laufzeitkomplexität $O(n^2)$ \cite{nguyenFastFalconSignature2023,soniFALCON2021}.
+FALCON gilt aufgrund von Gleitkommazahlen, rekursiven Funktionen und mehreren diskreten Gaussverteilungen als schwierig zu implementieren.
+FALCON hat den Vorteil, dass es kleine Signatur- und öffentliche Schlüssellängen hat und das es schneller im verifizieren ist.
+Unter anderem nutzt es die Fast-Fourier-Transformation mit einer superlinearen Laufzeitkomplexität von $O(n \log n)$ anstelle der Fourier-Transformation mit einer quadratischen Laufzeitkomplexität $O(n^2)$ \cite{nguyenFastFalconSignature2023,soniFALCON2021}.
 %CRYSTALS-Dilithium und FALCON nutzen zur Verifikation \enquote{Fiat-Shamir with aborts}, welches ein challenge-response Verfahren ist\cite{LatticeSignaturesFiatShamir}.
 
 \subsection{SPHINCS$^+$ (SLH-DSA)}
 Ein konservatives Verfahren, welches auf der Sicherheit von Hashfunktionen aufbaut.
-Da Hashfunktionen gut erforscht sind und nicht anfällig für Shor's Algorithmus sind und Grover's Algorithmus die Sicherheit nur bedingt beeinträchtigt, gelten sie als ziemlich sichere Alternative.
+Da Hashfunktionen gut erforscht und nicht anfällig für Shor's Algorithmus sind und ebenso Grover's Algorithmus die Sicherheit nur bedingt beeinträchtigt, gelten sie als ziemlich sichere Alternative.
 SPHINCS$^+$ ist eine modifizierte Version von SPHINCS und ein sogenanntes \enquote{zustandloses Signaturverfahren}.
 Es unterstützt die Hashfunktionen, SHAKE und SHA, zudem in unterschiedlichen Längen und als short oder fast.
 Intern funktioniert dieses Verfahren auch mit Merkle-Trees, dabei werden auch Schlüssel zufällig gewählt.
@@ -86,7 +87,8 @@ Dafür haben sie aber sehr lange Signaturen \cite{soniHardwareArchitecturesPostQ
 Rainbow ist ein multivariates Polynomiales Kryptosystem, welches eine Generalisierung des Oil and Vinegar scheme (UOV) ist.
 Das unterliegende Problem ist es, ein multivariates Gleichungssystem von Polynomen über einem endlichen Feld zu lösen, was ein NP-schweres Problem ist.
 
-Ein Gleichungssystem wie das folgende (aus serious cryptography\cite{aumassonSeriousCryptographyPractical2018}) mit vier unbekannten ist gegeben, um es zu lösen müssen alle vier unbekannten $x_1,x_2,x_3,x_4$ gefunden werden.
+Ein Gleichungssystem wie das folgende (aus serious cryptography\cite{aumassonSeriousCryptographyPractical2018}) mit vier unbekannten ist gegeben.
+Um es zu lösen müssen alle vier Unbekannten $x_1,x_2,x_3,x_4$ gefunden werden.
 \begin{align*}
 &x_1x_2\ +\ x_3x_4\ +\ x_2\ =\ 1\\
 &x_1x_3\ +\ x_1x_4\ +\ x_2x_3\ =\ 12\\
@@ -96,89 +98,92 @@ Ein Gleichungssystem wie das folgende (aus serious cryptography\cite{aumassonSer
 Solch ein Gleichungssystem zu lösen ist NP-schwer und lässt sich auch mit Quantencomputern nicht effizient lösen.
 
 Multivariate Kryptosysteme wurden bereits öfters gebrochen, trotz der Annahme sicher zu sein.
-Die Berechnungen sind oft auch ressourcen lastig, auch wenn die Signaturen eher kurz sind.
-Was führt dazu, dass der Einsatz dieser Systeme in der Praxis recht selten ist\cite{aumassonSeriousCryptographyPractical2018}.
+Die Berechnungen sind oft auch ressourcenlastig, auch wenn die Signaturen eher kurz sind, was dazu führt, dass der Einsatz dieser Systeme in der Praxis recht selten ist\cite{aumassonSeriousCryptographyPractical2018}.
 
-Das Rainbow kryptosystem wird beschrieben als eine mehrschichtige oil-and-vinegar konstruktion und dessen Generalisierung \cite{dingRainbowNewMultivariable2005}.
+Das Rainbow-Kryptosystem wird beschrieben als eine mehrschichtige oil-and-vinegar konstruktion und dessen Generalisierung \cite{dingRainbowNewMultivariable2005}.
 Rainbow wurde im Laufe des NIST-Verfahrens vollständig gebrochen und soll nicht mehr verwendet werden.
-Es wurde gezeigt, dass sich der private Schlüssel auf einem Laptop durchschnittlich innerhalb von 53 Stunden berechnen lässt \cite{beullensBreakingRainbowTakes2022}.
+Es wurde gezeigt, dass sich der private Schlüssel auf einem Laptop, durchschnittlich innerhalb von 53 Stunden berechnen lässt \cite{beullensBreakingRainbowTakes2022}.
 
 \subsection{HAWK}
-Ebenfalls ein Algorithmus der auf dem SIS-Problem aufbaut, genauer gesagt dem Gitter isomorphismus Problem, der Algorithmus basiert sogar auf FALCON.
-Hawk sein privater Schlüssel ist selbst eine Matrix und es nutzt als Signatur und zur Verifikation zusätzlich einen salt \cite{saarinenPostQuantumCryptography15th2024}.
+Ebenfalls ein Algorithmus der auf dem SIS-Problem aufbaut, genauer gesagt dem Gitter isomorphismus Problem.
+Der Algorithmus basiert sogar auf FALCON.
+HAWK's privater Schlüssel ist selbst eine Matrix, es nutzt für Signatur und Verifikation zusätzlich einen salt \cite{saarinenPostQuantumCryptography15th2024}.
 
-Das Unternehmen Anthropic hat mit einer angepassten version ihres large language models Claude Mythos Preview einen Angriff auf dieses Kryptosystem gebaut, welches innerhalb von 60 Stunden eine signifikaten Verbesserung des bisher besten Angriffs gefunden hat.
-Um dieses Projekt durchzuführen, wurde eine Sandbox Umgebung eingerichtet mit python, Sage und Zugang zu kryptografischen Publikationen, überwacht von einem menschlichen Operator der einen Hintergrund in Theorethischer Informatik hat, aber nicht in Gitterbasierter Kryptografie ausgebildet ist.
+Das Unternehmen Anthropic hat mit einer angepassten Version ihres large language models Claude Mythos Preview einen Angriff auf dieses Kryptosystem gebaut, welches innerhalb von 60 Stunden eine signifikate Verbesserung des bisher besten Angriffs gefunden hat.
+Um dieses Projekt durchzuführen, wurde eine Sandbox-Umgebung eingerichtet mit Python, Sage und Zugang zu kryptografischen Publikationen.
+Überwacht von einem menschlichen Operator der einen Hintergrund in Theorethischer Informatik hat, aber nicht in Gitterbasierter Kryptografie ausgebildet ist.
 
-Nach 60 Stunden und Kosten von 100.000\$ in Token, hat das System dessen Ergebnisse mittels einer verfikations pipeline verfiziert und dessen Ergebnisse präsentiert.
-Die bisher angenommene Sicherheit von HAWK-256 von $2^{64}$ lies sich auf $2^{38}$ reduzieren, das Team von HAWK spricht von einer ungefähren halbierung der Blockgröße um einen äquivalenten privaten Schlüssel zu berechnen.
+Nach 60 Stunden und Kosten von 100.000\$ in Token, hat das System dessen Ergebnisse mittels einer Verfikationspipeline verfiziert und dessen Ergebnisse präsentiert.
+Die bisher angenommene Sicherheit von HAWK-256 von $2^{64}$ lies sich auf $2^{38}$ reduzieren, das Team von HAWK spricht von einer ungefähren Halbierung der Blockgröße um einen äquivalenten privaten Schlüssel zu berechnen.
 
-Nach der entdeckung des Angriffs durch Anthropic wurde HAWK vom NIST Auswahlprozess zurückgezogen, weil HAWK kein konkurent mehr ist für derzeitige Gitter-basierte Kryptosysteme, trotz dass Anthropic diesen Angriff als \enquote{unpraktisch für größere Schlüssel} beschrieben hat.
-Dieser Angriff ist kein generischer Angriff gegen Gitterbasierte Kryptografie, es betrifft nur HAWK \cite{DiscoveringCryptographicWeaknesses2026,Hawk,straznickasHAWKnKeyRecoveryReduces}.
+Nach der Entdeckung des Angriffs durch Anthropic wurde HAWK vom NIST Auswahlprozess zurückgezogen.
+HAWK ist kein konkurrent mehr für derzeitige gitterbasierte Kryptosysteme, obwohl Anthropic diesen Angriff als \enquote{unpraktisch für größere Schlüssel} beschrieben hat.
+Dieser Angriff ist kein generischer Angriff gegen gitterbasierte Kryptografie, es betrifft nur HAWK \cite{DiscoveringCryptographicWeaknesses2026,Hawk,straznickasHAWKnKeyRecoveryReduces}.
 
-\subsection{SIKE}
-Basierend auf Elliptischen Kurven und angenommen Quantensicher zu sein, wurde dieses Verfahren dem NIST Auswahlverfahren eingereicht.
-Nach kryptoanalytischer Betrachtung haben sich doch Schwächen gezeigt, sogar so fatal, dass einige Angriffe es ermöglichen das Verfahren innerhalb weniger Minuten komplett zu brechen.
-Das Verfahren in irgendeiner Sicherheitsrelevanten Sicht zu verwenden, ist absolut ausgeschlossen \cite{cepelewiczPostQuantumCryptographyScheme2022,SIKESupersingularIsogeny}.
+\subsection{Hinweis zu SIKE}
+Basierend auf Elliptischen Kurven und in der Annahme quantensicher zu sein, wurde dieses Verfahren in dem NIST-Auswahlverfahren eingereicht.
+Nach kryptoanalytischer Betrachtung haben sich doch Schwächen gezeigt, sogar so fatal, dass einige Angriffe es ermöglichen, das Verfahren innerhalb weniger Minuten komplett zu brechen.
+Das Verfahren in irgendeiner sicherheitsrelevanten Sicht zu verwenden, ist absolut ausgeschlossen \cite{cepelewiczPostQuantumCryptographyScheme2022,SIKESupersingularIsogeny}.
 
-Für DNSSEC ist es ohnehin nicht relevant, da es ein KEM Verfahren ist.
-Es dient als Beispiel dafür, dass manche Verfahren im NIST Auswahlverfahren stehen, die den Anschein haben sicher zu sein, aber im Laufe des Verfahrens, fatale Sicherheitsschwächen ausweisen.
+Für DNSSEC ist es ohnehin nicht relevant, da es ein KEM-Verfahren ist.
+Es dient als Beispiel dafür, dass manche Verfahren im NIST Auswahlverfahren stehen, die den Anschein haben sicher zu sein, aber im Laufe des Verfahrens fatale Sicherheitsschwächen ausweisen.
 
 \subsection{SNOVA}
-Ein Multivariates Kryptosystem, welches auf dem Unbalanced Oil and Vinegar (UOV) Schema aufbaut.
-Dadurch dass es über nicht-kommutativen Ringen rechnet, soll es im Gegensatz zu OUV, kürzere Schlüssellängen haben und effizienter rechnen.
+Ein multivariates Kryptosystem, welches auf dem Unbalanced Oil and Vinegar (UOV) Schema aufbaut.
+Dadurch, dass es über nicht-kommutativen Ringen rechnet, soll es, im Gegensatz zu OUV, kürzere Schlüssellängen haben und effizienter rechnen.
 SNOVA's Schlüssellängen für den öffentlichen Schlüssel und für die Signatur sind sogar kürzer als die von FALCON \cite{SNOVAPostQuantumDigital,saarinenPostQuantumCryptography15th2024}.
 
 \subsection{UOV}
-Eines der ältesten multivariaten Verfahren aus dem NIST Auswahlprozess und die Basis für viele Verfahren dieser Art, wie SNOVA, MAYO oder Rainbow.
+Eines der ältesten multivariaten Verfahren aus dem NIST-Auswahlprozess und die Basis für viele Verfahren dieser Art, wie SNOVA, MAYO oder Rainbow.
 Die Falltür Information dieses Verfahrens basiert auf einem linearen $m$-dimensionalem Untervektorraum, welcher als oil-space bezeichnet wird.
 Der öffentliche Schlüssel selbst besteht aus m-Matrizen \cite{saarinenPostQuantumCryptography15th2024}.
-Der öffentliche Schlüssel ist riesig mit 412kB und unbrauchbar für DNSSEC.
+Der öffentliche Schlüssel ist riesig mit 412kB und somit ist das Verfahren, unbrauchbar für DNSSEC.
 
 \subsection{CROSS}
 Codes and Restricted Objects Signature Scheme (CROSS) baut auf Zero-Knowledge (ZK) Beweisen auf.
-Durch eine Fiat-Shamir Transformation auf einen nicht-interaktiven ZK-Beweis.
-Das unterliegende Problem ist das NP-vollständige \enquote{restricted syn-drome decoding problem}.
-Es ist ein code-basiertes Sicherheitssystem, welches intern Merkle-Trees verwendet \cite{baldiAlgorithmSpecificationsSupporting2025,saarinenPostQuantumCryptography15th2024}.
-Es wurde entworfen um schnell zu sein, für DNSSEC ist es nicht optimal durch große Schlüsselgrößen.
+Dabei wird eine Fiat-Shamir Transformation auf einen nicht-interaktiven ZK-Beweis angewendet.
+Das unterliegende Problem ist das NP-vollständige \enquote{restricted syndrome decoding problem}.
+Es ist ein code-basiertes Signaturverfahren, das intern Merkle-Trees verwendet \cite{baldiAlgorithmSpecificationsSupporting2025,saarinenPostQuantumCryptography15th2024}.
+Es wurde entworfen um schnell zu sein, aber für DNSSEC ist es nicht optimal wegen zu großer Schlüsselgrößen.
 
 CROSS ist nicht mehr Teil der dritten Auswahlrunde des NIST Auswahlprozesses.
-Es wird trotzdem in dieser Arbeit behandelt, da es das einzige code-basierte Verfahren ist.
+Es wird trotzdem in dieser Arbeit behandelt, da es das einzige codebasierte Verfahren ist.
 
 \subsection{MQOM}
 MQ on my Mind (MQOM).
-Wie schon im Namen steht, ist es ein Verfahren welches auf der Schwierigkeit von multivariaten Gleichungssystemen (MQ) aufbaut.
-Es baut auf Zero-Knowledge Beweisen auf und wird durch die Fiat-Shamir Transformation zu einem digitalen Signatur Verfahren umgewandelt.
-Im ist es ein MQ-Verfahren, im Gegensatz zu CROSS, welches ein code-basiertes Verfahren ist \cite{benadjilaMQMyMind2023}.
-CROSS und MQOM unterscheiden sich signifikant, auch wenn sie beiden mit ZK-Beweisen und Fiat-Shamir funktionieren.
+Wie schon im Namen steht, ist es ein Verfahren, welches auf der Schwierigkeit von multivariaten Gleichungssystemen (MQ) aufbaut.
+Es baut auf Zero-Knowledge Beweisen auf und wird durch die Fiat-Shamir Transformation zu einem digitalen Signatur-Verfahren umgewandelt.
+Es ist ein MQ-Verfahren, im Gegensatz zu CROSS, welches ein code-basiertes Verfahren ist \cite{benadjilaMQMyMind2023}.
+CROSS und MQOM unterscheiden sich signifikant, auch wenn sie beide mit ZK-Beweisen und Fiat-Shamir funktionieren.
 
 \subsection{MAYO}
-Ein Verfahren welches ebenfalls auf UOV aufbaut.
-Es wurde entworfen als ein multivariates Kryptosystem, welches nach UOV funktioniert, aber kürzere Schlüssellängen hat für den öffentlichen Schlüssel und die Signatur \cite{teamMAYO}.
+Ein Verfahren, welches ebenfalls auf UOV aufbaut.
+Es wurde entworfen als ein multivariates Kryptosystem, welches nach UOV funktioniert, aber kürzere Schlüssellängen für den öffentlichen Schlüssel und die Signatur hat \cite{teamMAYO}.
 Für DNSSEC sind das sehr gute Vorraussetzungen.
 
 \section{Quantenkryptografie}
 Die Quantenkryptografie ist nicht mit der Post-Quanten-Kryptografie zu verwechseln, über die bisher geschrieben wurde.
-Die Quantenkryptografie beschäftigt sich damit wie sich die Gesetze der Quantenphysik zu Nutze machen lassen, um damit sichere Kryptografie zu bauen.
+Die Quantenkryptografie beschäftigt sich damit, wie sich die Gesetze der Quantenphysik zunutze machen lassen, um damit sichere Kryptografie zu bauen.
 Ein Anwendungsgebiet ist die Quantenschlüsselverteilung (Quantum Key Distribution, QKD).
-Es ist ein wieter erforschtes Feld als die Quantencomputer Technik an sich.
+Es ist ein weiter erforschtes Feld als die Quantencomputer Technik an sich.
 
 Ein bekanntes QKD-Verfahren ist das BB84-Protokoll.
 Es ist ein Verfahren zur gemeinsamen Schlüsselvereinbarung, basierend auf der Polarisierung von Photonen.
 
 Dabei sendet Alice Photonen an Bob, mit zufällig gewählter Basis.
 Bob misst die Photonen ebenfalls mit einer zufällig gewählten Basis.
-Anschließend vergleichen Beide öffentlich, welche Basen sie gewählt haben.
-Die Messungen mit gleicher Basis werden behalten, dieser Schritt wird Sifting gennant.
-Zuletzt werden noch einige der Schlüsselbits verglichen, um zu bestätigen, dass die Übertragung korrekt ist, diese Bits werden vom gemeinsamen Schlüssel entfernt und der restliche Schlüssel ist nun der gemeinsame Schlüssel.
+Anschließend vergleichen beide öffentlich, welche Basen sie gewählt haben.
+Die Messungen mit gleicher Basis werden behalten, dieser Schritt wird Sifting genannt.
+Zuletzt werden noch einige der Schlüsselbits verglichen, um zu bestätigen, dass die Übertragung korrekt ist
+Diese Bits werden vom gemeinsamen Schlüssel entfernt und der restliche Schlüssel ist nun der gemeinsame Schlüssel.
 
-Die Sicherheit beruht nicht auf einem schwierigen Mathematischen Problem, sondern aus Prinzipien der Quantenmechanik.
+Die Sicherheit beruht nicht auf einem schwierigen mathematischen Problem, sondern aus Prinzipien der Quantenmechanik.
 
 Von der NSA wird aber von der Nutzung dieser Verfahren bei Systemen von nationaler Sicherheit abgeraten.
 Gründe dafür sind, hohe Kosten, begrenzte Reichweite und die Notwendigkeit für spezielle Hardware.
-Allerdings wird dieses Feld durchgehend weiter Entwickelt und verbessert, um die Übertragung verlässlicher zu machen \cite{WhatQuantumCryptography2025}.
+Allerdings wird dieses Feld durchgehend weiterentwickelt und verbessert, um die Übertragung verlässlicher zu machen \cite{WhatQuantumCryptography2025}.
 
 Eventuell könnte sich dieses Feld in der Zukunft noch in der asymmetrischen Kryptografie etablieren.
 Dadurch dass diese Verfahren (wenn sicher) auch nicht durch Angriffe von Quantencomputern gebrochen werden können, haben sie eine Schnittmenge mit der Post-Quanten-Kryptografie.
 
-Da BB84 ein Verfahren für eine Schlüsselvereinbarung ist, wäre allerding etwas wie \enquote{Generalized Quantum-assisted Digital Signature (GQaDS)} interessant, da dieses Verfahren QKD Schlüssel, für digitale Signaturen nutzt \cite{tarableGeneralizedQuantumassistedDigital2024}.
+Da BB84 ein Verfahren für eine Schlüsselvereinbarung ist, wäre allerding etwas wie \enquote{Generalized Quantum-assisted Digital Signature (GQaDS)} interessant, da dieses Verfahren QKD Schlüssel für digitale Signaturen nutzt \cite{tarableGeneralizedQuantumassistedDigital2024}.

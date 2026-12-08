@@ -1,26 +1,26 @@
 \section{Merkle Tree Ladder (MTL) Modus}
 \label{section-merkle-tree-ladder}
-Für DNSSEC sind große PQC-Sinaturen problematisch, mit overhead wird leicht die UDP-Paketgröße überschritte.
+Für DNSSEC sind große PQC-Sinaturen problematisch, mit Overhead wird leicht die UDP-Paketgröße überschritten.
 Eine Möglichkeit dieses Problem zu umgehen, ist den Merkle Tree Ladder (MTL) Modus zu verwenden, dieser wird derzeit als IETF Draft spezifiziert \cite{freglyMerkleTreeLadder2023,harveyMerkleTreeLadder2026}.
-der MTL-Modus ist keine neues Signaturverfahren, sondern ein Betriebsmodus in dem sich Verfahren wie SLH-DSA, ML-DSA oder FN-DSA verwenden lassen.
-Es wird geziehltes Hashen verwendet und gelegentliches Signieren mit dem verwendeten Verfahren.
+Der MTL-Modus ist kein neues Signaturverfahren, sondern ein Betriebsmodus in dem sich Verfahren wie SLH-DSA, ML-DSA oder FN-DSA verwenden lassen.
+Es wird gezieltes Hashen verwendet und gelegentliches Signieren mit dem verwendeten Verfahren.
 Der Draft sieht Hashverfahren aus der SHA-2 oder SHAKE (eine aus SHA-3 abgeleitete Hashfunktion \cite{homeisterQuantumComputingVerstehen2015}) Familie vor.
 
 \subsection{Prinzip des MTL}
 
-Anstelle davon jede Nachricht einzeln zu signieren, lassen sich die Nachrichten auch als, fortschreitende Folge von Nachrichten betrachten $M_1,M_2,\ldots,M_N$.
-Aus dieser Folge entsteht eine sog. \texttt{Ladder} $\Lambda_N$.
-Nur die Ladder wird mit dem teuren PQC-Signatur $\sigma$ signiert.
+Statt jede Nachricht einzeln zu signieren, lassen sich die Nachrichten auch als fortschreitende Folge von Nachrichten betrachten $M_1,M_2,\ldots,M_N$.
+Aus dieser Folge entsteht eine sog. \emph{Ladder} $\Lambda_N$.
+Nur die Ladder wird mit der teuren PQC-Signatur $\sigma$ signiert.
 Jede Nachricht wird über einen kurzen Merkle-Pfad (\emph{Authentication Path}) mit der Ladder verifiziert.
 Die Kosten der PQC-Signatur verteilen sich dann über mehrere Nachrichten.
 Das ist die Idee des MTL-Modus.
-Auch PQC-Signaturen wie SLH-DSA oder CROSS verwenden intern Merkle-Trees, sie wie lassen sich auch in sonstiger Software effizient einsetzen.
-Im Fall von DNSSEC, lässt sich damit ein effizientes Signatur Schema erstellen.
+Auch PQC-Signaturen wie SLH-DSA oder CROSS verwenden intern Merkle-Trees, sie lassen sich auch in sonstiger Software effizient einsetzen.
+Im Fall von DNSSEC lässt sich damit ein effizientes Signatur Schema erstellen.
 
 \subsection{Aufbau des Merkle-Tree}
 Die Anzahl $N$ der Nachrichten wird in Binärstellung geschrieben.
 Für jedes gesetzte Bit entsteht durch dessen Stellenwert $2^k$, ein perfekter Binärbaum mit $2^k$ Blättern.
-Die Bäume werden von Links nach Rechts, von absteigender Größe angeordnet.
+Die Bäume werden von links nach rechts von absteigender Größe angeordnet.
 Die Nachrichten werden der Reihe nach aufgenommen.
 Diese Bäume werden \emph{Rung} genannt.
 Die Ladder $\Lambda$ ist die Folge der Wurzelhashes aller Rungs.
@@ -75,8 +75,8 @@ Die Ladder $\Lambda_{7}$ aus den Wurzelhashes der drei Rungs, sieht so aus:
     \label{Ladder sieben Nachrichten}
 \end{figure}
 
-Die Ladder wird dann mit einer PQC-Signatur $\sigma$ wie ML-DSA oder SLH-DSA signiert. Die Signatur $\sigma(\Lambda_{N})$ wird nach $N$ Nachrichten ausgeführt, nicht nach jeder einzelnen, weil dann wäre keine Performance verbesserung vorhanden.
-Wenn eine weitere Nachricht aufgenommen wird, erhöht sich die Gesammtzahl auf acht $8_{10}=1000_2$.
+Die Ladder wird dann mit einer PQC-Signatur $\sigma$ wie ML-DSA oder SLH-DSA signiert. Die Signatur $\sigma(\Lambda_{N})$ wird nach $N$ Nachrichten ausgeführt, nicht nach jeder einzelnen, weil dann wäre keine Performanceverbesserung vorhanden.
+Wenn eine weitere Nachricht aufgenommen wird, erhöht sich die Gesamtzahl auf acht $8_{10}=1000_2$.
 Das neue Blatt verschmilzt mit $h_{7:7}$ zu $h_{7:8}$, dieser Knoten mit $h_{5:6}$ zu $h_{5:8}$ und dieser mit $h_{1:4}$ 
 
 \begin{figure}[htbp]
@@ -175,6 +175,6 @@ Die Struktur der Merkle-Tree-Ladder entsteht nach der Anzahl von Nachrichten, di
 \end{comment}
 
 \subsection{Merkle-Trees und der DNS-Namensraum}
-Ein Rung kann nicht immer genau einen Namensraum, mit Domänen und Subdomänen abbilden.
+Ein Rung kann nicht immer genau einen Namensraum mit Domänen und Subdomänen abbilden.
 Damit das möglich wäre, müsste ein DNS-Namensraum immer die Struktur eines perfekten Binärbaums haben.
 Die Struktur der Bäume kann deshalb vollständig verschieden sein.
