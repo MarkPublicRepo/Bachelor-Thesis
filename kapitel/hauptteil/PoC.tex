@@ -8,10 +8,10 @@
 
 \chapter{Proof-of-Concept: Performance testing der PQC-Algorithmen}
 \label{section-poc}
-In einem Proof-of-Concept wird gezeigt wie die PQC-Signieralgorithmen in einen DNS-Server integriert werden können.
+In einem Proof-of-Concept wird gezeigt, wie die PQC-Signieralgorithmen in einen DNS-Server integriert werden können.
 
-Die Tabellen, Listen, mitsammt deren Inhalt in diesem Kapitel wurden von Kimi-K3 für den Bericht erstellt.
-Sie wurde entweder komplett übernommen oder inhaltlich angepasst.
+Die Tabellen und Listen mitsamt deren Inhalt in diesem Kapitel wurden von Kimi-K3 für den Bericht erstellt.
+Sie wurden entweder komplett übernommen oder inhaltlich angepasst.
 
 %\section{Durchführung des Projekts (Kapitel soll entfernt werden. Es soll in "Zielsetzung" integriert werden)}
 %%Mit der liboqs Bibliothek wurde anhand von wiederholten Messungen ein statistischer Vergleich der Performance, verschiedener POC-Algorithmen, gemessen.
@@ -64,7 +64,7 @@ Sie wurde entweder komplett übernommen oder inhaltlich angepasst.
 %\end{itemize}
 %
 \section{Zielsetzung}
-Die Zielsetzung des Proof-of-Concept ist es zu zeigen, wie eine Implementierung von PQC-Signaturalgorithmen in einem echten Authoriative DNS-Server aussehen könnten.
+Die Zielsetzung des Proof-of-Concept ist es zu zeigen, wie eine Implementierung von PQC-Signaturalgorithmen in einem echten Authoritative DNS-Server aussehen könnten.
 In diesem Proof-of-Concept wurden die PQC-Signaturalgorithmen aus der liboqs Bibliothek implementiert siehe \autoref{fig:PQC-in-PoC}.
 \begin{table}[htbp]
     \centering
@@ -89,14 +89,14 @@ In diesem Proof-of-Concept wurden die PQC-Signaturalgorithmen aus der liboqs Bib
     \label{fig:PQC-in-PoC}
 \end{table}
 
-Das Ziel war es, den Server um alle Funktionalitäten der klassischen Algorithmen, auf PQC zu erweitern.
-Dazu gehören: Algorithmus-Nummer, Namen, Schlüsselverwaltung über pdnsutil, Online-Signing zur Antwortzeit und Unterstützung des ISC-kompatiblen Schlüsselformats.
+Das Ziel war es, den Server um alle Funktionalitäten der klassischen Algorithmen auf PQC zu erweitern.
+Dazu gehören: Algorithmus-Nummer, Namen, Schlüsselverwaltung über pdnsutil, sowie Online-Signing zur Antwortzeit und Unterstützung des ISC-kompatiblen Schlüsselformats.
 
-Die Verwendete PQC-Bibliothek ist (\url{https://github.com/open-quantum-safe/liboqs}) und der Authorative DNS-Server (\url{https://github.com/PowerDNS/pdns}).
+Die Verwendete PQC-Bibliothek ist (\url{https://github.com/open-quantum-safe/liboqs}) und der Authoritative DNS-Server (\url{https://github.com/PowerDNS/pdns}).
 
 Als Referenz Implementierung der PQC-Signaturalgorithmen von liboqs wurde \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark/blob/main/poc/pqc_sig.c} verwendet.
 
-Das PoC, das benchmarking, die Referenz Implementierung und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
+Das PoC, das Benchmarking, die Referenz Implementierung und die Auswertung des Benchmarking sind auf Github unter folgenden Links zu finden:
 \begin{itemize}
     \item \url{https://github.com/MarkPublicRepo/powerDNS-PQC.git} \textbf{Proof-of-Concept PowerDNS Server fork}
     \item \url{https://github.com/MarkPublicRepo/powerDNS-PQC-Benchmark.git} \textbf{Benchmarking}
@@ -105,11 +105,11 @@ Das PoC, das benchmarking, die Referenz Implementierung und die Auswertung des B
 \end{itemize}
 
 \section{Auswahl der Coding-KI}
-Zum Erstellen des PoC, sollte eine KI gewählt werden, mit der ein großes Projekt umgebaut werden kann und viele Abhängigkeiten berücksichtigt werden müssen, damit die Software noch funktioniert.
-Ideal wäre deshalb ein möglichst großes Kontextfenster um einen möglichst großen Teil der Software berücksichtigen zu können.
-Zudem ist ein Agenten System nützlich, um kleinere Teile der Software zu erstellen um im großen die Funktionalität zu gewährleisten.
+Zum Erstellen des PoC musste eine KI gewählt werden, mit der ein großes Projekt wie das im Proof-of-Concept (siehe oben) umgebaut und erweitert werden kann. Ausserdem müssen sehr viele Abhängigkeiten berücksichtigt werden, damit die Software noch funktioniert.
+Idealerweise benötigt man deshalb ein möglichst großes Kontextfenster, um einen möglichst großen Teil der Software berücksichtigen zu können.
+Zudem ist ein Agenten System nützlich, um kleinere Teile der Software zu erstellen um im Großen die Funktionalität zu gewährleisten.
 
-Kimi-K3 ist ein LLM, mit sehr großem Kontextfenster, von einer Millionen Token und ist auf long-horizon tasks und Agentenschwärme ausgelegt.
+Kimi-K3 ist ein LLM mit sehr großem Kontextfenster von einer Millionen Token und ist auf long-horizon tasks und Agentenschwärme ausgelegt und ist daher genau dafür ausgelegt.
 Sie ist zusammen mit Kimi-Code sehr gut geeignet für ein Projekt dieser Größe \cite{MoonshotaiKimiK3Hugging2026,KimiCodeAI}.
 
 \section{DNSSEC-Architektur in PowerDNS}
@@ -126,7 +126,7 @@ Zu den Funktionen der Klasse gehören unter anderem:
     Public-Key-Rohbytes für DNSKEY-Records bzw. für die Validierung
 \end{itemize}
 
-Kimi-K3 beschreibt den Ablauf des Signierens folgendermaßen:
+Der Ablauf des Signierens wird dabei folgendermaßen beschrieben:
 \begin{quote}
     Signiert wird standardmäßig \textbf{online zur Antwortzeit}: Der \texttt{PacketHandler} ruft
 für abgesicherte Zonen \texttt{addRRSigs()} (\texttt{pdns/pdns/dnssecsigner.cc}) auf, das die
@@ -136,7 +136,7 @@ Signatur-Cache macht dies praktikabel.
 \end{quote}
 
 \section{Evaluierung der PQC-Verfahren zur Implementierung}
-Dadurch dass die PQC-Verfahren sich in den Schlüssellängen sehr stark unterscheiden, ist es wichtig zu evaluieren welche dieser Verfahren alleine schon aus diesen Gründen, wegen der limitierung der Paketgröße ausgeschlossen werden müssen.
+Dadurch dass die PQC-Verfahren sich in den Schlüssellängen sehr stark unterscheiden, ist die Evaluation sehr wichtig, welche dieser Verfahren alleine schon aus diesen Gründen wegen der Limitierung der Paketgröße ausgeschlossen werden müssen.
 
 \begin{table}[h]
 \centering
@@ -159,13 +159,13 @@ cross\_rsdp\_128\_balanced           & 77 B     & 32 B     & 13152 B     & geeig
 
 Durch die Größe des Public Key von UOV muss dieser Algorithmus ausgeschlossen werden.
 Das RDATA-Maximum eines DNS-Record liegt bei 65535 Bytes, UOV übersteigt dies mit 412KB um mehr als das Sechsfache.
-UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur: MQOM, SLH-DSA, CROSS und MAYO auch mit TCP zu nutzen.
-Die größe des privaten Schlüssels wirkt sich nicht auf TCP-Fallback aus, da logischerweise kein RR für diesen Schlüssel existiert.
+UDP sollte auf maximal 1232 Bytes begrenzt sein, damit sind durch die Länge der Signatur oder der Schlüssel die Verfahren MQOM, SLH-DSA, CROSS und MAYO auch nur mit TCP zu benutzen.
+Die Größe des privaten Schlüssels wirkt sich nicht auf TCP-Fallback aus, da logischerweise kein RR mit diesem Schlüssel existiert.
 
-Durch overhead der RR fällt die tatsächliche Länge nochmal etwas größer aus und es kann auch bei Schlüsseln oder Signaturen im UDP-Bereich zu einem TCP-Fallback kommen.
+Durch Overhead der RR fällt die tatsächliche Länge nochmal etwas größer aus und es kann auch bei Schlüsseln oder Signaturen im UDP-Bereich zu einem TCP-Fallback kommen.
 
 \section{PQC-Erweiterung}
-\subsection{Nummern und utilities}
+\subsection{Nummern und Utilities}
 PowerDNS wurde um die Funktionalität in \texttt{pdns/pdns/dnssec.hh} um folgende PQC-Signaturalgorithmen erweitert:
 \begin{table}[h]
 \centering
@@ -185,7 +185,7 @@ Nummer & Name & pdnsutil-Alias \\
 \label{tab:nummern}
 \end{table}
 
-Für dieses PoC wurde an die PQC-Algorithmen, experimentelle Nummern aus dem \enquote{unassigned Bereich} vergeben.
+Für diesen PoC wurden für die PQC-Algorithmen experimentelle Nummern aus dem \enquote{unassigned Bereich} vergeben.
 Damit diese Nummern gültig sind, wurde das Enum \texttt{DNSSECAlgorithm} um diese ergänzt.
 Zusätzlich wurde die Funktion \texttt{algorithm2name()} (Anzeigenamen) und \texttt{shorthand2algorithm()} (CLI-Aliase) um die neuen Algorithmen ergänzt.
 
@@ -216,7 +216,7 @@ In Anlehnung an \texttt{sodiumsigners.cc} wurde eine generische Engine (\texttt{
     \texttt{\#ifdef HAVE\_LIBOQS} --- fehlt liboqs beim Build, ändert sich am Server nichts.
 \end{itemize}
 
-Diese Erweiterung ist notwendig, damit die pndsutil-Schlüsselverwaltung, Online-Signing und weitere für die neuen Algorithmen funktionieren.
+Diese Erweiterung ist notwendig, damit die pndsutil-Schlüsselverwaltung, Online-Signing und weitere interne Funktionen auch für die neuen Algorithmen funktionieren.
 
 \subsection{Schlüsselgrößen Default Settings}
 \begin{itemize}
@@ -228,11 +228,11 @@ Diese Erweiterung ist notwendig, damit die pndsutil-Schlüsselverwaltung, Online
 Alle der sechs implementierten PQC-Algorithmen entsprechen der NIST-Sicherheitsstufe~1.
 Der einheitliche Wert 128 dient als nominaler „bits"{}-Parameter für \texttt{create()}/\texttt{getBits()}.\\
 
-Der Grund warum für jeden Algorithmus die NIST-Sicherheitsstufe 1 gewählt wurde, ist dass davon ausgegangen wird, dass ein moderner Kryptografischer Algorithmus, bei einer Time-to-Live von wenigen Stunden bis Wochen, einem Angriff standhalten sollte.
+Der Grund weshalb für jeden Algorithmus die NIST-Sicherheitsstufe 1 gewählt wurde ist, dass davon ausgegangen wird, dass ein moderner Kryptografischer Algorithmus einem Angriff standhalten muss. Zudem sind die Schlüssel bereits gross genug.
 
 
 \subsection{Build-System}
-Folgend die in diesem Build verwendeten Build-Tools:
+Nachfolgend sind die in diesem Build verwendeten Build-Tools aufgeführt:
 \begin{itemize}
   \item \texttt{pdns/m4/pdns\_with\_liboqs.m4} (neu): configure-Option
     \texttt{-{}-with-liboqs=PATH} (bzw. \texttt{=yes}/\texttt{auto} via pkg-config). Setzt
@@ -296,14 +296,14 @@ Um live zu testen ob die Implementierung funktioniert, wurde für jeden Algorith
   \item Server: \texttt{pdns\_server -{}-config-dir=.} auf 127.0.0.1:5399
 \end{itemize}
 
-Mit dem Befehl dig lassen sich alle Resource Records anzeigen und verfizieren ob es entsprechend richtig funktioniert hat.
-Durch testen hat sich gezeigt, dass die Implementierung wie erwartet funktioniert.
+Mit dem Befehl dig lassen sich alle Resource Records anzeigen und verfizieren, ob es entsprechend richtig funktioniert hat.
+Durch Testen hat sich gezeigt, dass die Implementierung wie erwartet funktioniert.
 
 
 \section{Benchmarking Implementierung}
 Es wurden zwei Ebenen für das Benchmarking berücksichtigt.
-Ein Testprogramm um die liboqs-primitive zu messen und in einer CSV-Datei zu speichern.
-Eine Server-Integration als Kommandozeilen-Tool, im PowerDNS-Baum selbst (\texttt{pdns/pdns/dnssecbench.cc}).
+Ein Testprogramm wurde geschrieben um die liboqs-primitive zu messen und in einer CSV-Datei zu speichern.
+Eine Server-Integration als Kommandozeilen-Tool wurde ebenfalls geschrieben, im PowerDNS-Baum selbst (\texttt{pdns/pdns/dnssecbench.cc}).
 
 
 \subsection{Ebene 1: liboqs-Primitiven --- \texttt{liboqs/poc/pqc\_bench.c}}
@@ -387,8 +387,8 @@ AMD Ryzen 7 1700 Eight-Core Processor, 8GiB DIMM Synchronous Unbuffered 2133 MHz
 
 \section{Benchmarking Auswertung}
 
-Durch Benchmarking der einzelnen Algorithmen, eines Ressource Record, für jeweils keypair, signieren und verifizieren für 100 iterationen, haben sich folgende Messwerte ergeben.
-Zu beachten ist, dass wegen der starken Unterschiede in den Messergebnissen, für jede Auswertung eine logarithmische Skala erforderlich ist.
+Durch Benchmarking der einzelnen Algorithmen, eines Ressource Record für jeweils keypair, Signieren und Verifizieren für 100 Iterationen haben sich folgende Messwerte ergeben.
+Zu beachten ist, dass wegen der starken Unterschiede in den Messergebnissen für jede Auswertung eine logarithmische Skala erforderlich ist.
 
 \begin{table}[htbp]
     \centering
@@ -398,14 +398,14 @@ Zu beachten ist, dass wegen der starken Unterschiede in den Messergebnissen, fü
 \end{table}
 
 In \autoref{fig:auswertung-keypair} lassen sich die Laufzeiten von klassischen und PQC Verfahren sehen.
-Deutlich erkennbar ist, dass die klassischen Verfahren neben SLH-DSA, die deutlich längsten Laufzeiten zur Schlüsselerzeugung (keypair) haben.
-An den Boxplots lässt sich auch ablesen, dass die klassischen Verfahren, ebenso eine signifikant höhere Standartabweichung im Gegensatz zu den PQC-Signaturverfahren haben.
-Deutlich geringer ist FALCON512 im Gegensatz zu den klassischen Verfahren, aber mit einer höheren Standartabweichung als die restlichen PQC-Verfahren.
+Deutlich erkennbar ist, dass die klassischen Verfahren neben SLH-DSA die deutlich längsten Laufzeiten zur Schlüsselerzeugung (keypair) haben.
+An den Boxplots lässt sich auch ablesen, dass die klassischen Verfahren ebenso eine signifikant höhere Standardabweichung im Gegensatz zu den PQC-Signaturverfahren haben.
+Deutlich geringer ist FALCON512 im Gegensatz zu den klassischen Verfahren, aber mit einer höheren Standardabweichung als die restlichen PQC-Verfahren.
 
 Die längste Laufzeit hat SLHDSASHA2128S bei Keypair/Schlüsselerzeugung, gefolgt von den RSA Varianten.
 Was sich anhand der Boxplots gut ablesen lässt, ist das die RSA Varianten auch im unteren Bereich noch neben SLHDSASHA2128S die längsten Laufzeiten haben.
-Mit Abstand hat danach, benötigt FALCON512 eine lange Laufzeit.
-Die Schnellsten Verfahren sind die Elliptische Kurven Varianten und der schnellste ist ED25519, was nicht überrascht, da dieser extra auf geschwindigkeit ausgelegt ist.
+Mit Abstand folgt FALCON512 mit einer vergleichsweise langen Laufzeit.
+Die Schnellsten Verfahren sind die Elliptische-Kurven Varianten und die Schnellste ist ED25519, was nicht überrascht, da diese extra auf Geschwindigkeit ausgelegt ist.
 
 \begin{table}[htbp]
     \centering
@@ -417,8 +417,8 @@ Die Schnellsten Verfahren sind die Elliptische Kurven Varianten und der schnells
 Auf den ersten Blick lässt sich in \autoref{fig:auswertung-sign} die deutlich geringere Standardabweichung im Gegensatz zu \autoref{fig:auswertung-keypair} sehen.
 Bis auf MLDSA44 liegt hier nur geringe Streuung vor.
 
-Unter den Post-quanten Verfahren sind, FALCON512, MAYO und SNOVAIK effizienter als die RSA Varianten und ML-DSA44 ist bis auf Ausnahmen auch noch effizienter, sie kommen aber trotzdem bei weitem nicht an ED25519 und ECDSAP256SHA256, unter den klassischen Verfahren, heran.
-Ebenso wie bei der Schlüsselerzeugung, siehe \autoref{fig:auswertung-keypair}, ist SLHDSASHA2128S, mit Abstand das langsamste Verfahren.
+Unter den Post-Quanten-Verfahren sind, FALCON512, MAYO und SNOVAIK effizienter als die RSA Varianten und ML-DSA44 ist bis auf Ausnahmen auch noch effizienter. Sie kommen aber trotzdem bei weitem nicht an ED25519 und ECDSAP256SHA256 unter den klassischen Verfahren heran.
+Ebenso wie bei der Schlüsselerzeugung, siehe \autoref{fig:auswertung-keypair}, ist SLHDSASHA2128S mit Abstand das langsamste Verfahren.
 
 \newpage
 
@@ -429,15 +429,15 @@ Ebenso wie bei der Schlüsselerzeugung, siehe \autoref{fig:auswertung-keypair}, 
     \label{fig:auswertung-verify}
 \end{table}
 
-Was Signaturverifikation sind die RSA Varianten weit vorne.
-Die beste unter den PQC-Verfahren ist FALCON, welche immer noch exponentiell schlechter ist und mit deutlich höherer Standartabweichung.
-Die Elliptischen Kurven Verfahren sind hier vergleichsweise deutlich langsamer als zu ihrer Schlüsselerzeugung und Signaturerstellung.\\
+Was Signaturverifikation betrifft sind die RSA Varianten weit vorne.
+Die Beste unter den PQC-Verfahren ist FALCON, welches immer noch weitaus schlechter ist und das mit deutlich höherer Standardabweichung.
+Die Elliptischen-Kurven-Verfahren sind hier vergleichsweise deutlich langsamer im Vergleich zu den Zeiten zu ihrer Schlüsselerzeugung und Signaturerstellung.\\
 
 Für DNSSEC speziell sind nicht alle Operationen gleich wichtig.
-Einen Schlüssel muss der Herausgeber selbst erzeugen, er ist schließlich die \enquote{Person}, dessen Identität beweisen werden muss.
+Einen Schlüssel muss der Herausgeber selbst erzeugen. Er ist schließlich die \enquote{Person}, dessen Identität bewiesen werden muss.
 Ebenso ist das Signieren etwas, das durch offline-signing geschehen kann.
-Was wirklich wichtig für den DNS service ist, dass die Signaturen effizient vom DNS Dienst verfiziert werden können.
-Ebenso sind auch die Größen von privatem/öffentlichem- Schlüssel und Signatur wichtig.
+Was wirklich wichtig für den DNS Service ist, dass die Signaturen effizient vom DNS Dienst verfiziert werden können.
+Ebenso sind auch die Größen von öffentlichem Schlüssel und Signatur wichtig.
 
 \newpage
 
@@ -448,10 +448,10 @@ Ebenso sind auch die Größen von privatem/öffentlichem- Schlüssel und Signatu
     \label{fig:auswertung-median}
 \end{table}
 
-Abgesehen von Signaturverfikation, hat SLHDSASHA2128S wieder die längsten Laufzeiten.
-FALCON512 ist in der Schlüsselerzeugung im Gegensatz zur Signatur- Erstellung und Verifikation, in der Schlüsselerzeugung eines der langsamsten PQC-Verfahren.
+Abgesehen von Signaturverfikation hat SLHDSASHA2128S wieder die längsten Laufzeiten.
+FALCON512 ist in der Schlüsselerzeugung im Gegensatz zur Signatur Erstellung und Verifikation eines der langsamsten PQC-Verfahren.
 
-In anbetracht der Messwerte und der Größen von Schlüsseln und Signaturen, lassen sich die Algorithmen, die noch sich für die DNSSEC Ansprüche eignen, auf folgende reduzieren:
+In Anbetracht der Messwerte und der Größen von Schlüsseln und Signaturen lassen sich die Algorithmen, die sich noch für die DNSSEC Ansprüche eignen, auf die Folgenden reduzieren:
 \begin{itemize}
     \item ML-DSA44
     \item FALCON512
@@ -468,30 +468,29 @@ In anbetracht der Messwerte und der Größen von Schlüsseln und Signaturen, las
     \label{fig:auswertung-variation}
 \end{table}
 
-Die Standartabweichungen \autoref{fig:auswertung-variation} sind wichtig zu beachten.
-Falls ein Algorithmus im Median effizient ist, aber dazu neigt stark auszuschlagen, kann das unerwartete Performance Kosten verursachen.
-Bemerkbar ist dabei die Streuung bei der Signaturerstellung für MLDSA44 und MAYO1, ebenso wie für die Schlüsselerzeugung für FALCON512 und MAYO1.
+Die Variationen \autoref{fig:auswertung-variation} sind wichtig zu beachten.
+Falls ein Algorithmus im Median effizient ist, aber zu starken Ausschlägen neigt, kann das unerwartete Performance Kosten verursachen.
+Auffällig ist dabei die Streuung bei der Signaturerstellung für MLDSA44 und MAYO1, ebenso wie die Streuung für die Schlüsselerzeugung für FALCON512 und MAYO1.
 Da die Werte aber noch in einem akzeptablen Bereich liegen, sollte es tolerierbar sein.
 
-Die PQ-Signaturverfahren, die weiterhin zur engeren Auswahl berücksichtigt werden, ML-DSA44, FALCON512, MAYO1 und SNOVAIK, haben folgende Ergebnisse.
+Die PQ-Signaturverfahren, die weiterhin zur engeren Auswahl berücksichtigt werden, ML-DSA44, FALCON512, MAYO1 und SNOVAIK, haben folgende Ergebnisse:
 
-\textbf{ML-DSA44} hat zur Signaturerstellung die deutlich höchste Abweichung, die Verfikation ist ebenfalls hoch, aber nicht auffällig im Vergleich zu den anderen PQC-Verfahren.
-Wie in \autoref{fig:auswertung-variation} deutlich wird, hat ML-DSA44 auch eine deutliche die höhere Abweichung, als die klassischen Verfahren.
-Dennoch ist auch die maximale Abweichung noch tollerierbar.
-Ebenso ist die Verfikation die höchste Standartabweichung unter den vier.
-Dennoch akzeptabel, aus \autoref{fig:auswertung-sign} lässt sich entnehmen, dass auch der worst-case noch gut ist.
+\textbf{ML-DSA44} hat zur Signaturerstellung die deutlich höchste Abweichung. Die Verifikation ist ebenfalls hoch, aber nicht auffällig im Vergleich zu den anderen PQC-Verfahren.
+Wie in \autoref{fig:auswertung-variation} deutlich wird, hat ML-DSA44 auch deutlich die höhere Abweichung als die klassischen Verfahren.
+Dennoch ist auch die maximale Abweichung noch tolerierbar.
+Ebenso sieht man bei der Verfikation die höchste Standardabweichung unter den vier Verfahren.
+Dennoch ist sie akzeptabel. Aus \autoref{fig:auswertung-sign} lässt sich entnehmen, dass auch der worst-case noch gut ist.
 
 \textbf{FALCON512} hat die geringste Abweichung in der Signaturerstellung und in Verfikation.
-FALCON512 ist somit nicht nur das Verfahren, welches die geringsten Performance Einbüsungen bringt, sondern mit Signatur- und Schlüsselgröße lässt es sich auch weiterhin über UDP nutzen (zumindest was die Schlüsselgröße betrifft).
-Trotz geringen Abweichungen, ist es trotzdem nicht das effizienteste.
+FALCON512 ist somit nicht nur das Verfahren, welches die geringsten Performance Einbüßungen bringt, sondern mit Signatur- und Schlüsselgröße lässt es sich auch weiterhin über UDP nutzen (zumindest was die Schlüsselgröße betrifft).
+Trotz geringen Abweichungen ist es trotzdem nicht das Effizienteste.
 
-\textbf{MAYO1} liegt unter den vier Verfahren zwischen ML-DSA44 und FALCON512 was Abweichung angeht.
-Mit vergleichweise kurzen Signaturlängen, ist es eine möglicherweise eine interessante alternative zu klassische Verfahren, bedauerlicherweise wird durch die Größe des Public Key bei DNSKEY-RR, TCP-Fallback notwendig.
+\textbf{MAYO1} liegt unter den vier Verfahren zwischen ML-DSA44 und FALCON512 was die Abweichung angeht.
+Mit vergleichweise kurzen Signaturlängen, ist es eine möglicherweise interessante Alternative zu klassische Verfahren. Bedauerlicherweise wird durch die Größe des Public Key bei DNSKEY-RR, TCP-Fallback notwendig.
 
-\textbf{SNOVAIK} hat im Vergleich zu FALCON512, geringe Laufzeiten aber dafür mehr Abweichung, bis auf Schlüsselerzeugung, was aber für DNSSEC nicht so wichtig ist.
-Was bei SNOVAIK von Vorteil ist, ist dass Signatur und Schlüsselgrößen alle im UDP-Bereich liegen.
-Durch Wireshark captures von RRs mit mit SNOVAIK hat sich gezeigt, dass es das einzige Verfahren ist, welches SOA- und DNSKEY-RRs weiterhin mit UDP betreiben kann.
-Von allen getesten Verfahren ist SNOVAIK mit performance und vor allem, bis auf A-Records, das einzige Verfahren welches weiterhin UDP für SOA- und DNSKEY-RRs benutzen kann.
+\textbf{SNOVAIK} hat im Vergleich zu FALCON512 geringe Laufzeiten, aber dafür mehr Abweichung. Ausgenommen ist die Schlüsselerzeugung, was aber für DNSSEC nicht so wichtig ist.
+Bei SNOVAIK ist von Vorteil, ist dass Signatur und Schlüsselgrößen alle im UDP-Bereich liegen.
+Durch Wireshark captures von RRs mit SNOVAIK hat sich gezeigt, dass es das einzige Verfahren ist, welches SOA- und DNSKEY-RRs weiterhin mit UDP betreiben kann.
 Nach diesen Kriterien ist es das beste PQC-Signaturverfahren für DNSSEC.
 
 
@@ -540,7 +539,7 @@ Wesentliche Beobachtungen:
 
 \begin{comment}
 \subsection{Erkenntnisse des PoC}
-Durch die Berücksichtigung von Schlüssel- und Signaturlängen, sowie Laufzeit und abweichungen, sind die PQC-Signaturalgorithmen aus der libqos bibliothek die noch in Frage kommen, bezüglich Median und Standartabweichung: ML-DSA44, FALCON512, MAYO1 und SNOVAIK.
+Durch die Berücksichtigung von Schlüssel- und Signaturlängen, sowie Laufzeit und abweichungen, sind die PQC-Signaturalgorithmen aus der libqos bibliothek die noch in Frage kommen, bezüglich Median und Standardabweichung: ML-DSA44, FALCON512, MAYO1 und SNOVAIK.
 
 Durch die Auswertung des PoC hat sich ergeben, dass ML-DSA nicht die performanteste Alternative ist.
 ML-DSA schlägt zwar SNOVAIK, manchmal in der Signaturerstellung und dessen öffentlicher Schlüssel ist 144 Byte kürzer als der von MAYO1, ansonsten hat es aber die schlechtesten Werte in jedem Fall.
