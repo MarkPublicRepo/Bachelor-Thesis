@@ -1,18 +1,18 @@
 \label{chapter-fazit}
 %PoC Ergebnisse
-In dieser Arbeit wurde die zentrale Frage gestellt, wie eine Migration von DNSSEC auf Post-Quanten-Krytografie aussehen könnte.
-Um diese Zentrale Frage beantworten zu können, wurde ein Proof-of-Concept entwickelt, indem einige der die Standardisierten PQC-Signaturverfahren, ML-DSA, SLH-DSA, FN-DSA und weitere in die Funktionalität eines DNS-Servers integriert wurden.
+In dieser Arbeit wurde die zentrale Frage gestellt, wie eine Migration von DNSSEC auf Post-Quanten-Kryptografie aussehen könnte.
+Zur Beantwortung dieser zentrale Frage wurde ein Proof-of-Concept entwickelt, indem einige der standardisierten PQC-Signaturverfahren, ML-DSA, SLH-DSA, FN-DSA und weitere Verfahren in die Funktionalität eines DNS-Servers integriert wurden.
 Diese Verfahren wurden nach Schlüssel- und Signaturgrößen und nach einem Benchmarking bewertet.
 
-Der Algorithmus, welcher sich nach den Tests am besten für DNSSEC eignet, ist SNOVA.
-Mit guter Performance, verhältnismäßig kleinen Schlüsseln und Signaturgröße, lässt sich zu einem großen Teil, weiterhin UDP nutzen.
+Der Algorithmus, welcher sich nach den Tests am Besten für DNSSEC eignet, ist SNOVA.
+Mit guter Performance, verhältnismäßig kleinen Schlüsseln und Signaturgröße lässt sich zu einem großen Teil weiterhin UDP nutzen.
 Falls sich SNOVA als unsicher herausstellt, kann immer noch auf SLH-DSA im Merkle-Tree-Ladder-Mode (SLH-DSA-MTL mode) ausgewichen werden.
 Zudem wurde zum ersten Mal eine Implementierung von CROSS in DNSSEC umgesetzt.
 
 %Grenzen des PoC
-Die Arbeit hat Grenzen.
+Die Arbeit hat folgende Einschränkungen:
 Die Algorithmus-Nummern für die PQC-Verfahren sind im experimentellen Bereich und können nicht für produktiv Systeme eingesetzt werden.
-UOV ist wegen dessen großen Public Key von 412KB nicht integrierbar.
+UOV ist wegen dessen großem Public Key von 412KB nicht integrierbar.
 Der Meson-Build Pfad konnte nicht getestet werden.
 Die Recursor-Binärdatei validate.cc wurde nicht neu gelinkt.
 
@@ -21,15 +21,15 @@ Algorithmen wie SQIsign und SDitH wurden nicht getestet.
 
 %Stand der Quantencomputer
 Zur Einordnung der Dringlichkeit:
-Quantencomputer sind noch weit entfernt davon auf dem Stand zu sein, eine akute Gefahr darszustellen.
+Quantencomputer sind noch weit von dem technischen Stand entfernt, eine akute Gefahr darzustellen.
 Um RSA-2048 mit fehlerkorrigierenden Quantencomputern zu brechen, wären dafür bis zu einer Millionen von physicher Qubits (einschließlich Fehlerkorrektur) erforderlich \cite{gidneyHowFactor20482025}.
-Wann es soweit ist, ist nicht bekannt.
+Wann es soweit ist, ist nicht bekannt. Die wirtschaftliche Dringlichkeit ist Stand Dezember 2026 auch zunehmend ein Thema für Banken und Versicherungen \cite{tietzTechKonzerneSchlagenAlarm2026}.
 
 Das BSI geht davon aus, dass es in 10-20 Jahren kryptoanalytische Quantencomputer geben könnte \cite{EntwicklungsstandQuantencomputer}.
-Wenn sicherheitshalber von 10 Jahren augegangen wird, dann muss bis dahin nicht nur ein Implementierungsstandard für PQC in DNSSEC vorhanden sein, sondern die Systeme müssen dann auch schon bereits darauf ausgerichtet sein.
+Wenn sicherheitshalber von 10 Jahren ausgegangen wird, dann muss bis dahin nicht nur ein Implementierungsstandard für PQC in DNSSEC vorhanden sein, sondern die Systeme müssen dann auch schon bereits darauf ausgerichtet sein.
 
-Damit weiterhin eine kryptografische Sicherheit gewährleistet ist, muss die Umstellung sobald wie möglich erfolgen.
-Um dies so gut es geht zu ermöglichen, müssen weitere Entwicklungen so gut es geht recherchiert und umgesetzt werden.
+Damit weiterhin eine kryptografische Sicherheit gewährleistet ist, muss die Umstellung sobald wie möglich umfassend erfolgen.
+Um dies überhaupt zu ermöglichen, müssen weitere Entwicklungen sorgfältig recherchiert und umgesetzt werden.
 Nur so lassen sich Zero-Days weitestgehend ausmerzen und im Endeffenkt die PQC umsetzen.
 
 \begin{comment}
