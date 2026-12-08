@@ -13,12 +13,12 @@ Ein Angriff, bei dem mit gefälschter DNS-Antwort der Verkehr umgeleitet wird, i
 
 \section{DNS-Cache-Poisoning Angriff}
 DNS nimmt alle DNS-Antworten entgegen, ohne diese kryptografisch auf Echtheit zu überprüfen.
-Dadurch kann ein Angreifer gefälschte Resource Records an den DNS-Server senden, die anstatt auf die angegebene Website auf eine eine schädliche, vom Angreifer kontrollierten Seite, verweisen.
+Dadurch kann ein Angreifer gefälschte Resource Records an den DNS-Server senden, die anstatt auf die angegebene Website auf eine eine schädliche, vom Angreifer kontrollierte Seite, verweisen.
 
 DNS nimmt diesen Eintrag einfach entgegen und speichert ihn im Cache.
 Wenn nun jemand eine Anfrage an den DNS Server nach diesem RR stellt, schickt DNS den manipulierten Eintrag aus dem Cache, unwissentlich, dass dieser gefälscht ist und auf einen schädlichen Server verweist.
 
-Ein DNS DNS-Cache-Poisoning Angriff läuft folgendermaßen ab:
+Ein DNS-Cache-Poisoning Angriff läuft folgendermaßen ab:
 
 \begin{description}
     \item[Angreifer schickt einen gefälschten Eintrag:] Der Angreifer schickt dem DNS-Server einen vermeintlichen Eintrag, der vorgibt von der zuständigen Zone zu stammen.
@@ -111,7 +111,7 @@ for tree={
 \label{fig:dnssec-baum}
 \end{figure}
 
-Jede Zone besitzt einen ZSK und KSK. Sie erzeugen ein RRSIG aus ihren RR und RR-Daten.
+Jede Zone besitzt einen ZSK und KSK. Sie erzeugen ein RRSIG aus ihren RRs und RR-Daten.
 Der öffentliche Schlüssel der obersten Zone ist der \textbf{Vertrauensanker (trust anchor)} des gesamten Namensraumes.
 Von diesem aus werden alle weiteren Schlüssel verifiziert.
 Alle Elternzonen enthalten DS Records, um zu bestätigen, welche Kinderzonen zu ihnen gehören \cite{asudbringUebersichtUeberDNSSEC,ietf-rfc-4033,HowDoesDNSSEC}.
@@ -119,8 +119,8 @@ Alle Elternzonen enthalten DS Records, um zu bestätigen, welche Kinderzonen zu 
 \newpage
 
 \subsection{Signatur Algorithmen für DNSSEC}
-Durch diese Erweiterungen von DNSSEC ist eine vergrößerung der UDP Pakete (Extension Mechanisms for DNS (EDNS0)) notwendig \cite{ietf-rfc-6891}.
-Von DNNSEC werden die Algorithmen aus \autoref{fig:DNSSECalgos}, für digitale Signaturen derzeit folgendermassen unterstützt \cite{roseSecureDomainName2026}.
+Durch diese Erweiterungen von DNSSEC ist eine Vergrößerung der UDP Pakete (Extension Mechanisms for DNS (EDNS0)) notwendig \cite{ietf-rfc-6891}.
+Von DNNSEC werden die Algorithmen aus \autoref{fig:DNSSECalgos} für digitale Signaturen derzeit folgendermassen unterstützt \cite{roseSecureDomainName2026}.
 \begin{table}[htbp]
 \centering
 \begin{tabular}{|c|c|>{\centering\arraybackslash}p{3.5cm}|c|}
@@ -142,11 +142,11 @@ Von DNNSEC werden die Algorithmen aus \autoref{fig:DNSSECalgos}, für digitale S
 \label{fig:DNSSECalgos}
 \end{table}
 
-Wie aus \autoref{fig:rrsig} anhand des DNS Code 13 zu entnehmen ist, wird in \autoref{fig:rrsig}, ECDSA P-256 mit SHA-256 als Signatur Algorithmus verwendet.
+Wie aus \autoref{fig:DNSSECalgos} anhand des DNS Code 13 zu entnehmen ist, wird in \autoref{fig:rrsig}, ECDSA P-256 mit SHA-256 als Signatur verwendet.
 
 \subsubsection{Upgrade auf PQC}
-Die klassischen Signatur Algorithmen haben bereits große Schlüssel- und Signaturlängen und DNSSEC benötigt dadurch eine Erweiterung der UDP Pakete \cite{ietf-rfc-2671}.
-Die Post-Quantum Signatur Algorithmen gehen allerdings teilweise bereits in den KB Bereich. Zum Vergleich in \autoref{fig:NIST-PQC-Standarts}, die NIST-PQC-Standards für Digitale Signaturen und deren Varianten.
+Die klassischen Signatur-Algorithmen haben bereits große Schlüssel- und Signaturlängen und DNSSEC benötigt dadurch eine Erweiterung der UDP Pakete \cite{ietf-rfc-2671}.
+Die Post-Quantum Signatur-Algorithmen gehen allerdings teilweise bereits in den KB Bereich. Zum Vergleich in \autoref{fig:NIST-PQC-Standarts}, die NIST-PQC-Standards für digitale Signaturen und deren Varianten.
 \begin{table}[htbp]
     \centering
     \begin{tabular}{|c|c|>{\centering\arraybackslash}p{3.5cm}|c|c|}

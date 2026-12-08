@@ -15,7 +15,7 @@
 \chapter{Quantenalgorithmen}
 \label{section-Quantenalgorithmen}
 Um einen Quantenalgorithmus zu entwickeln, sind fundamental neue logische Operatoren notwendig.
-Damit ein Algorithmus effizient ist, müssen die Prinzipen, Quantenverschränkung und interferenz, effektiv eingesetzt werden und Dekohärenz minimiert werden.
+Damit ein Algorithmus effizient ist, müssen die Prinzipen, Quantenverschränkung und Interferenz, effektiv eingesetzt werden und Dekohärenz minimiert werden.
 
 \section{Logische Gatter und Komponenten}
 Quantengatter können durch Matrizen als ihr mathematisches Äquivalent dargestellt werden.
@@ -35,19 +35,20 @@ Angewandt auf die Qubits $|0\rangle$ und $|1\rangle$, bringt sie folgende Result
     H|0\rangle = \hadamard \qubitnull = \plusspin = |+\rangle\\
     H|1\rangle = \hadamard \qubiteins = \minusspin = |-\rangle
 \end{align}
-Die Zustände haben zwar die gleiche Wahrscheinlichkeit aus $|0\rangle$ oder $|1\rangle$, allerdings unterscheidet sich ihre Phase, welche entscheident ist für Interferenz.
+Die Zustände haben zwar die gleiche Wahrscheinlichkeit aus $|0\rangle$ oder $|1\rangle$, allerdings unterscheidet sich ihre Phase, welche entscheidend ist für Interferenz.
 Wenn die Hadamard-Matrix erneut auf $|-\rangle$ oder $|+\rangle$ angewandt wird, ergibt sich wieder der ursprüngliche Zustand $|0\rangle$ oder $|1\rangle$.
 
 Wichtig für einen Quantenalgorithmus ist zudem das \textbf{Orakel / die Blackbox}.
 Quantenalgorithmen wie der Deutsch- oder Deutsch-Jozsa-Algorithmus funktionieren nach dem query model.
-Es können Anfragen an das Orakel gestellt werden und dafür jeweils Antworten erhalten, wie häufig Anfragen gestellt werden, bestimmt die effizienz des Algorithmus.
+Es können Anfragen an das Orakel gestellt werden und dafür jeweils Antworten erhalten.
+Wie häufig Anfragen gestellt werden, bestimmt die Effizienz des Algorithmus.
 Das Orakel wird als unitary query-gate $U_f$ definiert, für das kann eine Anfrage mit $x$ gestellt werden und eine Antwort $f(x)$ erhalten werden.
-Ein Quantencomputer kann mehrere Eingabe auf einmal an das Orakel stellen, dadurch wird parallelität und Interferenz deutlich \cite{QueryModelComputation}.
+Ein Quantencomputer kann mehrere Eingaben auf einmal an das Orakel stellen, dadurch wird Parallelität und Interferenz deutlich \cite{QueryModelComputation}.
 
 \section{Deutsch-Algorithmus}
-Der Deutsch Algorithmus ist einer der ersten Quantenalgorithmen, der gezeigt hat, dass ein Quantencomputer theoretisch einen Vorteil gegenüber einem klassischen Computern haben kann.
-Dieser Algorithmus hat keinen praktischen nutzen, ist aber ein gutes Beispiel wie ein Quantenalgorithmus funktionieren kann.
-Das zu-lösende Problem ist, wir haben eine Funktion $f$, die entweder konstant oder balanciert ist.
+Der Deutsch-Algorithmus ist einer der ersten Quantenalgorithmen, der gezeigt hat, dass ein Quantencomputer theoretisch einen Vorteil gegenüber einem klassischen Computern haben kann.
+Dieser Algorithmus hat keinen praktischen Nutzen, ist aber ein gutes Beispiel wie ein Quantenalgorithmus funktionieren kann.
+Das zu lösende Problem ist, es gibt eine Funktion $f$, die entweder konstant oder balanciert ist.
 \begin{table}[htbp]
     \centering
     \begin{tabular}{c|c|c|c|c}
@@ -61,7 +62,7 @@ Das zu-lösende Problem ist, wir haben eine Funktion $f$, die entweder konstant 
     \label{fig:deutsch-algorithmus}
 \end{table}
 
-Die Funktion aus \autoref{fig:deutsch-algorithmus} ist balanciert wenn sie wie $f_2$ und $f_3$ gleich häufig 0 wie 1 als Ergebnis liefert, im Fall von $f_1$ und $f_4$ ist sie konstant.
+Die Funktion aus \autoref{fig:deutsch-algorithmus} ist balanciert, wenn sie wie $f_2$ und $f_3$ gleich häufig 0 wie 1 als Ergebnis liefert, im Fall von $f_1$ und $f_4$ ist sie konstant.
 Der Deutsch-Algorithmus funktioniert nur genau für dieses Problem, in dem wir die Funktion $f\colon\Sigma\to\Sigma$ mit $\Sigma\in\{0,1\}$ haben.
 
 \begin{problem}{Deutsch-Problem}
@@ -78,9 +79,9 @@ der Deutsch Algorithmus kann folgendermaßen als Qiskit-Schaltkreis dargestellt 
     \label{fig:deutsch-schaltkreis}
 \end{figure}
 
-Wie in \autoref{fig:deutsch-schaltkreis} zu sehen ist, werden zuerst zwei Qubits initialisiert in den Zuständen $|0\rangle$ und $|1\rangle$.
-in einem n-Qubit system, werden die Qubits über das tensor produkt verbunden.
-Die Qubits werden absichtlich mit $|0\rangle$ und $|1\rangle$ initialisiert, in das erste Qubit $|0\rangle$ wird der Wert für $x$ geschrieben, das andere Qubit wird als hilfsregister verwendet, es wird mit dem Ergebnis der Funktion beschrieben.
+Wie in \autoref{fig:deutsch-schaltkreis} zu sehen ist, werden zuerst zwei Qubits in den Zuständen $|0\rangle$ und $|1\rangle$ initialisiert.
+In einem n-Qubit-System werden die Qubits über das Tensorprodukt verbunden.
+Die Qubits werden absichtlich mit $|0\rangle$ und $|1\rangle$ initialisiert, in das erste Qubit $|0\rangle$ wird der Wert für $x$ geschrieben, das andere Qubit wird als Hilfsregister verwendet, es wird mit dem Ergebnis der Funktion beschrieben.
 
 Wenn wir bei der initialisierung der Qubits, den Zustand $|\pi_1\rangle$ haben, dann wäre dieser:
 \begin{align}
@@ -103,10 +104,12 @@ Das ist der Vorteil eines Quantencomputers, dieser kann mit nur einer Abfrage de
 Das Orakel $U_f$ ist ebenfalls eine unitäre Matrix und wird durch $U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle$ definiert.
 Durch das Orakel wird das $|0\rangle$-Qubit nicht verändert, das $|1\rangle$-Qubit wird abhängig vom $|0\rangle$-Qubit verändert, wie in \autoref{fig:orakel-deutsch-algorithmus} zu sehen ist.
 
+\newpage
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{bilder/quantum-parallelism.png}
-    \caption{Orakel des deutsch algorithmus \cite{QueryModelComputation}}
+    \caption{Orakel des Deutsch-Algorithmus \cite{QueryModelComputation}}
     \label{fig:orakel-deutsch-algorithmus}
 \end{figure}
 
@@ -127,7 +130,7 @@ Nachdem wir $|\pi_1\rangle$ darauf ausgeführt haben, erhalten wir den Zustand:
 )|1\rangle
 \end{align}.
 
-Wenn man in betracht zieht, dass man auch noch folgendes vereinfachen kann:
+Wenn man in Betracht zieht, dass man auch noch folgendes vereinfachen kann:
 \begin{align}
     |0\oplus a\rangle - |1\oplus a\rangle=(-1)^a(|0\rangle-|1\rangle)
 \end{align}
@@ -184,17 +187,17 @@ Der Zustand $|\pi_3\rangle$ sieht so aus wie in \autoref{eq:pi-drei}:
 \label{eq:pi-drei}
 \end{equation}
 
-Dabei steht das $|-\rangle$ für das Hilfsbit und das andere/rechte Qubit für das Eingabe-Qubit.
+Dabei ist $|-\rangle$ nun das Hilfsbit und das andere/rechte Qubit für das Eingabe-Qubit.
 Nun kann zuletzt die Messung des rechten Qubits erfolgen, dadurch bricht die Superposition zusammen und das Qubit nimmt eine Wahrscheinlichkeit für den Wert 0 oder 1 an.
 Bei einer konstanten Funktion nimmt das Qubit den Wert 0 an und bei einer balancierten den Wert 1.
 
 Mit einem klassischen Computer müsste man $f(0)$ und $f(1)$ prüfen, um festzustellen ob $f$ konstant oder balanciert ist, mit einem Quantencomputer und dem Deutsch-Algorithmus genügt eine Anfrage.
-Der Vorteil ist realistisch nicht wahrnehmbar, aber es zeigt das es theoretisch möglich ist, einen Quantenvorteil zu schaffen \cite{DeutschsAlgorithm}.
+Der Vorteil ist realistisch nicht wahrnehmbar, aber es zeigt, dass es theoretisch möglich ist, einen Quantenvorteil zu schaffen \cite{DeutschsAlgorithm}.
 
 Dieser Algorithmus ist bereits kompliziert und abstrakt, er ist aber noch ziemlich simpel im Vergleich zu anderen, die folgend nicht mehr so ausführlich erklärt werden.
 
 \section{Deutsch-Jozsa-Algorithmus}
-Der Unterschied zum Deutsch-Algorithmus ist, dass dieser eine Funktion bearbeiten kann die eine beliebige Anzahl an input Bits nehmen kann und ein Bit als Ausgabe hat.
+Der Unterschied zum Deutsch-Algorithmus ist, dass dieser eine Funktion bearbeiten kann, die eine beliebige Anzahl an input Bits nehmen kann und ein Bit als Ausgabe hat.
 Der Algorithmus kann bei einer Funktion $f\colon\Sigma^n\to\Sigma$ für alle $n\ge1$, bestimmen ob diese balanciert oder konstant ist, mit exponentieller Beschleunigung im Gegensatz zu klassischen Algorithmen.
 \begin{problem}{Deutsch-Jozsa Problem}
   \Input   Eine Funktion $f\colon \Sigma^n\to\Sigma$ als Orakel.
@@ -209,26 +212,26 @@ Der Algorithmus kann bei einer Funktion $f\colon\Sigma^n\to\Sigma$ für alle $n\
     \label{fig:deutsch-jozsa-algorithmus}
 \end{figure}
 
-Interressant zu sehen, ist auch das in \autoref{fig:deutsch-jozsa-algorithmus} ein Qubit als $|1\rangle$ initialisiert wird, damit der Phase Kickback später wirken kann.
+Es ist auch interressant zu sehen, dass in \autoref{fig:deutsch-jozsa-algorithmus} ein Qubit als $|1\rangle$ initialisiert wird, damit der Phase Kickback später wirken kann.
 
-Wenn alle ouput Qubits 0 sind, dann ist die Funktion $f$ balanciert, falls mindestens ein Qubit des Output den Wert 1 hat, ist sie konstant.
+Wenn alle Ouput-Qubits 1 sind, dann ist die Funktion $f$ balanciert, falls mindestens ein Qubit des Output den Wert 0 hat, ist sie konstant.
 Funktionen, die weder balanciert noch konstant sind, werden nicht berücksichtigt und als sogenannten \enquote{dont-care input} bezeichnet.
-Dieser Quantenalgorithmus benötigt $O(1)$ Operationen um das Problem zu lösen, ein klassischer determisitischer Algorithmus liegt im schlechtesten Fall bei $2^{n-1}+1$ Anfragen \cite{DeutschJozsaAlgorithm}.
+Dieser Quantenalgorithmus benötigt $O(1)$ Operationen um das Problem zu lösen, ein klassischer deterministischer Algorithmus liegt im schlechtesten Fall bei $2^{n-1}+1$ Anfragen \cite{DeutschJozsaAlgorithm}.
 
-Der Deutsch-Jozsa Algorithmus ist eine Generalisierung des Deutsch Algorithmus, dieser Algorithmus kann auch auf andere Probleme übertragen werden, wie z.B. auf das Bernstein-Vazirani Problem.
-Das Bernstein-Vazarani Problem kann wie folgt beschrieben werden:
-\begin{problem}{Bernstein-Vazarani Problem}
+Der Deutsch-Jozsa-Algorithmus ist eine Generalisierung des Deutsch-Algorithmus, dieser Algorithmus kann auch auf andere Probleme übertragen werden, wie z.B. auf das Bernstein-Vazirani-Problem.
+Das Bernstein-Vazarani-Problem kann wie folgt beschrieben werden:
+\begin{problem}{Bernstein-Vazarani-Problem}
     \Input $f\colon\Sigma^n\to\Sigma$
     \Promise Es existiert ein binärstring $s = s_{n-1}\dots s_0$ für den gilt, $f(x)=s\times x$ für alle $x \in \Sigma^n$
     \Output String s
 \end{problem}
 
-Dieses Problem lässt sich mit dem Schaltkreis des Deutsch-Jozsa Algorithmus lösen, darauf soll aber nicht weiter eingegangen werden.
+Dieses Problem lässt sich mit dem Schaltkreis des Deutsch-Jozsa-Algorithmus lösen, darauf soll aber nicht weiter eingegangen werden.
 
 \section{Simon's Algorithmus}
-Dieser Algorithmus ist in der Lage bei einer Funktion f mit $f\colon\Sigma^n\to\Sigma^m$ einen String s zu finden.
-Mit einem klassischen Computer erfordert das $O(2^{\frac{n}{2}})$ Orakelabfragen, einen bestimmten String zu finden, das ist im Prinzip die Schwierigkeit eine Kollision zu finden.
-Mit einem Quantencomputer lässt sich das in $O(n)$ schritten lösen.
+Dieser Algorithmus ist in der Lage, bei einer Funktion f mit $f\colon\Sigma^n\to\Sigma^m$ einen String s zu finden.
+Mit einem klassischen Computer erfordert das $O(2^{\frac{n}{2}})$ Orakelabfragen, einen bestimmten String zu finden, das ist im Prinzip die Schwierigkeit, eine Kollision zu finden.
+Mit einem Quantencomputer lässt sich das in $O(n)$ lösen.
 
 \begin{problem}{Simon's Problem}
     \Input Funktion $f\colon\Sigma^n\to\Sigma^m$
@@ -236,9 +239,7 @@ Mit einem Quantencomputer lässt sich das in $O(n)$ schritten lösen.
     \Output String s
 \end{problem}
 
-\newpage
-
-In Abbildung \autoref{fig:Simons-algorithmus} kann man sehen, dass der Schaltkreis dem vom Deutsch-Jozsa Algorithmus sehr ähnlich sieht.
+In \autoref{fig:Simons-algorithmus} kann man sehen, dass der Schaltkreis dem vom Deutsch-Jozsa-Algorithmus sehr ähnlich sieht.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\textwidth]{bilder/Simon.png}
@@ -248,7 +249,7 @@ In Abbildung \autoref{fig:Simons-algorithmus} kann man sehen, dass der Schaltkre
 
 Ein entscheidender Unterschied ist, dass dabei alle Qubits als $|0\rangle$ initialisiert werden.
 
-Die Orakel Funktion ist das Selbe query model wie bei den vorher genannten:
+Die Orakel Funktion ist dasselbe query-model wie bei den vorher genannten:
 \begin{equation}
     U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle
 \end{equation}
@@ -257,22 +258,22 @@ Es werden $2n$ Qubits initialisiert.
 Nur $n$ von $2n$-Qubits, werden durch ein Hadamard-Gatter geleitet, alle $2n$ durch die Orakel Funktion, die ersten $n$ wieder durch ein Hadamard-Gatter und eine Messung der $n$-Qubits, die durch Hadamard-Gatter geleitet wurden.
 
 Dieses Vorgehen wird solange ausgeführt, bis sich mit einer ausreichenden Wahrscheinlichkeit der String bestimmen lassen kann.
-Dieser Algorithmus ist auch wichtig für heutigen NISQ-Quantencomputer, da einige angepasste Versionen, sich mit diesen Computern benutzen lassen.
+Dieser Algorithmus ist auch wichtig für heutige NISQ-Quantencomputer, da einige angepasste Versionen, sich mit diesen Computern benutzen lassen.
 
 Er war auch die Inspiration für Shor's Algorithmus zum effizienten Faktorisieren von Primfaktoren.
-Simon's Algorithmus selbst lässt sich selbst, in wenigen spezifischen Fällen, als Angriff aus Symmetrische Kryptoverfahren einsetzen.
-Allerding lässt sich Simon's Problem mit probalistischen Algorithmen auch mit klassischen Computern in wenigen Schritten lösen \cite{SimonsAlgorithm,aumassonSeriousCryptographyPractical2018,chenComplexityNISQ2023}.
+Simon's Algorithmus lässt sich selbst, in wenigen spezifischen Fällen, als Angriff auf Symmetrische Kryptoverfahren einsetzen.
+Allerdings lässt sich Simon's Problem mit probalistischen Algorithmen auch mit klassischen Computern in wenigen Schritten lösen \cite{SimonsAlgorithm,aumassonSeriousCryptographyPractical2018,chenComplexityNISQ2023}.
 
 \section{Grover's Algorithmus}
 Grover's Algorithmus ist in der Lage einen String in einem unstrukturierten Datensatz zu finden.
-Klassische Verfahren brauchen für n Strings, durchschnittlich $O(\frac{N}{2})$ Schritte um einen Eintrag zu finden, mit Grover's Algorithmus in das in nur $O(\sqrt{N})$ Schritten möglich.
+Klassische Verfahren brauchen für n Strings, durchschnittlich $O(\frac{N}{2})$ um einen Eintrag zu finden, mit Grover's Algorithmus in das bereits in $O(\sqrt{N})$ möglich.
 Grover's Algorithmus lässt sich folgendermaßen definieren:
 \begin{problem}{Unstrukturierte Suche}
     \Input $f:\Sigma^n\to \Sigma$
     \Output ein String $x\in \Sigma^n$ für den gilt $f(x)=1$ oder \enquote{keine Lösung}, falls kein solcher String existiert
 \end{problem}
 
-Anstelle ein Hilfs-Qubit zu verwenden um Nutzen des Phase Kickback zu machen, kann dies durch ein \textit{Phase Query Gate} implementiert werden.
+Anstelle ein Hilfs-Qubit zu verwenden um sich den Phase Kickback zu Nutzen zu machen, kann dies durch ein \textit{Phase Query Gate} implementiert werden.
 Das geschieht durch:
 \begin{equation}
     Z_f:|x\rangle\to (-1)^{f(x)}|x\rangle\ \text{(für alle } x\in \Sigma^n)
@@ -306,9 +307,9 @@ Die Grover operation ist selbst definiert als:
     G=H^{\otimes n}Z_{OR}H^{\otimes n}Z_f
     \label{eq:grover-operator}
 \end{equation}
-Die Notation $H^{\otimes n}$ in \autoref{eq:grover-operator} bedeutet, anwendung des Hadamard-Gatters auf n-Qubits.
+Die Notation $H^{\otimes n}$ in \autoref{eq:grover-operator} bedeutet, Anwendung des Hadamard-Gatters auf n-Qubits.
 Um diese Gleichung als Algorithmus zu verstehen, muss man sie von rechts nach links lesen.
-Die Schritte des Grover's Algorithmus kann wie folgt beschreiben:
+Die Schritte des Grover's Algorithmus kann wie folgt beschrieben werden:
 \begin{enumerate}
     \item Initialisierung: n-Qubits werden mit $H^{\otimes n}|0^n\rangle$ initilisiert.
     \item Iteration: Der Grover Operator G, wird t-mal angewandt.
@@ -336,7 +337,7 @@ Nun wird der Grover Operator t-mal angewendet:
 \end{equation}
 
 Dann erfolgt die Messung und mit hoher Wahrscheinlichkeit sollte der String gefunden worden sein, falls dieser existiert.
-für $t\approx\frac{\pi}{4}\sqrt{N}$ haben wir eine Laufzeitkomplexität von $O(\sqrt{N})$, es wird vermutet dass es unmöglich ist, dieses Problem in weniger als $O(\sqrt{N})$ Schritten zu lösen \cite{groverFastQuantumMechanical1996}.
+Für $t\approx\frac{\pi}{4}\sqrt{N}$ haben wir eine Laufzeitkomplexität von $O(\sqrt{N})$, es wird vermutet dass es unmöglich ist, dieses Problem in weniger als $\sqrt{N}$ Schritten zu lösen \cite{groverFastQuantumMechanical1996}.
 Dieses Problem lässt sich nicht mit randomisierten Algorithmen in $O(\sqrt{N})$ lösen.
 Dieser Algorithmus auf einem Quantencomputer, ist einem klassischen bei unstrukturierter Suche, überlegen.
 
@@ -351,7 +352,7 @@ Das Problem lässt sich einfach lösen, indem man die Schlüssellängen verdoppe
 Wegen diesem Algorithmus besteht die Notwendigkeit der Post-Quanten-Kryptografie.
 Mit Shors Algorithmus lassen sich ganze Zahlen faktorisieren und diskrete Logarithmen und Polynomialzeit berechnen.\\
 
-Shor's Algorithmus ist ein hybrider Algorithmus, teile davon werden klassisch berechnet und der rechenintensive Teil, nämlich das unterliegende Problem der Periodenfindung, wird auf einem Quantencomputer ausgeführt.
+Shor's Algorithmus ist ein hybrider Algorithmus, Teile davon werden klassisch berechnet und der rechenintensive Teil, nämlich das unterliegende Problem der Periodenfindung, wird auf einem Quantencomputer ausgeführt.
 
 Es ist möglich herauszufinden, ob eine Funktion periodisch ist oder nicht.
 Wenn mit der Periode $\omega$ eine Funktion gesucht wird, für:
@@ -359,10 +360,10 @@ Wenn mit der Periode $\omega$ eine Funktion gesucht wird, für:
     f(x+\omega)=f(x)
     \label{eq:shors-problem}
 \end{equation}
-Dann kann shor's Algorithmus, effizient die Periode $\omega$ finden, wenn diese existiert.
+Dann kann Shor's Algorithmus effizient die Periode $\omega$ finden, falls diese existiert.
 Durch \autoref{eq:shors-problem} wird die Ähnlichkeit zu Simon's Problem sichbar, tatsächlich war Simon's Algorithmus auch eine Inspiration für Shor's Algorithmus \cite{Seriouscrytography}.\\
 
-Um grob zu verstehen, wie Shor's Algorithmus funktioniert, wird das finden von Primfaktoren am Bespiel von $N=15$, $p=3$ und $q=5$ gezeigt.
+Um grob zu verstehen, wie Shor's Algorithmus funktioniert, wird das Finden von Primfaktoren am Bespiel von $N=15$, $p=3$ und $q=5$ gezeigt.
 Angenommen wir wissen nur das $N=15$ ist, $p$ und $q$ sind unbekannt.
 Als erstes wird eine Zahl $a$ mit $1<a<N$ gewählt. Wenn $gcd(a,N) > 1$ gilt, dann ist bereits ein nicht-trivialer Teiler von $N$ gefunden, ansonsten muss ein $r$ (hier für $\omega$) berechnet werden, für das gilt:
 \begin{equation}
@@ -395,7 +396,7 @@ Das bedeutet, es muss $p=gcd(a^{r/2}-1, N)\ \text{und}\ q=gcd(a^{r/2}+1, N)$ gel
 
 Um den größten gemeinsamen Teiler zwischen zwei Zahlen, $a$ und $b$, zu nennen, verwenden wir die Bezeichnung $\gcd(a,b)$.
 \begin{algorithm}[htbp]
-\caption{shor's Algorithmus}
+\caption{Shor's Algorithmus}
 \label{alg:shors-algorithmus}
 \begin{algorithmic}[1]
   \Require ungerade, zusammengesetzte Zahl $N$
@@ -416,9 +417,9 @@ Um den größten gemeinsamen Teiler zwischen zwei Zahlen, $a$ und $b$, zu nennen
 
 Der schwierige und rechenintensive Teil des Algorithmus ist ist in Zeile 7, die Ordnung $r$ zu finden.
 Um dies effizient zu berechnen, ist ein Quantencomputer notwendig.
-Der Algorithmus zur Periodenfindung wird anschließend vereinfacht erklärt und warum das überhaupt auf das finden der Ordnung angewandt werden kann \cite{ShorsAlgorithm,ShorsAlgorithma,ShorsFactorizationAlgorithm12:00:12+00:00}.
+Der Algorithmus zur Periodenfindung wird anschließend vereinfacht erklärt und warum das überhaupt auf das Finden der Ordnung angewandt werden kann \cite{ShorsAlgorithm,ShorsAlgorithma,ShorsFactorizationAlgorithm12:00:12+00:00}.
 
-Wenn man sich die Reihe der berechnungen von $2^n \bmod 15$ anschaut, sieht man dass sich die Werte in gleichen Abständen wiederholen.
+Wenn man sich die Reihe der Berechnungen von $2^n \bmod 15$ anschaut, sieht man dass sich die Werte in gleichen Abständen wiederholen.
 \begin{align*}
     2^0 \bmod 15 &= \boxed{1}\\
     2^1 \bmod 15 &= 2\\
@@ -443,8 +444,8 @@ An einem Funktionsgrafen lässt sich das deutlicher sehen.
 
 \newpage
 
-Wie in \autoref{fig:funktionsgrafen} zu sehen ist, weißt die Funktion ein Muster auf.
-Sie wiederholt sich nach einer bestimmten Anzahl an Schritten, dadurch lässt sich der Algorithmus der Periodenfindung ebenfalls auf sie anwenden.
+Wie in \autoref{fig:funktionsgrafen} zu sehen ist, weist die Funktion ein Muster auf.
+Sie wiederholt sich nach einer bestimmten Anzahl an Schritten, dadurch lässt sich der Algorithmus der Periodenfindung ebenfalls auf die Funktion anwenden.
 Die Funktion aus \autoref{fig:funktionsgrafen}, wiederholt sich immer nach 4 Schritten, dabei spricht man von einer Ordnung ($r$) von $r=4$.
 
 Der Algorithmus zur Periodenfindung, lässt sich mit IBM's Qiskit, folgendermaßen als Schaltkreis darstellen:
@@ -457,14 +458,14 @@ Der Algorithmus zur Periodenfindung, lässt sich mit IBM's Qiskit, folgendermaß
 
 In \autoref{fig:periodenfindung-schaltkreis} sind gleich einige Qubit Zustände zu sehen und Unitäre Operatoren, die vereinfacht der Reihe nach erklärt werden sollen.
 
-Die Qubits in $|0^m\rangle$ sind da für die Phasenabschätzung, durch die steigende Anzahl an verwendeten Qubits, steigt die genauigkeit der Phasenabschätzung.
+Die Qubits in $|0^m\rangle$ sind da für die Phasenabschätzung, durch die steigende Anzahl an verwendeten Qubits, steigt die Genauigkeit der Phasenabschätzung.
 Die eigentlichen Zustände werden in $|\psi\rangle$ berechnet, durch die Parallelisierung von Quantenprozessoren kann eine sehr große Menge an Zuständen gleichzeitig berechnet werden.
 
-der Operator $U_a$ ist folgend definiert, dass dieser die modulare Berechnung ausführen kann:
+Der Operator $U_a$ ist folgend definiert, damit dieser die modulare Berechnung ausführen kann:
 \begin{equation}
     U_a|x\rangle=|ax \bmod N\rangle
 \end{equation}
-Für das Beispiel mit $a=2$ und $N=15$ wird die Folge, wie folgt berechnet:
+Für das Beispiel mit $a=2$ und $N=15$ wird die Folge wie folgt berechnet:
 \begin{align*}
 U_2|1\rangle&=|2\rangle\\
 U_2|2\rangle&=|4\rangle\\
@@ -476,15 +477,15 @@ U_2|8\rangle&=|1\rangle\\
 Im Anschluss wird eine inverse Quanten-Fourier-Transformation auf die ersten Register angewandt, durch diese lassen sich Messwerte erzeugen, aus denen sich die Periodenlänge $r$ annähernd bestimmen lässt \cite{QuantumFourierTransform}.
 
 \subsection{Bedeutung für DNSSEC}
-Mit Shors Algorithmus lassen sich aus den DNSKEYs die privaten Schlüssel für Digitale Signaturen, effizient berechnen und somit fälschen.
-Um mit einem Quantencomputer erfolgreich einen Angriff auf DNSSEC-Signaturen mit Shors Algorithmus durchführen zu können, sind für RSA schätzungsweise etwas weniger als 1 Million verrauschte (physische) Qubits, auf einem fehlerkorrigierenden Quantencomputer notwendig um einen Schlüssel in unter einer Woche zu berechnen, nach Gidney \cite{gidneyHowFactor20482025}.
+Mit Shor's Algorithmus lassen sich aus den DNSKEYs die privaten Schlüssel für digitale Signaturen effizient berechnen und somit fälschen.
+Um mit einem Quantencomputer erfolgreich einen Angriff auf DNSSEC-Signaturen mit Shor's Algorithmus durchführen zu können, sind für RSA schätzungsweise etwas weniger als 1 Million verrauschte (physische) Qubits, auf einem fehlerkorrigierenden Quantencomputer notwendig, um einen Schlüssel in unter einer Woche zu berechnen, nach Gidney \cite{gidneyHowFactor20482025}.
 
 Wenn einem Angreifer das möglich sein sollte, dann könnte er gefälschte Antworten erzeugen, die von Resolvern akzeptiert werden.
 Mit einem gefälschten ZSK würde das die ganze Zone betreffen.
-Auch cache-poisoning-Angriffe wären wieder möglich.
+Auch Cache-Poisoning-Angriffe wären wieder möglich.
 
 \section{Zusammenfassung der Quantenalgorithmen}
-Tabelle~\autoref{tab:algorithmen-zusammenfassung} fasst die für diese Arbeit relevanten Ergebnisse zusammen.
+\autoref{tab:algorithmen-zusammenfassung} fasst die für diese Arbeit relevanten Ergebnisse zusammen.
 \begin{table}[htbp]
     \centering
     \small

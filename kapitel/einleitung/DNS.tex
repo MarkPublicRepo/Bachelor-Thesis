@@ -1,16 +1,16 @@
 \chapter{DNS}
 \label{chapter-DNS}
 Im Internet kennen sich Computer über IP-Adressen.
-Da es für Menschen nicht realistisch ist, sich für jeden Computer, der angesprochen werden soll die IP-Adresse des Computers zu merken,
-gibt es das Domain Name System (DNS).
-Bevor es DNS gab, wurde eine HOSTS.TXT Datei verwendet, in der alle Namen der Computer festgehalten wurden.
-Weil durch die wachsende Größe des Internets die Anzahl nicht mehr überschaubar ist und das Heraussuchen der Namen zu ineffizient wurde, wurde DNS eingeführt.
+Da es für Menschen nicht realistisch ist, sich für jeden Computer, der angesprochen werden soll, die IP-Adresse des Computers zu merken, gibt es das Domain Name System (DNS).
+Bevor es DNS gab, wurde eine HOSTS.TXT Datei verwendet, in der alle Namen der Computer festgehalten wurde.
+Weil durch die wachsende Größe des Internets die Anzahl der Namen nicht mehr überschaubar war und das Heraussuchen derer zu ineffizient wurde, wurde DNS eingeführt.
 
-DNS ist ein System verteiltes Namensauflösungssystem, das Domänennamen in IP-Adressen umwandelt, die für Menschen lesbar und umgänglich sind.
-Ebenso kann DNS auch IP-Adressen in Namen umwandeln, was als reverse-DNS bezeichnet wird.
-In \autoref{fig:output-host-example.com} lässt sich sehen, dass zum Beispiel zu der IP-Adresse 104.20.23.154 der Computername example.com gehört.
+DNS ist ein verteiltes Namensauflösungssystem, das Domänennamen in IP-Adressen umwandelt, die für Menschen lesbar und leicht zu identifizieren sind.
+Ebenso kann DNS auch IP-Adressen in Namen umwandeln, was als Reverse DNS bezeichnet wird.
+In \autoref{fig:output-host-example.com} ist ersichtlich, dass zum Beispiel zu der IP-Adresse 104.20.23.154 der Computername example.com gehört.
 
-Mit \textbf{host example.com} lässt sich unter anderem abrufen, zu welcher IP-Adresse die Domäne example.com gehört. Alternativ lässt sich dies auch mit z.B. \enquote{dig} auflösen.
+Mit \textbf{host example.com} lässt sich unter anderem abrufen, welche IP-Adresse zu der Domäne example.com gehört.
+Alternativ lässt sich dies auch mit z.B. \enquote{dig} auflösen.
 Mit \enquote{dig example.com} enthält man einen Resource Record, worauf noch eingegangen wird.
 \begin{figure}[htbp]
   \centering
@@ -19,19 +19,22 @@ Mit \enquote{dig example.com} enthält man einen Resource Record, worauf noch ei
   \label{fig:output-host-example.com}
 \end{figure}
 
-DNS ist ein wichtiger Dienst um die Kommunikation im Internet zu ermöglichen. Meistens ist es sogar einer der ersten Dienste überhaupt, der die Kommunikation von Computern im Internet ermöglicht.\\
+DNS ist ein wichtiger Dienst um die Kommunikation im Internet zu ermöglichen. Meistens ist es sogar einer der ersten Dienste überhaupt, der die Kommunikation zwischen Computern im Internet ermöglicht.\\
 
 \section{Domain Name Space und Resource Records}
-Der Domain Name Space (DNS-Namespace, (DNS-)Namensraum) beschreibt den kompletten Baum aller vorhandenen Domänen.
+Der Domain Name Space (DNS-Namespace oder (DNS-)Namensraum) beschreibt den kompletten Baum aller vorhandenen Domänen.
 
-Der DNS Baum teilt sich anhand dessen Domänen auf. Die oberste Domäne ist die sogenannte root-Domain und wird mit einem \enquote{.} gekennzeichnet.
-Unter der root-Domain liegen die Top-Level-Domains (TLD).
-In \autoref{fig:dns-baum} sind com, de und org die TLDs, es sind immer die Domänen, die unmittelbar unter der root-Domain liegen.
-Die Knoten darunter, die keine Blätter sind, sind weitere Domänen, wenn sie weitere Kinder haben, wie in \autoref{fig:dns-baum}, com, de, org und auch example.com, sind weitere Domänen.
+Der DNS-Baum teilt sich anhand dessen Domänen auf.
+Die oberste Domäne ist die sogenannte Root-Domain und wird mit einem \enquote{.} gekennzeichnet.
+
+Unter der Root-Domain liegen die Top-Level-Domains (TLD).
+In \autoref{fig:dns-baum} sind com, de und org Top-Level-Domains (TLDs). Es handelt sich dabei um die Domänen, die unmittelbar unter der Root-Domain liegen.
+
+Alle weiteren Knoten, die selbst keine Blätter sind und weitere Kindknoten besitzen – beispielsweise com, de, org und example.com – stellen weitere Domänen dar.
 Die Domänen, www.example.com und mail.example.com sind Subdomänen von example.com.
 Jeder Bestandteil eines Domänennamens, zwischen zwei Punkten, wie in www.example.com, \enquote{www}, \enquote{example} und \enquote{com}, wird als Label bezeichnet.
 
-Wie die DNS-Server verteilt sind ist unterschiedlich, ihre Zuordnung ist rein logisch, Namensserver-Server sind verteilte Datenbanksysteme und die einzelnen Computer können unterschiedlich auf der ganzen Welt verteilt sein \cite{baunComputernetzeKompaktPraxisorientierte2025}.
+Wie die DNS-Server verteilt sind ist unterschiedlich, ihre Zuordnung ist rein logisch, Namensserver sind verteilte Datenbanksysteme und die einzelnen Computer können unterschiedlich auf der ganzen Welt verteilt sein \cite{baunComputernetzeKompaktPraxisorientierte2025}.
 
 % diese figure ist von claude generiert worden. Muss erwähnt werden!
 \begin{figure}[htbp]
@@ -146,7 +149,7 @@ Wenn ein Anwendungsprogramm eine DNS-Anfrage schickt, werden in den meisten Fäl
 \end{enumerate}
 Das Anwendungsprogramm kann nun mit der IP-Adresse mit dem Server eine Verbindung aufbauen \cite{WhatDNSLearning}.
 
-Die Namensauflösung würde auch ohne rekursive Abfragen funktioniert. Es ist aber einfacher für den Client.
+Die Namensauflösung würde auch ohne rekursive Abfragen funktionieren, so ist es aber einfacher für den Client.
 
 %DNS wurde entworfen möglichst leichtgewichtig zu sein, mit kleinen Paketen und wenig overhead (durch UDP), und dadurch auch geringeren Latenzen.
 %Das DNS Protokoll läuft standardmäßig auf UDP mit Port 53. TPC-fallback ist möglich, wenn die Nachrichten wegen der Größe fehlschlagen sollten, es ist aber auch möglich direkt DNS Pakete über TCP zu senden, mit gesetztem Bit\cite{ietf-rfc-1034,ServiceNameTransport}.

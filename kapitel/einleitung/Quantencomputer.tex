@@ -13,7 +13,7 @@ nicht sequenziell rechnet (also alles nacheinander) aber dafür sehr schnell. Zu
 Diese Beschreibung ist schon eher korrekt, aber immer noch ungenau.\\
 
 Quantencomputer sind keine neuen schnelleren Supercomputer im klassischen Sinne.
-Sie könnten zwar theoretisch manche ressourcenlastingen Berechnungen effizienter ausführen, als ein traditioneller Computer. Aber nicht weil sie, \enquote{das Gleiche machen, nur schneller}.
+Sie könnten zwar theoretisch manche ressourcenlastigen Berechnungen effizienter ausführen, als ein traditioneller Computer. Aber nicht weil sie, \enquote{das Gleiche machen, nur schneller}.
 Sie repräsentieren mit ihrer Architektur fundamental neue Rechenmodelle.
 
 Ein gewöhnlicher Computer funktioniert mit Bits, welche die Zustände Wahr (1) oder Falsch (0) annehmen können. Bitmanipulationen führen durch logische Gatter, wie AND, OR, NOT, NAND, NOR, XOR oder XNOR Bitmanipulationen durch.
@@ -91,7 +91,7 @@ Wenn mehrere Qubits zusammen einen gemeinsamen Zustand besitzen, spricht man dav
     \label{eq:acht-qubit}
 \end{equation}
 
-Auch bei einem acht-Qubit system wie in \autoref{eq:acht-qubit}, müssen die einzelnen Wahrscheinlichkeiten wieder zusammen eins ergeben.
+Auch bei einem acht-Qubit-System wie in \autoref{eq:acht-qubit}, müssen die einzelnen Wahrscheinlichkeiten wieder zusammen eins ergeben.
 Gatter sind immer unitäre Matrizen.
 \begin{align}
     &{\left|\alpha_0\right|}^2+{\left|\alpha_1\right|}^2+\dots+{\left|\alpha_{255}\right|}^2=1
@@ -126,7 +126,7 @@ Diese weitere Achse beschreibt die \textbf{Phase} des Qubit, sie ist wichtig fü
 Wenn Quantengatter auf ein Qubit angewendet werden, lässt sich das als Rotation des Zustandsvektors auf der Bloch-Kugel interpretieren.
 Als Beispiel erfolgt durch die Anwendung eines Hadamard-Gatters $H$ auf den Zustand $|0\rangle$, $H|0\rangle=\frac{|0\rangle+|1\rangle}{\sqrt{2}}=|+\rangle$.
 Der Einsatz eines Quantengatters lässt sich einfach als Rotation interpretieren. Der Zustand zeigt also in die Richtung des \enquote{$+$}-Zustands auf der x-Achse und liegt genau zwischen $|0\rangle$ und $|1\rangle$ auf.
-Wenn erneut das Hadamard-Gatter angewant wird, rotiert der Zustandsvektor genau in seinen ursprünglichen Zustand zurück.
+Wenn erneut das Hadamard-Gatter angewandt wird, rotiert der Zustandsvektor genau in seinen ursprünglichen Zustand zurück.
 
 Die Phase ist interessant, wie später noch in \autoref{section-Quantenalgorithmen} zu sehen ist.
 Wenn wir beispielsweise auf zwei verschiedene Qubits $|0\rangle$ und $|1\rangle$ das Hadamard-Gatter anwenden bekommen wir:
@@ -164,13 +164,13 @@ Es zeigen sich lange Dekohärenzzeiten, die bis in die Sekunden gehen. Sie lasse
 Diese Technik hat das Problem, dass sie lange Zeiten für Gatteroperationen benötigen.
 
 \textbf{Topologische Qubits} sind robust gegen lokales Rauschen und könnten die Notwendigkeit für Fehlerkorrektur reduzieren.
-Sie gehören zu den Vielversprechendsten in Betracht auf Fehlerkorrekur.
-Der wesentliche Nachteil ist, dass sie sehr reine Materialien zur Herstellung benötigen. Zudem benötigen sie Kontrolle auf der nano-Skala \cite{pospiechQuantencomputerCoGrundideen2021,molfettaQuantumComputingNew2026}.
+Sie gehören zu den vielversprechendsten in Betracht auf Fehlerkorrekur.
+Der wesentliche Nachteil ist, dass sie sehr reine Materialien zur Herstellung benötigen. Zudem benötigen sie Kontrolle auf der Nano-Skala \cite{pospiechQuantencomputerCoGrundideen2021,molfettaQuantumComputingNew2026}.
 Quantencomputer auf der Basis von Topologischen Qubit werden derzeit von Microsoft entwickelt, wie Majorana 2 \cite{bolgarIntroducingMajorana2}.
 
 \subsection{Überlagerung/Superposition}
 Qubit befinden sich, solange man sie nicht observiert, in einer Superposition.
-Dabei sind sie Teilchen und Welle zugleich. Erst wenn man sie observiert, kollabieren sie in einen Zustand, indem sie einen festen Zustand von 0 oder 1 haben.
+Dabei sind sie Teilchen und Welle zugleich. Erst wenn man sie observiert, kollabieren sie und nehmen einen festen Zustand von 0 oder 1 an.
 Dieses Phänomen der Physik wird als Überlagerung oder Superposition beschrieben.
 Es macht es Quantencomputern möglich, mittels einer Anzahl $n$ an Qubit, $2^n$ Zustände abzubilden.
 
@@ -193,7 +193,7 @@ mit $c\in\mathbb{C}$ als Amplitude und $k\ =\ 0,1,\dots,2^n-1$ in Binärdarstell
 Ein n-Qubit Quantencomputer wie in \autoref{eq:n-qubit} erzeugt Wellenfunktionen in einem $2^n$-dimensionalem komplexen Hilbertraum \cite{QuantumComputationComplex}.
 
 \subsection{Quantenverschränkung}
-Ein Qubit alleine genüg nicht, um das volle Potenzial des Quantencomputing entfalten zu können.
+Ein Qubit alleine genügt nicht, um das volle Potenzial des Quantencomputing entfalten zu können.
 Um das volle Potenzial von Quantencomputing nutzen zu können, sind mehrere Qubit nötig. Dabei ist die Quantenverschränkung unerlässlich.
 Wenn zwei (oder mehrere) Qubits verschränkt sind bedeutet das, dass die verschränken Qubits einen gemeinsamen Zustand besitzen.
 
@@ -217,9 +217,9 @@ der aussagekräftig für die Berechnung ist \cite{aumassonSeriousCryptographyPra
 Laut IBM soll die Quantencomputer-Branche bis 2035 schätzungsweise ein Volumen von 1,3 Billionen US-Dollar erreichen \cite{smalleyWasIstQuantencomputing2025}.
 Der berühmte Physiker Michio Kaku bezeichnet das Kommen der Quantencomputer als ein potentiell größeres historisches Ereignis als die Einführung der digitalen Computer \cite{bigthinkMichioKakuQuantum2023}.
 
-Der aktuelle Entwicklungsstand eines kryptografisch relevanten Quantencomputer ist nach BSI immer noch auf dem Stand des NISQ-Zeitalters.
+Der aktuelle Entwicklungsstand eines kryptografisch relevanten Quantencomputers ist nach BSI immer noch auf dem Stand des NISQ-Zeitalters.
 NISQ ist eine Komplexitätsklasse von Problemen. Diese können auf einem rauschbehafteten Quantencomputer mit Zugang zu einem klassischen Computer in Polynomialzeit berechnet werden \cite{chenComplexityNISQ2023}.
-Die Quantencomputer, welche innerhalb dieser Komplexitätsklasse liegen, besitzen eine mittlere Anzahl an Qubit im hunderter Bereich. Sie sind nicht Fehler korrigierend.
+Die Quantencomputer, welche innerhalb dieser Komplexitätsklasse liegen, besitzen eine mittlere Anzahl an Qubit im Hunderterbereich. Sie sind nicht fehlerkorrigierend.
 Längere Rechenzeiten führen zu Fehlern in Berechnungen.
 Die Entwicklung von NISQ-Quantencomputer basiert derzeit mehr auf Heuristiken als auf mathematischen Auswertungen, wie in der Grafik von \autoref{fig:EntwicklungsstandQuantencomputer} zu sehen ist.
 
@@ -227,7 +227,7 @@ Die Entwicklung von NISQ-Quantencomputer basiert derzeit mehr auf Heuristiken al
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.1\textwidth]{bilder/Bewertungsmodell_Quantencomputer_Algorithmen.png}
+    \includegraphics[width=1.0\textwidth]{bilder/Bewertungsmodell_Quantencomputer_Algorithmen.png}
     \caption{Entwicklungsstand Quantencomputer nach BSI \cite{EntwicklungsstandQuantencomputer}}
     \label{fig:EntwicklungsstandQuantencomputer}
 \end{figure}
@@ -239,10 +239,10 @@ Eine Abschätzung des Zeitraums ist schwierig, da teilweise auch andere Ziele al
 
 Entscheidender als der genaue Zeitpunkt bis zum Q-Day ist die Migrationsdauer bis zur Umstellung auf PQC.
 Wenn die Zeit bis zur Umstellung auf PQC und die Zeit der Schutzdauer von Daten zusammen länger ist, bis zum Zeitpunkt eines kryptoanalytisch relevanten Quantencomputers, ist es bereits zu spät (Mosca's Ungleichung \cite{ivezicMoscasTheoremPostQuantum2019}).
-Für Vertrauliche Daten ist bereits in der Gegenwart das Sammeln von verschlüsselten Nachrichten relevant, da diese in einigen Jahren von Quantencomputern entschlüsselt werden könnten, was man als \enquote{harvest now, decrypt later} bezeichnet.
+Für vertrauliche Daten ist bereits in der Gegenwart das Sammeln von verschlüsselten Nachrichten relevant, da diese in einigen Jahren von Quantencomputern entschlüsselt werden könnten, was man als \enquote{harvest now, decrypt later} bezeichnet.
 
-Das Vorgehen nach \enquote{harvest now, decrypt later} ist für DNSSEC speziell nicht der Fall, da die Signaturen in geringeren Zeitabständen erneuert werden.
-In DNSSEC wird mit Signaturen die Echtheit der Daten bewiesen, es werden keine Vertraulichen Daten gelagert.
+Das Vorgehen nach \enquote{harvest now, decrypt later} ist für DNSSEC speziell nicht der Fall, da die Daten selbst nicht vertraulich sind, sondern die Integrität bewiesen werden muss.
+In DNSSEC wird mit Signaturen die Echtheit der Daten bewiesen, es werden keine vertraulichen Daten gelagert.
 Wenn ein Angreifer die Signatur fälschen kann, kann er eigene Pakete einschleusen, mit der Identität des richtigen Absenders.
 Dgitale Signaturen wie bei DNSSEC haben nur kurze Gültigkeitszeiten, das hilft aber nicht viel, denn vollständige Schlüssel Rollover des Namensraumes brauchen immer noch lange.
 Daher ist die Zeit bis zur Umstellung auf PQC wichtiger als der Schutz von bereits bestehenden Daten.
