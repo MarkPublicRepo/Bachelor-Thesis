@@ -45,7 +45,7 @@ Die wichtigsten sind, DNSKEY, RRSIG sowie DS und NSEC/NSEC3.
 Für DNSSEC sind zwei neue Schlüssel verwendet:
 \begin{itemize}
     \item \textbf{Zone Signing Key (ZSK)} ein privater Schlüssel um die RRSETs der Zone zu signieren.
-    \item \textbf{Key Signing Key (KSK)} ein privater Schlüssel um den Schlüssel einer Zone (ZSK) zu signieren, dieser hat oftmals eine längere Gültigkeitsdauer als ein ZSK. Den Schlüssel auszutauschen benötigt ein Austausch mit der übergeordneten Zone.
+    \item \textbf{Key Signing Key (KSK)} ein privater Schlüssel um den Schlüssel einer Zone (ZSK) zu signieren, dieser hat oftmals eine längere Gültigkeitsdauer als ein ZSK. Um den Schlüssel auszutauschen benötigt es einen Austausch mit der übergeordneten Zone.
 \end{itemize}
 Die beiden öffentlichen Schlüssel zum Verifizieren für ZSK und KSK sind im DNSKEY-Record enthalten.
 

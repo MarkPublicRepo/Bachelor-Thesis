@@ -19,7 +19,7 @@ Damit ein Algorithmus effizient ist, müssen die Prinzipen, Quantenverschränkun
 
 \section{Logische Gatter und Komponenten}
 Quantengatter können durch Matrizen als ihr mathematisches Äquivalent dargestellt werden.
-Eine wichtige Maßnahme dazu ist, dass die Gatter eine Unitäre Matrix, immer umkehrbar und für alle ihre Amplituden $a$ gilt, $\sum_{i}{|a_i|}^2=1$.
+Eine wichtige Maßnahme dazu ist, dass die Gatter eine Unitäre Matrix, immer umkehrbar ist und für alle ihre Amplituden $a$ gilt, $\sum_{i}{|a_i|}^2=1$.
 Ein wichtiges Gatter ist das Hadamard-Gatter, dieses wird an den Qubits $|0\rangle=\qubitnull$ und $|1\rangle=\qubiteins$ verdeutlicht:
 \begin{equation}
     H = \frac{1}{\sqrt{2}}
@@ -309,19 +309,19 @@ Die Grover operation ist selbst definiert als:
 \end{equation}
 Die Notation $H^{\otimes n}$ in \autoref{eq:grover-operator} bedeutet, Anwendung des Hadamard-Gatters auf n-Qubits.
 Um diese Gleichung als Algorithmus zu verstehen, muss man sie von rechts nach links lesen.
-Die Schritte des Grover's Algorithmus kann wie folgt beschrieben werden:
+Die Schritte des Grover's Algorithmus können wie folgt beschrieben werden:
 \begin{enumerate}
     \item Initialisierung: n-Qubits werden mit $H^{\otimes n}|0^n\rangle$ initilisiert.
     \item Iteration: Der Grover Operator G, wird t-mal angewandt.
-    \item Messung: Nach t iterationen, werden die Qubits gemessen, mit hoher Wahrscheinlichkeit auf Korrektheit gemessen.
+    \item Messung: Nach t iterationen, werden die Qubits gemessen, mit hoher Wahrscheinlichkeit auf Korrektheit.
 \end{enumerate}
 
-Für t wird $\frac{\pi}{4}\sqrt{N}$ verwendet, warum es diese Anzahl ist, soll nicht darauf eingegangen werden \cite{GroversAlgorithm}.
+Für die Anzahl der Iterationen t wird näherungsweise $\frac{\pi}{4}\sqrt{N}$ verwendet. Eine Herleitung dieser Anzahl wird an dieser Stelle nicht näher betrachtet \cite{GroversAlgorithm}.
 
 \subsection{Beispielhafte Anwendung}
 Abschließend ein Beispiel wie der Algorithmus schrittweise angewendet wird.
 
-Es werden in einem Anfangszustand, n-Qubits als 0 initilisiert.
+Es werden in einem Anfangszustand, n-Qubits als $|0\rangle$ initilisiert.
 \begin{equation}
     \psi_1=|0^n\rangle
 \end{equation}
@@ -350,7 +350,7 @@ Das Problem lässt sich einfach lösen, indem man die Schlüssellängen verdoppe
 
 \section{Shor's Algorithmus}
 Wegen diesem Algorithmus besteht die Notwendigkeit der Post-Quanten-Kryptografie.
-Mit Shors Algorithmus lassen sich ganze Zahlen faktorisieren und diskrete Logarithmen und Polynomialzeit berechnen.\\
+Mit Shors Algorithmus lassen sich ganze Zahlen faktorisieren und diskrete Logarithmen in Polynomialzeit berechnen.\\
 
 Shor's Algorithmus ist ein hybrider Algorithmus, Teile davon werden klassisch berechnet und der rechenintensive Teil, nämlich das unterliegende Problem der Periodenfindung, wird auf einem Quantencomputer ausgeführt.
 
